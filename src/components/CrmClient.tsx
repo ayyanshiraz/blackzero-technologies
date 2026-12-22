@@ -567,7 +567,7 @@ export default function CrmClient() {
 
           <div className="relative z-10 mx-auto">
             <img
-              src="/CRM page/dashboard.png"
+              src="/CRM page/crmpage.png"
               alt="BlackZero CRM Platform Dashboard"
               className="mx-auto block h-auto w-full object-contain"
             />
