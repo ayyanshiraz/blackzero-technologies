@@ -70,20 +70,20 @@ export interface PlatformPillar {
 
 const PRODUCTS: ProductLink[] = [
   {
-    id: "crm",
-    index: "01",
-    shortTitle: "CRM",
-    tagline: "Revenue Pipeline & Omnichannel Inbox",
-    metricBadge: "+38% CONVERSION",
-    href: "/crm",
-  },
-  {
     id: "erp",
-    index: "02",
+    index: "01",
     shortTitle: "ERP",
     tagline: "Inventory, BOM Production & Ledgers",
     metricBadge: "99.8% ACCURACY",
     href: "/erp",
+  },
+  {
+    id: "crm",
+    index: "02",
+    shortTitle: "CRM",
+    tagline: "Revenue Pipeline & Omnichannel Inbox",
+    metricBadge: "+38% CONVERSION",
+    href: "/crm",
   },
   {
     id: "auditor",

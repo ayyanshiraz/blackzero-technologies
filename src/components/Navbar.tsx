@@ -21,15 +21,15 @@ const NAV_ITEMS: NavItem[] = [
 const PRODUCT_LINKS = [
   {
     code: "01",
-    title: "Customer Relationship Management (CRM)",
-    href: "/crm",
-    subtitle: "Revenue Pipeline & Omnichannel Inbox",
-  },
-  {
-    code: "02",
     title: "Enterprise Resource Planning (ERP)",
     href: "/erp",
     subtitle: "Accounts, Stock, BOM Production & HR",
+  },
+  {
+    code: "02",
+    title: "Customer Relationship Management (CRM)",
+    href: "/crm",
+    subtitle: "Revenue Pipeline & Omnichannel Inbox",
   },
   {
     code: "03",
