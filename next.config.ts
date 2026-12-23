@@ -15,6 +15,32 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [
+            {
+              type: "host",
+              value: "products.blackzero.org",
+            },
+          ],
+          destination: "/products",
+        },
+        {
+          source: "/:slug",
+          has: [
+            {
+              type: "host",
+              value: "products.blackzero.org",
+            },
+          ],
+          destination: "/products/:slug",
+        },
+      ],
+    };
+  },
 };
 
 export default nextConfig;

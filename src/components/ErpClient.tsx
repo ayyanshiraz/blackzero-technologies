@@ -8,7 +8,7 @@ import type {
   ErpWorkflowStep,
   ErpComparisonRow,
   ErpFaqItem,
-} from "../app/erp/page";
+} from "../app/products/erp/page";
 
 interface ErpClientProps {
   appTiles?: ErpAppTile[];

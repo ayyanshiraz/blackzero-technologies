@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CrmClient from "../../components/CrmClient";
+import CrmClient from "../../../components/CrmClient";
 
 export const metadata: Metadata = {
   title:
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     title: "BlackZero CRM | BlackZero Technologies",
     description:
       "Intelligent CRM built to capture leads, predict revenue accurately, and win more deals.",
-    url: "https://www.blackzero.org/crm",
+    url: "https://www.blackzero.org/products/crm",
     siteName: "BlackZero Technologies",
     type: "website",
   },
   alternates: {
-    canonical: "https://www.blackzero.org/crm",
+    canonical: "https://www.blackzero.org/products/crm",
   },
 };
 

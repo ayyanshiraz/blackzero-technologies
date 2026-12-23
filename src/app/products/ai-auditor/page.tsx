@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AiAuditorClient from "../../components/AiAuditorClient";
+import AiAuditorClient from "../../../components/AiAuditorClient";
 
 export const metadata: Metadata = {
   title:
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     title: "Ledgerly AI Auditor | BlackZero Technologies",
     description:
       "Keeps your books balanced, matches your bank statements, and shows you where every rupee went — automatically.",
-    url: "https://www.blackzero.org/ai-auditor",
+    url: "https://www.blackzero.org/products/ai-auditor",
     siteName: "BlackZero Technologies",
     type: "website",
   },
   alternates: {
-    canonical: "https://www.blackzero.org/ai-auditor",
+    canonical: "https://www.blackzero.org/products/ai-auditor",
   },
 };
 

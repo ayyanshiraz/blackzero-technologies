@@ -153,26 +153,6 @@ const HERO_CARD_META: Record<
     icon: React.ReactNode;
   }
 > = {
-  erp: {
-    displayTitle: "ERP",
-    metricHeadline: "99.8% Accuracy",
-    metricSub: "Inventory & Ledgers",
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M8.5 9.5h4M8.5 14.5h4M15 8v8M8.5 9.5v5" />
-      </svg>
-    ),
-  },
   crm: {
     displayTitle: "CRM",
     metricHeadline: "+38% Conversion",
@@ -193,6 +173,26 @@ const HERO_CARD_META: Record<
         <circle cx="6" cy="18" r="2.2" />
         <circle cx="18" cy="18" r="2.2" />
         <path d="M8 7.5L16 16.5M16 7.5L8 16.5" />
+      </svg>
+    ),
+  },
+  erp: {
+    displayTitle: "ERP",
+    metricHeadline: "99.8% Accuracy",
+    metricSub: "Inventory & Ledgers",
+    icon: (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8.5 9.5h4M8.5 14.5h4M15 8v8M8.5 9.5v5" />
       </svg>
     ),
   },

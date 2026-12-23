@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ErpClient from "../../components/ErpClient";
+import ErpClient from "../../../components/ErpClient";
 
 export const metadata: Metadata = {
   title:
@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     title: "BlackZero ERP | Enterprise Resource Planning Platform",
     description:
       "Unify Setup, Accounts, Selling, Buying, Stock, Manufacturing, Projects, Assets, and Quality with real-time cross-module sync.",
-    url: "https://www.blackzero.org/erp",
+    url: "https://www.blackzero.org/products/erp",
     siteName: "BlackZero Technologies",
     type: "website",
   },
   alternates: {
-    canonical: "https://www.blackzero.org/erp",
+    canonical: "https://www.blackzero.org/products/erp",
   },
 };
 

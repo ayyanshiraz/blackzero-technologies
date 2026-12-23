@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import type { AuditorFeatureCategory } from "../app/ai-auditor/features/page";
+import type { AuditorFeatureCategory } from "../app/products/ai-auditor/features/page";
 
 interface AiAuditorFeaturesClientProps {
   categories: AuditorFeatureCategory[];

@@ -22,26 +22,74 @@ const PRODUCT_LINKS = [
   {
     code: "01",
     title: "Enterprise Resource Planning (ERP)",
-    href: "/erp",
+    href: "/products/erp",
     subtitle: "Accounts, Stock, BOM Production & HR",
   },
   {
     code: "02",
     title: "Customer Relationship Management (CRM)",
-    href: "/crm",
+    href: "/products/crm",
     subtitle: "Revenue Pipeline & Omnichannel Inbox",
   },
   {
     code: "03",
     title: "AI Auditor",
-    href: "/ai-auditor",
+    href: "/products/ai-auditor",
     subtitle: "Continuous Compliance & Risk Shield",
   },
   {
     code: "04",
     title: "AI Content Detector",
-    href: "/ai-content-detector",
+    href: "/products/ai-content-detector",
     subtitle: "AI Text & Content Verification",
+  },
+  {
+    code: "05",
+    title: "Application Tracking System",
+    href: "/products/application-tracking-system",
+    subtitle: "End-to-End Hiring & Candidate Pipelines",
+  },
+  {
+    code: "06",
+    title: "Company Invoicer",
+    href: "/products/company-invoicer",
+    subtitle: "Fast Billing & Payment Tracking",
+  },
+  {
+    code: "07",
+    title: "SEO Auditor",
+    href: "/products/seo-auditor",
+    subtitle: "Technical SEO Diagnostics & Reporting",
+  },
+  {
+    code: "08",
+    title: "Lead Generation Software",
+    href: "/products/lead-generation-software",
+    subtitle: "Targeted B2B Prospect Discovery",
+  },
+  {
+    code: "09",
+    title: "Laplace Mathematics Equation Solver",
+    href: "/products/laplace-mathematics-equation-solver",
+    subtitle: "Symbolic Transforms & Step-by-Step Solutions",
+  },
+  {
+    code: "10",
+    title: "Future Stocks Prediction",
+    href: "/products/future-stocks-prediction",
+    subtitle: "AI-Assisted Market Trend Analytics",
+  },
+  {
+    code: "11",
+    title: "Email Finder",
+    href: "/products/email-finder",
+    subtitle: "Verified Business Email Discovery",
+  },
+  {
+    code: "12",
+    title: "Phone Number Finder",
+    href: "/products/phone-number-finder",
+    subtitle: "Direct B2B Contact Number Lookup",
   },
 ];
 

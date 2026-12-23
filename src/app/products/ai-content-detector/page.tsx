@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AiContentDetectorClient from "../../components/AiContentDetectorClient";
+import AiContentDetectorClient from "../../../components/AiContentDetectorClient";
 
 export const metadata: Metadata = {
   title:
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     title: "BlackZero AI Content Detector | AI & Plagiarism. Verified",
     description:
       "Analyze pasted text or documents up to 50MB across 11 advanced algorithms—from transition analysis and sentence syntax to n-gram and reference matching.",
-    url: "https://www.blackzero.org/ai-content-detector",
+    url: "https://www.blackzero.org/products/ai-content-detector",
     siteName: "BlackZero Technologies",
     type: "website",
   },
   alternates: {
-    canonical: "https://www.blackzero.org/ai-content-detector",
+    canonical: "https://www.blackzero.org/products/ai-content-detector",
   },
 };
 
