@@ -696,7 +696,7 @@ export default function ErpClient({}: ErpClientProps) {
 
           <div className="relative z-10 mx-auto">
             <img
-              src="/ERP page/erppage.png"
+              src="/ERP page/erppage.webp"
               alt="BlackZero Analytics Platform Dashboard"
               className="mx-auto block h-auto w-full object-contain"
             />

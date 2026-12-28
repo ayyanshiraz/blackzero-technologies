@@ -130,7 +130,7 @@ const PRODUCT_SHOWCASES: ProductShowcaseItem[] = [
     closingText:
       "Growing manufacturers and distributors need instant visibility across every warehouse and ledger. BlackZero ERP eliminates manual bottlenecks and synchronizes every department.",
     href: "/erp",
-    imageSrc: "/erpdash.png",
+    imageSrc: "/erpdash.webp",
     imageAlt: "Industrial operations and unified ERP infrastructure",
     imageTagEyebrow: "NODE-01 // LIVE FABRIC",
     imageTagTitle: "Multi-Warehouse Ledger Sync",
@@ -156,7 +156,7 @@ const PRODUCT_SHOWCASES: ProductShowcaseItem[] = [
     closingText:
       "Fast response times determine which teams win enterprise contracts. BlackZero CRM centralizes every conversation from first touchpoint to signed agreement.",
     href: "/crm",
-    imageSrc: "/crmdash.png",
+    imageSrc: "/crmdash.webp",
     imageAlt: "Sales pipeline intelligence and customer engagement workspace",
     imageTagEyebrow: "NODE-02 // DEAL STREAM",
     imageTagTitle: "Autonomous Lead Routing",
@@ -182,7 +182,7 @@ const PRODUCT_SHOWCASES: ProductShowcaseItem[] = [
     closingText:
       "Waiting until quarter-end to spot ledger discrepancies exposes organizations to preventable risk. AI Auditor inspects every transaction in real time.",
     href: "/auditor",
-    imageSrc: "/auditordash.png",
+    imageSrc: "/auditordash.webp",
     imageAlt: "Automated financial compliance and risk verification",
     imageTagEyebrow: "NODE-03 // RISK SHIELD",
     imageTagTitle: "Continuous Anomaly Telemetry",
@@ -209,7 +209,7 @@ const PRODUCT_SHOWCASES: ProductShowcaseItem[] = [
     closingText:
       "Editorial teams, institutions, and enterprises require transparent authorship verification without storing proprietary drafts. AI Content Detector delivers sentence-level probability scoring in seconds.",
     href: "/ai-content-detector",
-    imageSrc: "/contentdash.png",
+    imageSrc: "/contentdash.webp",
     imageAlt: "AI text verification and content authenticity inspection",
     imageTagEyebrow: "NODE-05 // AUTH SHIELD",
     imageTagTitle: "Sentence-Level Authenticity Scan",

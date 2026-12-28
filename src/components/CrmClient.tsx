@@ -567,7 +567,7 @@ export default function CrmClient() {
 
           <div className="relative z-10 mx-auto">
             <img
-              src="/CRM page/crmpage.png"
+              src="/CRM page/crmpage.webp"
               alt="BlackZero CRM Platform Dashboard"
               className="mx-auto block h-auto w-full object-contain"
             />
@@ -2100,7 +2100,7 @@ export default function CrmClient() {
                 {/* Catalog Selector Image */}
                 <div className="w-full overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white p-2 shadow-[0_20px_54px_rgba(15,23,42,0.1)]">
                   <img
-                    src="/CRM page/5.png"
+                    src="/CRM page/5.webp"
                     alt="Product catalog picker for assembling client quotations"
                     className="block h-auto w-full rounded-[8px] object-cover"
                   />

@@ -2,182 +2,99 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
-interface FooterLinkItem {
-  label: string;
-  href: string;
-  badge?: "NEW" | "TRENDING" | "LIVE";
-}
+const QUICK_LINKS = [
+  { label: "About", href: "/about" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Contact", href: "/contact" },
+];
 
-interface FooterCategory {
-  id: string;
-  title: string;
-  href?: string;
-  items: FooterLinkItem[];
-}
+const SERVICE_LINKS = [
+  { label: "AI and Software Hub", href: "/services/ai-software-hub" },
+  { label: "Data Analytics", href: "/services/data-analytics" },
+  { label: "Advanced Website and Portal Systems", href: "/services/web-portals" },
+  { label: "Hybrid SEO Services (Traditional + AI)", href: "/services/hybrid-seo" },
+  { label: "Marketing", href: "/services/marketing" },
+  { label: "Creative Design Studio", href: "/services/creative-design-studio" },
+];
 
-interface FooterColumn {
-  id: string;
-  categories: FooterCategory[];
-}
+const PRODUCT_LINKS = [
+  { label: "Enterprise Resource Planning (ERP)", href: "/products/erp" },
+  { label: "Customer Relationship Management (CRM)", href: "/products/crm" },
+  { label: "AI Auditor", href: "/products/ai-auditor" },
+  { label: "AI Content Detector", href: "/products/ai-content-detector" },
+  { label: "Application Tracking System", href: "/products/application-tracking-system" },
+  { label: "Company Invoicer", href: "/products/company-invoicer" },
+  { label: "SEO Auditor", href: "/products/seo-auditor" },
+  { label: "Lead Generation Software", href: "/products/lead-generation-software" },
+  { label: "Laplace Mathematics Equation Solver", href: "/products/laplace-mathematics-equation-solver" },
+  { label: "Future Stocks Prediction", href: "/products/future-stocks-prediction" },
+  { label: "Email Finder", href: "/products/email-finder" },
+  { label: "Phone Number Finder", href: "/products/phone-number-finder" },
+];
 
-const FOOTER_COLUMNS: FooterColumn[] = [
+const SOCIAL_LINKS = [
   {
-    id: "col-erp",
-    categories: [
-      {
-        id: "erp-suite",
-        title: "Enterprise Resource Planning",
-        href: "/erp",
-        items: [
-          { label: "ERP Overview", href: "/erp", badge: "LIVE" },
-          { label: "Demand & Procurement", href: "/erp#procurement" },
-          { label: "Inventory & GRN Management", href: "/erp#inventory" },
-          { label: "BOM & Production Control", href: "/erp#production" },
-          { label: "Chart of Accounts & Ledgers", href: "/erp#accounts" },
-          { label: "HR, Payroll & Gate Pass", href: "/erp#hr-payroll" },
-          { label: "Multi-Warehouse Sync", href: "/erp#warehouses", badge: "NEW" },
-          { label: "Vendor & Purchase Workflow", href: "/erp#vendors" },
-        ],
-      },
-      {
-        id: "platform-core",
-        title: "Platform & Architecture",
-        items: [
-          { label: "Enterprise Cloud Hosting", href: "/platform/cloud" },
-          { label: "Role-Based Access Control", href: "/platform/security" },
-          { label: "REST & Webhook APIs", href: "/platform/api" },
-        ],
-      },
-    ],
+    label: "Facebook",
+    href: "https://facebook.com",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+      </svg>
+    ),
   },
   {
-    id: "col-crm",
-    categories: [
-      {
-        id: "crm-suite",
-        title: "Customer Relationship Management",
-        href: "/crm",
-        items: [
-          { label: "CRM Overview", href: "/crm", badge: "TRENDING" },
-          { label: "Omnichannel Lead Capture", href: "/crm#lead-capture" },
-          { label: "Visual Deal Pipeline", href: "/crm#pipeline" },
-          { label: "Unified WhatsApp & Email Inbox", href: "/crm#inbox", badge: "NEW" },
-          { label: "Automated Follow-Up Sequences", href: "/crm#automation" },
-          { label: "Revenue & Quota Forecasting", href: "/crm#forecasting" },
-          { label: "SLA & Response Analytics", href: "/crm#analytics" },
-        ],
-      },
-      {
-        id: "engagement-models",
-        title: "Deployment & Delivery",
-        items: [
-          { label: "Dedicated Cloud Instance", href: "/deployment/cloud" },
-          { label: "On-Premise Enterprise", href: "/deployment/on-premise" },
-          { label: "Custom ERP & CRM Integration", href: "/deployment/custom" },
-        ],
-      },
-    ],
+    label: "LinkedIn",
+    href: "https://linkedin.com",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+      </svg>
+    ),
   },
   {
-    id: "col-auditor",
-    categories: [
-      {
-        id: "auditor-suite",
-        title: "AI Auditor Platform",
-        href: "/ai-auditor",
-        items: [
-          { label: "AI Auditor Overview", href: "/ai-auditor", badge: "NEW" },
-          { label: "Real-Time Anomaly Detection", href: "/ai-auditor#anomaly" },
-          { label: "Automated Invoice Reconciliation", href: "/ai-auditor#reconciliation" },
-          { label: "Policy & Tax Compliance Engine", href: "/ai-auditor#compliance" },
-          { label: "Transaction Risk Scoring", href: "/ai-auditor#risk-scoring" },
-          { label: "Immutable Audit Trail Export", href: "/ai-auditor#audit-trail" },
-        ],
-      },
-      {
-        id: "security-governance",
-        title: "Security & Compliance",
-        items: [
-          { label: "End-to-End Data Encryption", href: "/security/encryption" },
-          { label: "SOC 2 & ISO Readiness", href: "/security/standards" },
-          { label: "Continuous Ledger Monitoring", href: "/security/monitoring" },
-        ],
-      },
-    ],
+    label: "Instagram",
+    href: "https://instagram.com",
+    icon: (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <rect x="2" y="2" width="20" height="20" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
   },
   {
-    id: "col-clearsight",
-    categories: [
-      {
-        id: "clearsight-suite",
-        title: "ClearSight Diagnostics",
-        href: "/clearsight",
-        items: [
-          { label: "ClearSight Overview", href: "/clearsight", badge: "NEW" },
-          { label: "0.2 mm Display Acuity Calibration", href: "/clearsight#calibration" },
-          { label: "Contrast Sensitivity Screening", href: "/clearsight#contrast" },
-          { label: "Guided 90-Second Patient Flow", href: "/clearsight#patient-flow" },
-          { label: "Instant Diagnostic Reports", href: "/clearsight#reports" },
-          { label: "Multi-Clinic Clinical Dashboard", href: "/clearsight#dashboard" },
-        ],
-      },
-      {
-        id: "company-resources",
-        title: "Company & Support",
-        items: [
-          { label: "All Products", href: "/#products" },
-          { label: "Client Case Studies", href: "/customers" },
-          { label: "Technical Documentation", href: "/help" },
-          { label: "Request Live Walkthrough", href: "/try-free" },
-        ],
-      },
-    ],
-  },
-  {
-    id: "col-detector",
-    categories: [
-      {
-        id: "detector-suite",
-        title: "AI Content Detector",
-        href: "/ai-content-detector",
-        items: [
-          { label: "AI Detector Overview", href: "/ai-content-detector", badge: "NEW" },
-          { label: "AI Text Detection", href: "/ai-content-detector#text-detection" },
-          { label: "Content Authenticity", href: "/ai-content-detector#authenticity" },
-          { label: "Batch Document Scan", href: "/ai-content-detector#batch-scan" },
-          { label: "Confidence Scoring", href: "/ai-content-detector#scoring" },
-          { label: "Compliance Report Export", href: "/ai-content-detector#reports" },
-        ],
-      },
-    ],
+    label: "YouTube",
+    href: "https://youtube.com",
+    icon: (
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+      </svg>
+    ),
   },
 ];
 
-const LEGAL_LINKS = [
-  { label: "Resources", href: "/help" },
-  { label: "Terms", href: "/terms" },
-  { label: "Privacy", href: "/privacy" },
-];
-
-function PakistanFlagIcon() {
+function ChevronIcon() {
   return (
     <svg
-      width="22"
-      height="15"
-      viewBox="0 0 30 20"
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
       fill="none"
-      aria-label="Pakistan Flag"
-      className="shrink-0 rounded-[2px] ring-1 ring-white/25"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      className="shrink-0 text-[#E7A16D] transition-transform duration-300 group-hover/item:translate-x-1"
     >
-      <rect width="30" height="20" fill="#01411C" />
-      <rect width="7.5" height="20" fill="#FFFFFF" />
-      <circle cx="19.2" cy="10" r="5.6" fill="#FFFFFF" />
-      <circle cx="20.7" cy="8.7" r="4.6" fill="#01411C" />
-      <polygon
-        points="22.4,6.4 23.0,8.1 24.8,8.1 23.3,9.2 23.9,10.9 22.4,9.8 20.9,10.9 21.5,9.2 20.0,8.1 21.8,8.1"
-        fill="#FFFFFF"
-      />
+      <path d="M9 6l6 6-6 6" />
     </svg>
   );
 }
@@ -185,7 +102,6 @@ function PakistanFlagIcon() {
 export default function Footer() {
   const footerRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
-  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
   useEffect(() => {
     const el = footerRef.current;
@@ -198,7 +114,7 @@ export default function Footer() {
           observer.disconnect();
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.1 }
     );
 
     observer.observe(el);
@@ -208,262 +124,236 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="footer-font relative overflow-hidden border-t border-white/10 bg-[#001845] text-white"
+      className="footer-font relative overflow-hidden border-t border-[#E7A16D]/25 bg-[#1A100A] text-[#F5F2ED]"
     >
       <style>{`
-        @import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap");
+        @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Source+Sans+3:wght@400;500;600;700&display=swap");
 
         .footer-font {
           font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
-        @keyframes footerTopBeam {
+        .footer-heading {
+          font-family: "Merriweather", Georgia, serif;
+        }
+
+        @keyframes footerHorizonBeam {
           0% {
             transform: translateX(-100%);
           }
           100% {
-            transform: translateX(300%);
+            transform: translateX(350%);
           }
         }
 
-        .animate-footer-beam {
-          animation: footerTopBeam 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        @keyframes footerPulseLine {
+          0%, 100% {
+            transform: scaleX(1);
+            opacity: 0.85;
+          }
+          50% {
+            transform: scaleX(1.35);
+            opacity: 1;
+          }
+        }
+
+        .animate-horizon-beam {
+          animation: footerHorizonBeam 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .animate-pulse-line {
+          transform-origin: left center;
+          animation: footerPulseLine 3.6s ease-in-out infinite;
         }
       `}</style>
 
       {/* ANIMATED TOP HORIZON BEAM */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] overflow-hidden bg-white/5"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] overflow-hidden bg-[#2A1A10]"
       >
-        <div className="animate-footer-beam h-full w-1/3 bg-gradient-to-r from-transparent via-[#FF6858] to-transparent" />
+        <div className="animate-horizon-beam h-full w-1/3 bg-gradient-to-r from-transparent via-[#E7A16D] to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1540px] px-5 pt-16 pb-12 sm:px-6 lg:px-8">
-        {/* TOP 5-COLUMN PRODUCTS & MODULES MATRIX */}
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-          {FOOTER_COLUMNS.map((column, colIdx) => (
-            <div
-              key={column.id}
-              style={{ transitionDelay: `${colIdx * 90}ms` }}
-              className={`space-y-9 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                inView
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-8 opacity-0"
-              }`}
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-12 lg:py-16">
+        {/* 5-COLUMN MAIN FOOTER GRID */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.75fr_1.15fr_1.3fr_1.1fr] lg:gap-10">
+          {/* COLUMN 1: DESCRIPTION & SOCIAL MEDIA */}
+          <div
+            style={{ transitionDelay: "0ms" }}
+            className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            }`}
+          >
+            <Link
+              href="/"
+              className="group/brand inline-flex items-center gap-2.5"
+              aria-label="BlackZero Technologies Home"
             >
-              {column.categories.map((category) => (
-                <div key={category.id}>
-                  {/* Category Header */}
-                  <div className="flex items-center justify-between gap-2">
-                    {category.href ? (
-                      <Link
-                        href={category.href}
-                        className="group/cat inline-flex items-center gap-2 text-[19px] font-semibold tracking-[-0.01em] text-white transition-colors hover:text-[#FF6858]"
-                      >
-                        <span>{category.title}</span>
-                        <svg
-                          width="15"
-                          height="15"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.3"
-                          className="text-[#FF6858] transition-transform duration-300 group-hover/cat:translate-x-1"
-                        >
-                          <path d="M9 6l6 6-6 6" />
-                        </svg>
-                      </Link>
-                    ) : (
-                      <h3 className="text-[19px] font-semibold tracking-[-0.01em] text-white">
-                        {category.title}
-                      </h3>
-                    )}
-                  </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E7A16D]/25 bg-white transition-transform duration-500 group-hover/brand:rotate-12 group-hover/brand:scale-105">
+                <Image
+                  src="/logo.png"
+                  alt="BlackZero Technologies Logo"
+                  width={44}
+                  height={44}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <span className="whitespace-nowrap text-[14.5px] font-bold tracking-[0.12em] text-[#FFFFFF] transition-colors duration-300 group-hover/brand:text-[#E7A16D]">
+                BLACKZERO TECHNOLOGIES
+              </span>
+            </Link>
 
-                  {/* Module List with Chevron Icons */}
-                  <ul className="mt-4 space-y-2.5 overflow-hidden">
-                    {category.items.map((item) => {
-                      const itemKey = `${category.id}-${item.label}`;
-                      const isDimmed =
-                        hoveredItem !== null && hoveredItem !== itemKey;
+            <p className="mt-4 max-w-[340px] text-[15px] leading-[1.7] text-[#F5F2ED]/80">
+              BlackZero Technologies is an enterprise technology partner helping
+              businesses modernize operations, integrate AI, and build unified
+              software platforms that drive lasting business impact.
+            </p>
 
-                      return (
-                        <li key={item.label}>
-                          <Link
-                            href={item.href}
-                            onMouseEnter={() => setHoveredItem(itemKey)}
-                            onMouseLeave={() => setHoveredItem(null)}
-                            className={`group/link inline-flex items-center gap-2 text-[17px] leading-snug transition-all duration-200 ${
-                              isDimmed
-                                ? "text-white/45"
-                                : "text-[#c4cdd9] hover:translate-x-1.5 hover:text-white"
-                            }`}
-                          >
-                            {/* Animated Chevron Icon on Every Module */}
-                            <svg
-                              width="14"
-                              height="14"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.4"
-                              className="shrink-0 text-[#FF6858]/80 transition-all duration-200 group-hover/link:translate-x-0.5 group-hover/link:text-[#FF6858]"
-                            >
-                              <path d="M9 6l6 6-6 6" />
-                            </svg>
-
-                            <span>{item.label}</span>
-
-                            {item.badge && (
-                              <span
-                                className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider ${
-                                  item.badge === "TRENDING"
-                                    ? "bg-[#FF6858]/20 text-[#FF6858]"
-                                    : item.badge === "LIVE"
-                                    ? "bg-emerald-400/15 text-emerald-300"
-                                    : "bg-sky-400/20 text-sky-300"
-                                }`}
-                              >
-                                {item.badge}
-                              </span>
-                            )}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
+            <div className="mt-6">
+              <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#E7A16D]">
+                Follow Us
+              </p>
+              <div className="mt-3 flex items-center gap-2.5">
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E7A16D]/25 bg-[#2A1A10] text-[#F5F2ED] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:border-[#E7A16D] hover:bg-[#A75D20] hover:text-[#FFFFFF] hover:shadow-[0_8px_20px_rgba(231,161,109,0.28)]"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* MIDDLE BRAND, CONTACT & SOCIAL SECTION */}
-        <div
-          style={{ transitionDelay: "280ms" }}
-          className={`mt-16 border-t border-white/15 pt-12 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
-        >
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-            {/* Left: Contact Details, Head Office & Summary */}
-            <div className="max-w-[640px] lg:col-span-7">
-              <div className="space-y-3.5 text-[17px] text-white">
+          {/* COLUMN 2: QUICK LINKS */}
+          <div
+            style={{ transitionDelay: "110ms" }}
+            className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            }`}
+          >
+            <h3 className="footer-heading text-[16px] font-bold text-[#FFFFFF]">
+              Quick Links
+            </h3>
+            <div className="animate-pulse-line mt-2 h-[2px] w-10 bg-[#E7A16D]" />
+
+            <ul className="mt-5 space-y-2.5">
+              {QUICK_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="group/item inline-flex items-center gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
+                  >
+                    <ChevronIcon />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* COLUMN 3: SERVICES */}
+          <div
+            style={{ transitionDelay: "165ms" }}
+            className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            }`}
+          >
+            <h3 className="footer-heading text-[16px] font-bold text-[#FFFFFF]">
+              Services
+            </h3>
+            <div className="animate-pulse-line mt-2 h-[2px] w-10 bg-[#E7A16D]" />
+
+            <ul className="mt-5 space-y-2.5">
+              {SERVICE_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="group/item inline-flex items-start gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
+                  >
+                    <span className="mt-0.5">
+                      <ChevronIcon />
+                    </span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* COLUMN 4: PRODUCTS */}
+          <div
+            style={{ transitionDelay: "220ms" }}
+            className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            }`}
+          >
+            <h3 className="footer-heading text-[16px] font-bold text-[#FFFFFF]">
+              Products
+            </h3>
+            <div className="animate-pulse-line mt-2 h-[2px] w-10 bg-[#E7A16D]" />
+
+            <ul className="mt-5 space-y-2.5">
+              {PRODUCT_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="group/item inline-flex items-start gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
+                  >
+                    <span className="mt-0.5">
+                      <ChevronIcon />
+                    </span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* COLUMN 5: CONTACT */}
+          <div
+            style={{ transitionDelay: "330ms" }}
+            className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            }`}
+          >
+            <h3 className="footer-heading text-[16px] font-bold text-[#FFFFFF]">
+              Contact
+            </h3>
+            <div className="animate-pulse-line mt-2 h-[2px] w-10 bg-[#E7A16D]" />
+
+            <ul className="mt-5 space-y-4 text-[14.5px] text-[#FFFFFF]">
+              <li>
                 <a
                   href="tel:+923244333267"
-                  className="group/contact flex w-fit items-center gap-3.5 transition-colors hover:text-[#FF6858]"
+                  className="group/item inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
                 >
+                  <ChevronIcon />
                   <svg
-                    width="17"
-                    height="17"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="shrink-0 text-white transition-colors group-hover/contact:text-[#FF6858]"
+                    className="shrink-0 text-[#E7A16D]"
                   >
-                    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+                    <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
                   </svg>
-                  <span className="tracking-wide">+92 324 4333267</span>
+                  <span>+92 324 4333267</span>
                 </a>
+              </li>
 
+              <li>
                 <a
                   href="mailto:info@blackzero.org"
-                  className="group/contact flex w-fit items-center gap-3.5 transition-colors hover:text-[#FF6858]"
+                  className="group/item inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
                 >
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    className="shrink-0 text-white transition-colors group-hover/contact:text-[#FF6858]"
-                  >
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="M22 7l-10 6L2 7" />
-                  </svg>
-                  <span className="tracking-wide">info@blackzero.org</span>
-                </a>
-
-                {/* Integrated Head Office Coordinate Strip */}
-                <div className="group/hq relative mt-2 overflow-hidden rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3.5 transition-all duration-300 hover:border-[#FF6858]/50 hover:bg-white/[0.06]">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-[3px] bg-[#FF6858]"
-                  />
-
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="inline-flex items-center gap-2.5">
-                      <PakistanFlagIcon />
-                      <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.2em] text-[#FF6858]">
-                        Head Office // Pakistan
-                      </span>
-                    </div>
-
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-wider text-white/75">
-                      <span className="relative flex h-2 w-2 items-center justify-center">
-                        <span className="absolute h-full w-full animate-ping rounded-full bg-[#FF6858] opacity-75" />
-                        <span className="relative h-1.5 w-1.5 rounded-full bg-[#FF6858]" />
-                      </span>
-                      LAHORE · PKT (UTC+5)
-                    </span>
-                  </div>
-
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-white/95">
-                    Hotel MayFair 4th floor, 50-52, E - III, Commercial Zone,
-                    Gulberg III, 54660, Lahore, Punjab.
-                  </p>
-                </div>
-              </div>
-
-              <p className="mt-5 text-[16px] leading-[1.7] text-[#8d9cb3]">
-                BlackZero Technologies is an enterprise technology partner
-                helping businesses modernize operations, integrate AI, and build
-                unified software platforms that drive lasting business impact.
-              </p>
-            </div>
-
-            {/* Right: Find Us Elsewhere Social Buttons */}
-            <div className="lg:col-span-5 lg:pl-12">
-              <p className="font-mono text-[13px] font-medium uppercase tracking-[0.22em] text-white">
-                FIND US ELSEWHERE
-              </p>
-
-              <div className="mt-4 flex items-center gap-3">
-                {/* Facebook */}
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Facebook"
-                  className="group/soc flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/15 bg-transparent text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF6858] hover:bg-[#FF6858]"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-                  </svg>
-                </a>
-
-                {/* LinkedIn */}
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                  className="group/soc flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/15 bg-transparent text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF6858] hover:bg-[#FF6858]"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
-                  </svg>
-                </a>
-
-                {/* Instagram */}
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram"
-                  className="group/soc flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/15 bg-transparent text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF6858] hover:bg-[#FF6858]"
-                >
+                  <ChevronIcon />
                   <svg
                     width="16"
                     height="16"
@@ -471,57 +361,68 @@ export default function Footer() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
+                    className="shrink-0 text-[#E7A16D]"
                   >
-                    <rect x="2" y="2" width="20" height="20" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M22 7l-10 6L2 7" />
                   </svg>
+                  <span>info@blackzero.org</span>
                 </a>
+              </li>
 
-                {/* YouTube */}
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="YouTube"
-                  className="group/soc flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/15 bg-transparent text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF6858] hover:bg-[#FF6858]"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              <li>
+                <div className="group/item inline-flex items-start gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]">
+                  <span className="mt-1">
+                    <ChevronIcon />
+                  </span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="mt-0.5 shrink-0 text-[#E7A16D]"
+                  >
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
                   </svg>
-                </a>
-              </div>
-            </div>
+                  <span className="leading-relaxed">
+                    Hotel MayFair 4th floor, 50-52, E - III, Commercial Zone,
+                    Gulberg III, 54660, Lahore, Punjab.
+                  </span>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
+      </div>
 
-        {/* BOTTOM LEGAL & UTILITY BAR */}
-        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/15 pt-7 text-[14px] text-[#9eb0c9] sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-3">
-            <span>© 2026 BlackZero Technologies | All rights reserved.</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {LEGAL_LINKS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="group/legal inline-flex items-center gap-1 text-[#c4cdd9] transition-colors hover:text-white"
-              >
-                <span>{item.label}</span>
-                <svg
-                  width="11"
-                  height="11"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.3"
-                  className="text-[#FF6858] opacity-0 transition-all duration-200 group-hover/legal:translate-x-0.5 group-hover/legal:opacity-100"
-                >
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              </Link>
-            ))}
+      {/* BOTTOM LEGAL BAR */}
+      <div className="relative z-10 border-t border-[#E7A16D]/20">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-6 py-5 text-[13.5px] text-[#F5F2ED]/65 sm:flex-row sm:px-8 lg:px-12">
+          <p>© 2026 BlackZero Technologies. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href="/privacy-policy"
+              className="transition-colors hover:text-[#E7A16D]"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/return-policy"
+              className="transition-colors hover:text-[#E7A16D]"
+            >
+              Return Policy
+            </Link>
+            <Link
+              href="/terms-and-conditions"
+              className="transition-colors hover:text-[#E7A16D]"
+            >
+              Terms and Conditions
+            </Link>
           </div>
         </div>
       </div>

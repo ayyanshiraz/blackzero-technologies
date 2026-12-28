@@ -55,7 +55,7 @@ function ProductShowcaseRow({
     <section
       id={`showcase-${item.id}`}
       ref={sectionRef}
-      className="relative grid scroll-mt-28 grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] border border-[#e5e9f2] bg-white px-6 py-7 shadow-[0_16px_48px_rgba(15,23,42,0.06)] sm:px-10 sm:py-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-9"
+      className="relative grid scroll-mt-28 grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-7 shadow-[0_16px_48px_rgba(11,10,8,0.06)] sm:px-10 sm:py-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-9"
     >
       {/* Text Column */}
       <div
@@ -64,22 +64,22 @@ function ProductShowcaseRow({
         } ${inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
       >
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs font-bold tracking-widest text-[#FF6858]">
+          <span className="font-mono text-xs font-bold tracking-widest text-[#E7A16D]">
             {item.index}
           </span>
         </div>
 
-        <h2 className="erp-hero-marker mt-2 text-[32px] font-bold leading-[1.14] tracking-[-0.02em] text-[#0b1930] sm:text-[38px]">
+        <h2 className="erp-hero-marker mt-2 text-[32px] font-bold leading-[1.14] tracking-[-0.02em] text-[#0B0A08] sm:text-[38px]">
           {item.title}
         </h2>
 
-        <p className="mt-3 max-w-[520px] text-[15px] leading-[1.58] text-[#475569]">
+        <p className="mt-3 max-w-[520px] text-[15px] leading-[1.58] text-[#0B0A08]/75">
           {item.leadText}
         </p>
 
-        {/* Original Subheading + All Coral Capability Capsules */}
+        {/* Original Subheading + All Capability Capsules */}
         <div className="mt-4">
-          <h3 className="text-[14px] font-bold text-[#001845]">
+          <h3 className="text-[14px] font-bold text-[#0B0A08]">
             {item.subHeading}
           </h3>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -87,7 +87,7 @@ function ProductShowcaseRow({
               <Link
                 key={cap}
                 href={item.href}
-                className="inline-flex items-center rounded-full bg-[#FF6858] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(255,104,88,0.24)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#f25949]"
+                className="inline-flex items-center rounded-full bg-[#E7A16D] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(231,161,109,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#A75D20]"
               >
                 {cap}
               </Link>
@@ -96,7 +96,7 @@ function ProductShowcaseRow({
         </div>
 
         {/* Original Closing Paragraph */}
-        <p className="mt-3.5 max-w-[520px] text-[14.5px] leading-[1.58] text-[#475569]">
+        <p className="mt-3.5 max-w-[520px] text-[14.5px] leading-[1.58] text-[#0B0A08]/75">
           {item.closingText}
         </p>
 
@@ -104,11 +104,11 @@ function ProductShowcaseRow({
         <div className="mt-5">
           <Link
             href={item.href}
-            className="group/btn relative inline-flex items-center gap-2.5 overflow-hidden rounded-[6px] bg-[#001845] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(0,24,69,0.22)] transition-transform duration-200 ease-out hover:-translate-y-0.5"
+            className="group/btn relative inline-flex items-center gap-2.5 overflow-hidden rounded-[6px] bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-transform duration-200 ease-out hover:-translate-y-0.5"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-0 -translate-x-full bg-[#FF6858] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0"
+              className="absolute inset-0 -translate-x-full bg-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0"
             />
             <span className="relative z-10">Learn more</span>
             <svg
@@ -132,7 +132,7 @@ function ProductShowcaseRow({
           isImageLeft ? "lg:order-1" : "lg:order-2"
         } ${inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
       >
-        <div className="relative overflow-hidden rounded-[18px] border border-[#1e293b] bg-[#0b1628] shadow-[0_24px_60px_rgba(11,25,48,0.22)]">
+        <div className="relative overflow-hidden rounded-[18px] border border-[#0B0A08]/20 bg-[#0B0A08] shadow-[0_24px_60px_rgba(11,10,8,0.18)]">
           <img
             src={item.imageSrc}
             alt={item.imageAlt}
@@ -266,7 +266,7 @@ export default function HomeClient({
   productShowcases,
 }: HomeClientProps) {
   return (
-    <main className="hero-font relative min-h-screen bg-white text-[#161513]">
+    <main className="hero-font relative min-h-screen bg-[#F5F2ED] text-[#0B0A08]">
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@200;300;400;600;700&display=swap");
 
@@ -277,15 +277,15 @@ export default function HomeClient({
         .erp-hero-marker {
           font-family: "Merriweather", Georgia, serif;
           font-weight: 700;
-          text-shadow: 3px 3px 0px rgba(0, 24, 69, 0.16);
+          text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
         }
 
         .hero-grid-surface {
-          background-color: #f8f9fc;
+          background-color: #2A1A10;
           background-image:
-            radial-gradient(circle at 92% 78%, rgba(255, 118, 96, 0.14) 0%, rgba(255, 180, 165, 0.08) 28%, rgba(248, 249, 252, 0) 58%),
-            linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
           background-size: 100% 100%, 72px 72px, 72px 72px;
         }
 
@@ -317,27 +317,27 @@ export default function HomeClient({
       `}</style>
 
       {/* HERO SECTION */}
-      <section className="hero-grid-surface relative -mt-32 overflow-hidden border-b border-[#e8ecf4] px-6 pt-32 pb-12 sm:-mt-32 sm:pt-32 sm:pb-14 lg:px-12">
+      <section className="hero-grid-surface relative -mt-32 overflow-hidden border-b border-[#F0D4BB] px-6 pt-32 pb-12 sm:-mt-32 sm:pt-32 sm:pb-14 lg:px-12">
         <div className="relative z-10 mx-auto max-w-[1240px]">
           {/* Centered Hero Copy & CTAs */}
           <div className="mx-auto mt-2 flex max-w-[880px] flex-col items-center text-center sm:mt-3">
             {/* Release Eyebrow Pill */}
-            <div className="inline-flex items-center rounded-full border border-[#e2e6ef] bg-white/90 px-4 py-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.05)] backdrop-blur-sm">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#475569] sm:text-[12px]">
+            <div className="inline-flex items-center rounded-full border border-[#F0D4BB] bg-[#E7A16D] px-4 py-1.5 shadow-[0_2px_8px_rgba(231,161,109,0.22)] backdrop-blur-sm">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white sm:text-[12px]">
                 ENTERPRISE AI + SOFTWARE PLATFORM
               </span>
             </div>
 
             {/* Two-Line Headline */}
-            <h1 className="erp-hero-marker mt-7 text-[40px] font-bold leading-[1.12] tracking-[-0.028em] text-[#0b1930] sm:text-[54px] lg:text-[62px]">
+            <h1 className="erp-hero-marker mt-7 text-[40px] font-bold leading-[1.12] tracking-[-0.028em] text-[#FFFFFF] sm:text-[54px] lg:text-[62px]">
               Building{" "}
-              <span className="text-[#ff6a5b]">Intelligent Systems</span>
+              <span className="text-[#E7A16D]">Intelligent Systems</span>
               <br />
               for Global Enterprise Scale.
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-5 max-w-[630px] text-[16px] leading-[1.6] text-[#475569] sm:text-[18px]">
+            <p className="mt-5 max-w-[630px] text-[16px] leading-[1.6] text-[#F5F2ED]/85 sm:text-[18px]">
               Architecting secure custom enterprise ERP, CRM solutions, AI
               Auditor, and automated workflows synchronized in real time.
             </p>
@@ -346,7 +346,7 @@ export default function HomeClient({
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="#showcase-erp"
-                className="inline-flex items-center gap-2 rounded-[8px] bg-[#ff6858] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(255,104,88,0.34)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f25949]"
+                className="inline-flex items-center gap-2 rounded-[8px] bg-[#A75D20] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D]"
               >
                 <span>Explore Enterprise Suite</span>
                 <svg
@@ -365,7 +365,7 @@ export default function HomeClient({
 
               <a
                 href="#showcase-crm"
-                className="inline-flex items-center gap-2 rounded-[8px] border border-[#cbd5e1] bg-white px-6 py-3 text-[15px] font-semibold text-[#0f172a] shadow-[0_4px_14px_rgba(15,23,42,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#94a3b8]"
+                className="inline-flex items-center gap-2 rounded-[8px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[15px] font-semibold text-[#0B0A08] shadow-[0_4px_14px_rgba(11,10,8,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A75D20]"
               >
                 <svg
                   width="13"
@@ -385,7 +385,7 @@ export default function HomeClient({
           </div>
 
           {/* Bottom 4-Card Enterprise Suite Dock */}
-          <div className="mt-8 rounded-[20px] border border-[#e3e7f0] bg-white/55 p-3 shadow-[0_12px_36px_rgba(15,23,42,0.04)] backdrop-blur-sm sm:mt-10 sm:p-4">
+          <div className="mt-8 sm:mt-10">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
               {products
                 .filter((product) => product.id !== "clearsight")
@@ -395,28 +395,28 @@ export default function HomeClient({
                     <Link
                       key={product.id}
                       href={product.href}
-                      className="group flex flex-col justify-between rounded-[14px] border border-[#0f2957] bg-[#001845] p-5 shadow-[0_4px_16px_rgba(0,24,69,0.18)] transition-all duration-200 hover:-translate-y-1 hover:border-[#ff6a5b]/70 hover:shadow-[0_10px_28px_rgba(0,24,69,0.28)]"
+                      className="group flex flex-col justify-between rounded-[14px] border border-[#F0D4BB] bg-[#FFFFFF] p-5 shadow-[0_4px_16px_rgba(11,10,8,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#E7A16D] hover:shadow-[0_10px_28px_rgba(167,93,32,0.14)]"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/10 text-white shadow-sm transition-colors duration-200 group-hover:bg-[#ff6858]">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#A75D20] text-white shadow-sm transition-colors duration-200 group-hover:bg-[#E7A16D]">
                             {meta.icon}
                           </span>
-                          <span className="rounded-[6px] bg-[#ff6858]/20 px-2 py-0.5 font-mono text-[10px] font-bold text-[#ff8a7e]">
+                          <span className="rounded-[6px] bg-[#F0D4BB]/50 px-2 py-0.5 font-mono text-[10px] font-bold text-[#A75D20]">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
                         </div>
 
-                        <h3 className="mt-4 text-[15px] font-bold uppercase tracking-[0.02em] text-white">
+                        <h3 className="mt-4 text-[15px] font-bold uppercase tracking-[0.02em] text-[#0B0A08]">
                           {meta.displayTitle}
                         </h3>
                       </div>
 
-                      <div className="mt-7 border-t border-white/15 pt-3">
-                        <p className="text-[14px] font-bold leading-snug text-white">
+                      <div className="mt-7 border-t border-[#F0D4BB]/70 pt-3">
+                        <p className="text-[14px] font-bold leading-snug text-[#0B0A08]">
                           {meta.metricHeadline}
                         </p>
-                        <p className="mt-0.5 text-[11.5px] font-medium text-white/70">
+                        <p className="mt-0.5 text-[11.5px] font-medium text-[#0B0A08]/65">
                           {meta.metricSub}
                         </p>
                       </div>

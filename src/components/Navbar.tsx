@@ -13,7 +13,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Products", href: "/products", hasDropdown: true },
-  { label: "Services", href: "/services" },
+  { label: "Services", href: "/services", hasDropdown: true },
   { label: "Resources", href: "/resources", hasDropdown: true },
   { label: "Contact", href: "/contact" },
 ];
@@ -93,6 +93,39 @@ const PRODUCT_LINKS = [
   },
 ];
 
+const SERVICE_LINKS = [
+  {
+    code: "01",
+    title: "AI and Software Hub",
+    href: "/services/ai-software-hub",
+  },
+  {
+    code: "02",
+    title: "Data Analytics",
+    href: "/services/data-analytics",
+  },
+  {
+    code: "03",
+    title: "Advanced Website and Portal Systems",
+    href: "/services/web-portals",
+  },
+  {
+    code: "04",
+    title: "Hybrid SEO Services (Traditional + AI)",
+    href: "/services/hybrid-seo",
+  },
+  {
+    code: "05",
+    title: "Marketing",
+    href: "/services/marketing",
+  },
+  {
+    code: "06",
+    title: "Creative Design Studio",
+    href: "/services/creative-design-studio",
+  },
+];
+
 const MOBILE_RESOURCE_LINKS = [
   { label: "About", href: "/about" },
   { label: "Blogs", href: "/blogs" },
@@ -112,10 +145,10 @@ export default function Navbar() {
   const lastLensLeftRef = useRef(0);
 
   const [appsOpen, setAppsOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
 
   // Pointer coordinates inside the floating pill for live rim refraction
@@ -148,6 +181,7 @@ export default function Navbar() {
     cancelCloseDropdown();
     closeDropdownTimerRef.current = window.setTimeout(() => {
       setAppsOpen(false);
+      setServicesOpen(false);
       setResourcesOpen(false);
     }, 120);
   }
@@ -157,10 +191,6 @@ export default function Navbar() {
     function handleScroll() {
       const y = window.scrollY;
       setScrolled(y > 10);
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(Math.max(y / maxScroll, 0), 1) : 0;
-      setScrollProgress(ratio);
     }
 
     handleScroll();
@@ -171,6 +201,7 @@ export default function Navbar() {
   // Close dropdown and mobile drawer on route navigation
   useEffect(() => {
     setAppsOpen(false);
+    setServicesOpen(false);
     setResourcesOpen(false);
     setMobileOpen(false);
   }, [pathname]);
@@ -182,6 +213,7 @@ export default function Navbar() {
       if (!pillRef.current.contains(e.target as Node)) {
         cancelCloseDropdown();
         setAppsOpen(false);
+        setServicesOpen(false);
         setResourcesOpen(false);
       }
     }
@@ -328,10 +360,10 @@ export default function Navbar() {
         .brand-wordmark-shimmer {
           background: linear-gradient(
             110deg,
-            #ffffff 25%,
-            #F4EDE0 45%,
-            #FF6B5B 52%,
-            #ffffff 70%
+            #FFFFFF 25%,
+            #E7A16D 45%,
+            #F5F2ED 52%,
+            #FFFFFF 70%
           );
           background-size: 220% auto;
           -webkit-background-clip: text;
@@ -371,10 +403,10 @@ export default function Navbar() {
           setRimPointer((prev) => ({ ...prev, active: false }));
           scheduleCloseDropdown();
         }}
-        className={`nav-entrance pointer-events-auto relative mx-auto flex w-full max-w-[1320px] items-center justify-between rounded-full bg-[#001845] px-6 transition-all duration-300 ease-out sm:px-8 lg:px-10 ${
+        className={`nav-entrance pointer-events-auto relative mx-auto flex w-full max-w-[1320px] items-center justify-between rounded-full border border-[#E7A16D]/25 bg-[#1A100A] px-6 transition-all duration-300 ease-out sm:px-8 lg:px-10 ${
           scrolled
-            ? "h-[64px] shadow-[0_16px_40px_rgba(0,24,69,0.34)]"
-            : "h-[68px] shadow-[0_12px_32px_rgba(0,24,69,0.24)]"
+            ? "h-[64px] shadow-[0_16px_40px_rgba(0,0,0,0.45)]"
+            : "h-[68px] shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
         }`}
       >
         {/* CLIPPED INTERIOR FX LAYER (KEEPS DROPDOWN UNCLIPPED) */}
@@ -387,29 +419,21 @@ export default function Navbar() {
             className="absolute inset-0 rounded-full transition-opacity duration-300"
             style={{
               opacity: rimPointer.active ? 1 : 0,
-              background: `radial-gradient(240px circle at ${rimPointer.x}px ${rimPointer.y}px, rgba(255, 107, 91, 0.24), rgba(244, 237, 224, 0.08) 45%, transparent 75%)`,
+              background: `radial-gradient(240px circle at ${rimPointer.x}px ${rimPointer.y}px, rgba(231, 161, 109, 0.18), rgba(167, 93, 32, 0.1) 45%, transparent 75%)`,
             }}
           />
 
           {/* Precision inner glass rim */}
-          <div className="absolute inset-[1px] rounded-full border border-white/12" />
+          <div className="absolute inset-[1px] rounded-full border border-[#E7A16D]/15" />
 
           {/* Subtle top specular hairline */}
           <div
-            className="absolute top-0 h-[1.5px] w-44 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#FF6B5B]/80 to-transparent transition-opacity duration-300"
+            className="absolute top-0 h-[1.5px] w-44 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#E7A16D]/90 to-transparent transition-opacity duration-300"
             style={{
               left: `${rimPointer.x}px`,
               opacity: rimPointer.active ? 1 : 0,
             }}
           />
-
-          {/* Live scroll perimeter telemetry filament */}
-          <div className="absolute bottom-0 left-8 right-8 h-[2px] overflow-hidden rounded-full bg-white/5">
-            <div
-              className="h-full origin-left bg-gradient-to-r from-[#FF6B5B]/60 via-[#FF6B5B] to-[#F4EDE0] transition-transform duration-150 ease-out"
-              style={{ transform: `scaleX(${scrollProgress})` }}
-            />
-          </div>
         </div>
 
         {/* LEFT: LOGO + BLACKZERO TECHNOLOGIES WORDMARK */}
@@ -430,8 +454,8 @@ export default function Navbar() {
             />
           </div>
 
-          {/* Uniform White Single-Line Wordmark */}
-          <span className="brand-wordmark-shimmer whitespace-nowrap text-[13.5px] font-bold tracking-[0.12em] text-white transition-all duration-300 group-hover:tracking-[0.15em] sm:text-[14.5px]">
+          {/* Uniform Single-Line Wordmark */}
+          <span className="brand-wordmark-shimmer whitespace-nowrap text-[13.5px] font-bold tracking-[0.12em] text-[#FFFFFF] transition-all duration-300 group-hover:tracking-[0.15em] sm:text-[14.5px]">
             BLACKZERO TECHNOLOGIES
           </span>
         </Link>
@@ -446,7 +470,7 @@ export default function Navbar() {
           {/* Elastic velocity-stretched optical pill centered cleanly behind hovered link */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-0 h-9 rounded-full border border-white/15 bg-white/10 transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute top-1/2 left-0 h-9 rounded-full border border-[#E7A16D]/25 bg-[#2A1A10] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               width: `${lens.width}px`,
               opacity: lens.visible ? 1 : 0,
@@ -457,7 +481,7 @@ export default function Navbar() {
           {/* Synchronized top optical caliper needle flush with navbar top */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-[3px] w-6 rounded-full bg-[#FF6B5B] shadow-[0_0_12px_#FF6B5B] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute top-0 left-0 h-[3px] w-6 rounded-full bg-[#E7A16D] shadow-[0_0_12px_#E7A16D] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               opacity: lens.visible ? 1 : 0,
               transform: `translate3d(${lens.center - 12}px, 0, 0)`,
@@ -467,7 +491,7 @@ export default function Navbar() {
           {/* Synchronized bottom optical caliper needle flush with navbar bottom */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-0 h-[3px] w-6 rounded-full bg-[#F4EDE0] shadow-[0_0_10px_rgba(244,237,224,0.75)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute bottom-0 left-0 h-[3px] w-6 rounded-full bg-[#A75D20] shadow-[0_0_10px_rgba(167,93,32,0.45)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               opacity: lens.visible ? 1 : 0,
               transform: `translate3d(${lens.center - 12}px, 0, 0)`,
@@ -484,6 +508,7 @@ export default function Navbar() {
                   className="relative flex h-full items-center"
                   onMouseEnter={() => {
                     cancelCloseDropdown();
+                    setServicesOpen(false);
                     setResourcesOpen(false);
                     setAppsOpen(true);
                     handleNavItemEnter(item.label);
@@ -493,13 +518,14 @@ export default function Navbar() {
                     ref={(el) => {
                       itemRefs.current[item.label] = el;
                     }}
-                    className="group relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-white/90 transition-colors hover:text-white"
+                    className="group relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-[#F5F2ED]/85 transition-colors hover:text-[#FFFFFF]"
                   >
                     <Link
                       href={item.href}
                       onClick={() => {
                         cancelCloseDropdown();
                         setAppsOpen(false);
+                        setServicesOpen(false);
                         setResourcesOpen(false);
                       }}
                       className="relative block h-[20px] overflow-hidden leading-[20px]"
@@ -509,7 +535,7 @@ export default function Navbar() {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-full block text-[#FF6B5B] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                        className="absolute inset-x-0 top-full block text-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
                       >
                         {item.label}
                       </span>
@@ -520,6 +546,7 @@ export default function Navbar() {
                       onClick={(e) => {
                         e.stopPropagation();
                         cancelCloseDropdown();
+                        setServicesOpen(false);
                         setResourcesOpen(false);
                         setAppsOpen((prev) => !prev);
                       }}
@@ -535,7 +562,7 @@ export default function Navbar() {
                         stroke="currentColor"
                         strokeWidth="2.2"
                         className={`transition-transform duration-300 ${
-                          appsOpen ? "rotate-180 text-[#FF6B5B]" : "text-white/70"
+                          appsOpen ? "rotate-180 text-[#E7A16D]" : "text-[#F5F2ED]/70"
                         }`}
                       >
                         <path d="M6 9l6 6 6-6" />
@@ -543,12 +570,12 @@ export default function Navbar() {
                     </button>
                   </div>
 
-                  {/* EXACT DROPDOWN MATCHING SCREENSHOT WITH CORAL HOVER BAR */}
+                  {/* DROPDOWN WITH WARM PEACH HOVER BAR */}
                   {appsOpen && (
                     <div
                       onMouseEnter={cancelCloseDropdown}
                       onMouseLeave={scheduleCloseDropdown}
-                      className="prism-dropdown absolute left-0 top-full z-40 mt-2 w-[260px] rounded-[28px] border border-white/10 bg-[#001845] px-7 py-6 shadow-[0_24px_60px_rgba(0,24,69,0.45)]"
+                      className="prism-dropdown absolute left-0 top-full z-40 mt-2 w-[260px] rounded-[28px] border border-[#E7A16D]/25 bg-[#1A100A] px-7 py-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
                     >
                       <ul className="space-y-4">
                         {PRODUCT_LINKS.map((product) => (
@@ -556,10 +583,106 @@ export default function Navbar() {
                             <Link
                               href={product.href}
                               onClick={() => setAppsOpen(false)}
-                              className="group/item flex items-center text-[14.5px] font-semibold leading-snug text-white/80 transition-colors hover:text-white"
+                              className="group/item flex items-center text-[14.5px] font-semibold leading-snug text-[#F5F2ED]/85 transition-colors hover:text-[#E7A16D]"
                             >
-                              <span className="mr-0 inline-block h-[1.5px] w-0 shrink-0 bg-[#FF6B5B] transition-all duration-200 group-hover/item:mr-2.5 group-hover/item:w-3" />
+                              <span className="mr-0 inline-block h-[1.5px] w-0 shrink-0 bg-[#E7A16D] transition-all duration-200 group-hover/item:mr-2.5 group-hover/item:w-3" />
                               <span>{product.title}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            if (item.hasDropdown && item.label === "Services") {
+              return (
+                <div
+                  key={item.label}
+                  className="relative flex h-full items-center"
+                  onMouseEnter={() => {
+                    cancelCloseDropdown();
+                    setAppsOpen(false);
+                    setResourcesOpen(false);
+                    setServicesOpen(true);
+                    handleNavItemEnter(item.label);
+                  }}
+                >
+                  <div
+                    ref={(el) => {
+                      itemRefs.current[item.label] = el;
+                    }}
+                    className="group relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-[#F5F2ED]/85 transition-colors hover:text-[#FFFFFF]"
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        cancelCloseDropdown();
+                        setAppsOpen(false);
+                        setServicesOpen(false);
+                        setResourcesOpen(false);
+                      }}
+                      className="relative block h-[20px] overflow-hidden leading-[20px]"
+                    >
+                      <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+                        {item.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-full block text-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                      >
+                        {item.label}
+                      </span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        cancelCloseDropdown();
+                        setAppsOpen(false);
+                        setResourcesOpen(false);
+                        setServicesOpen((prev) => !prev);
+                      }}
+                      aria-expanded={servicesOpen}
+                      aria-label="Toggle Services menu"
+                      className="inline-flex cursor-pointer items-center justify-center"
+                    >
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        className={`transition-transform duration-300 ${
+                          servicesOpen ? "rotate-180 text-[#E7A16D]" : "text-[#F5F2ED]/70"
+                        }`}
+                      >
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  {/* DROPDOWN WITH WARM PEACH HOVER BAR */}
+                  {servicesOpen && (
+                    <div
+                      onMouseEnter={cancelCloseDropdown}
+                      onMouseLeave={scheduleCloseDropdown}
+                      className="prism-dropdown absolute left-0 top-full z-40 mt-2 w-[260px] rounded-[28px] border border-[#E7A16D]/25 bg-[#1A100A] px-7 py-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+                    >
+                      <ul className="space-y-4">
+                        {SERVICE_LINKS.map((service) => (
+                          <li key={service.href}>
+                            <Link
+                              href={service.href}
+                              onClick={() => setServicesOpen(false)}
+                              className="group/item flex items-center text-[14.5px] font-semibold leading-snug text-[#F5F2ED]/85 transition-colors hover:text-[#E7A16D]"
+                            >
+                              <span className="mr-0 inline-block h-[1.5px] w-0 shrink-0 bg-[#E7A16D] transition-all duration-200 group-hover/item:mr-2.5 group-hover/item:w-3" />
+                              <span>{service.title}</span>
                             </Link>
                           </li>
                         ))}
@@ -578,6 +701,7 @@ export default function Navbar() {
                   onMouseEnter={() => {
                     cancelCloseDropdown();
                     setAppsOpen(false);
+                    setServicesOpen(false);
                     setResourcesOpen(true);
                     handleNavItemEnter(item.label);
                   }}
@@ -590,13 +714,14 @@ export default function Navbar() {
                     onClick={() => {
                       cancelCloseDropdown();
                       setAppsOpen(false);
+                      setServicesOpen(false);
                       setResourcesOpen((prev) => !prev);
                     }}
                     aria-expanded={resourcesOpen}
                     className={`group relative flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors ${
                       isActive || resourcesOpen
-                        ? "text-[#FF6B5B]"
-                        : "text-white/90 hover:text-white"
+                        ? "text-[#E7A16D]"
+                        : "text-[#F5F2ED]/85 hover:text-[#FFFFFF]"
                     }`}
                   >
                     {/* Split-shutter kinetic slot-reel text */}
@@ -606,7 +731,7 @@ export default function Navbar() {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-full block text-[#FF6B5B] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                        className="absolute inset-x-0 top-full block text-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
                       >
                         {item.label}
                       </span>
@@ -619,19 +744,19 @@ export default function Navbar() {
                       stroke="currentColor"
                       strokeWidth="2.2"
                       className={`transition-transform duration-300 ${
-                        resourcesOpen ? "rotate-180 text-[#FF6B5B]" : "text-white/70"
+                        resourcesOpen ? "rotate-180 text-[#E7A16D]" : "text-[#F5F2ED]/70"
                       }`}
                     >
                       <path d="M6 9l6 6 6-6" />
                     </svg>
                   </button>
 
-                  {/* EXACT DROPDOWN MATCHING SCREENSHOT WITH CORAL HOVER BAR */}
+                  {/* DROPDOWN WITH WARM PEACH HOVER BAR */}
                   {resourcesOpen && (
                     <div
                       onMouseEnter={cancelCloseDropdown}
                       onMouseLeave={scheduleCloseDropdown}
-                      className="prism-dropdown absolute left-0 top-full z-40 mt-2 w-[260px] rounded-[28px] border border-white/10 bg-[#001845] px-7 py-6 shadow-[0_24px_60px_rgba(0,24,69,0.45)]"
+                      className="prism-dropdown absolute left-0 top-full z-40 mt-2 w-[260px] rounded-[28px] border border-[#E7A16D]/25 bg-[#1A100A] px-7 py-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
                     >
                       <ul className="space-y-4">
                         {MOBILE_RESOURCE_LINKS.map((subItem) => (
@@ -639,9 +764,9 @@ export default function Navbar() {
                             <Link
                               href={subItem.href}
                               onClick={() => setResourcesOpen(false)}
-                              className="group/item flex items-center text-[14.5px] font-semibold leading-snug text-white/80 transition-colors hover:text-white"
+                              className="group/item flex items-center text-[14.5px] font-semibold leading-snug text-[#F5F2ED]/85 transition-colors hover:text-[#E7A16D]"
                             >
-                              <span className="mr-0 inline-block h-[1.5px] w-0 shrink-0 bg-[#FF6B5B] transition-all duration-200 group-hover/item:mr-2.5 group-hover/item:w-3" />
+                              <span className="mr-0 inline-block h-[1.5px] w-0 shrink-0 bg-[#E7A16D] transition-all duration-200 group-hover/item:mr-2.5 group-hover/item:w-3" />
                               <span>{subItem.label}</span>
                             </Link>
                           </li>
@@ -665,7 +790,7 @@ export default function Navbar() {
                   handleNavItemEnter(item.label);
                 }}
                 className={`group relative rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors ${
-                  isActive ? "text-[#FF6B5B]" : "text-white/90 hover:text-white"
+                  isActive ? "text-[#E7A16D]" : "text-[#F5F2ED]/85 hover:text-[#FFFFFF]"
                 }`}
               >
                 {/* Split-shutter kinetic slot-reel text */}
@@ -675,7 +800,7 @@ export default function Navbar() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-full block text-[#FF6B5B] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                    className="absolute inset-x-0 top-full block text-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
                   >
                     {item.label}
                   </span>
@@ -691,7 +816,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             aria-label="Call us"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#FF6B5B]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D]"
           >
             <svg
               width="16"
@@ -708,7 +833,7 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Language selector"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#FF6B5B]"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D]"
           >
             <svg
               width="16"
@@ -729,7 +854,7 @@ export default function Navbar() {
           <Link
             href="/sign-in"
             aria-label="Account sign in"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#FF6B5B]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D]"
           >
             <svg
               width="16"
@@ -749,7 +874,7 @@ export default function Navbar() {
             onClick={() => setSearchOpen((prev) => !prev)}
             aria-label="Search"
             aria-expanded={searchOpen}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#FF6B5B]"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D]"
           >
             <svg
               width="16"
@@ -774,7 +899,7 @@ export default function Navbar() {
             style={{
               transform: `translate3d(${ctaOffset.x}px, ${ctaOffset.y}px, 0)`,
             }}
-            className="cta-sheen relative inline-flex items-center justify-center overflow-hidden rounded-full bg-[#FF6B5B] px-5 py-2 text-[14px] font-semibold text-white shadow-[0_6px_18px_rgba(255,107,91,0.35)] transition-transform duration-200 ease-out hover:bg-[#ff5644]"
+            className="cta-sheen relative inline-flex items-center justify-center overflow-hidden rounded-full bg-[#A75D20] px-5 py-2 text-[14px] font-semibold text-white shadow-[0_6px_18px_rgba(167,93,32,0.3)] transition-transform duration-200 ease-out"
           >
             <span className="relative z-10">Schedule a demo</span>
           </Link>
@@ -786,7 +911,7 @@ export default function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
-          className="relative z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 md:hidden"
+          className="relative z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#F5F2ED] transition-colors hover:bg-[#2A1A10] md:hidden"
         >
           {mobileOpen ? (
             <svg
@@ -815,11 +940,11 @@ export default function Navbar() {
 
         {/* OPTIONAL SEARCH BAR TOGGLE */}
         {searchOpen && (
-          <div className="prism-dropdown absolute right-0 top-full z-40 mt-3 w-full max-w-sm rounded-2xl border border-white/15 bg-[#001845] p-3 text-white shadow-[0_20px_48px_rgba(0,24,69,0.4)]">
+          <div className="prism-dropdown absolute right-0 top-full z-40 mt-3 w-full max-w-sm rounded-2xl border border-[#E7A16D]/25 bg-[#1A100A] p-3 text-[#F5F2ED] shadow-[0_20px_48px_rgba(0,0,0,0.45)]">
             <input
               type="search"
               placeholder="Search products, services, resources..."
-              className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-sm text-white placeholder-white/55 outline-none focus:border-[#FF6B5B]"
+              className="w-full rounded-xl border border-[#E7A16D]/25 bg-[#2A1A10] px-3.5 py-2 text-sm text-[#FFFFFF] placeholder-[#F5F2ED]/50 outline-none focus:border-[#E7A16D]"
             />
           </div>
         )}
@@ -827,35 +952,52 @@ export default function Navbar() {
 
       {/* MOBILE FLOATING ROUNDED DRAWER */}
       {mobileOpen && (
-        <div className="prism-dropdown pointer-events-auto mx-auto mt-3 max-w-[1320px] rounded-3xl border border-white/15 bg-[#001845] px-5 py-5 text-white shadow-[0_20px_48px_rgba(0,24,69,0.4)] md:hidden">
+        <div className="prism-dropdown pointer-events-auto mx-auto mt-3 max-w-[1320px] rounded-3xl border border-[#E7A16D]/25 bg-[#1A100A] px-5 py-5 text-[#F5F2ED] shadow-[0_20px_48px_rgba(0,0,0,0.45)] md:hidden">
           <div className="flex flex-col gap-1">
             <div className="pb-2">
-              <p className="px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FF6B5B]">
+              <p className="px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#E7A16D]">
                 Products
               </p>
               {PRODUCT_LINKS.map((product) => (
                 <Link
                   key={product.href}
                   href={product.href}
-                  className="block rounded-xl px-3 py-2 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+                  className="block rounded-xl px-3 py-2 text-sm font-medium text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D]"
                 >
                   {product.title}
                 </Link>
               ))}
             </div>
 
-            <div className="border-t border-white/10 pt-2">
-              {NAV_ITEMS.filter((item) => item.label !== "Products").map((item) =>
+            <div className="border-t border-[#E7A16D]/20 pt-2 pb-2">
+              <p className="px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#E7A16D]">
+                Services
+              </p>
+              {SERVICE_LINKS.map((service) => (
+                <Link
+                  key={service.href}
+                  href={service.href}
+                  className="block rounded-xl px-3 py-2 text-sm font-medium text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D]"
+                >
+                  {service.title}
+                </Link>
+              ))}
+            </div>
+
+            <div className="border-t border-[#E7A16D]/20 pt-2">
+              {NAV_ITEMS.filter(
+                (item) => item.label !== "Products" && item.label !== "Services"
+              ).map((item) =>
                 item.label === "Resources" ? (
                   <div key={item.label} className="py-1">
-                    <p className="px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FF6B5B]">
+                    <p className="px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#E7A16D]">
                       {item.label}
                     </p>
                     {MOBILE_RESOURCE_LINKS.map((subItem) => (
                       <Link
                         key={subItem.href}
                         href={subItem.href}
-                        className="block rounded-xl px-3 py-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                        className="block rounded-xl px-3 py-2 text-sm font-medium text-[#F5F2ED]/80 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D]"
                       >
                         {subItem.label}
                       </Link>
@@ -865,7 +1007,7 @@ export default function Navbar() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="block rounded-xl px-3 py-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                    className="block rounded-xl px-3 py-2 text-sm font-medium text-[#F5F2ED]/80 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D]"
                   >
                     {item.label}
                   </Link>
@@ -873,16 +1015,16 @@ export default function Navbar() {
               )}
             </div>
 
-            <div className="mt-3 flex items-center gap-3 border-t border-white/10 pt-4">
+            <div className="mt-3 flex items-center gap-3 border-t border-[#E7A16D]/20 pt-4">
               <Link
                 href="/sign-in"
-                className="flex-1 rounded-full border border-white/25 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="flex-1 rounded-full border border-[#E7A16D]/30 py-2.5 text-center text-sm font-semibold text-[#F5F2ED] transition-colors hover:bg-[#2A1A10]"
               >
                 Account
               </Link>
               <Link
                 href="/try-free"
-                className="flex-1 rounded-full bg-[#FF6B5B] py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#ff5644]"
+                className="flex-1 rounded-full bg-[#A75D20] py-2.5 text-center text-sm font-semibold text-white transition-colors"
               >
                 Schedule a demo
               </Link>

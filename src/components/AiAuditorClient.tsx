@@ -503,7 +503,7 @@ export default function AiAuditorClient() {
 
           <div className="relative z-10 mx-auto">
             <img
-              src="/auditor page/1.1.1.png"
+              src="/auditor page/auditorpage.webp"
               alt="Ledgerly AI Auditor dashboard workspace"
               className="mx-auto block h-auto w-full object-contain"
             />
