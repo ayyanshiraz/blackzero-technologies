@@ -121,7 +121,6 @@ const HOME_SERVICES: HomeServiceCard[] = [
 
 function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
   if (type === "diamond") {
-    // AI and Software Hub: Soft-blurred AI Microchip / Neural Core
     return (
       <svg
         viewBox="0 0 180 180"
@@ -136,7 +135,7 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
             <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.88" />
           </linearGradient>
         </defs>
-        <g style={{ filter: "blur(3.5px)" }}>
+        <g>
           <rect
             x="44"
             y="44"
@@ -172,7 +171,6 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
   }
 
   if (type === "ring") {
-    // Data Analytics: Soft-blurred Ascending 3-Bar Chart + Trend Line
     return (
       <svg
         viewBox="0 0 180 180"
@@ -194,7 +192,7 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
             <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.96" />
           </linearGradient>
         </defs>
-        <g style={{ filter: "blur(3.5px)" }}>
+        <g>
           <rect x="28" y="96" width="32" height="58" rx="12" fill="url(#bzBarG1)" />
           <rect x="74" y="68" width="32" height="86" rx="12" fill="url(#bzBarG2)" />
           <rect x="120" y="38" width="32" height="116" rx="12" fill="url(#bzBarG3)" />
@@ -212,7 +210,6 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
   }
 
   if (type === "grid") {
-    // Advanced Website and Portal Systems: Soft-blurred Browser / Portal Window
     return (
       <svg
         viewBox="0 0 180 180"
@@ -227,7 +224,7 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
             <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.86" />
           </linearGradient>
         </defs>
-        <g style={{ filter: "blur(3.5px)" }}>
+        <g>
           <rect x="22" y="34" width="136" height="112" rx="20" fill="url(#bzPortalGrad)" opacity="0.88" />
           <rect x="38" y="72" width="36" height="58" rx="8" fill="#F5F2ED" opacity="0.7" />
           <rect x="86" y="72" width="56" height="24" rx="8" fill="#F5F2ED" opacity="0.6" />
@@ -241,7 +238,6 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
   }
 
   if (type === "orbit") {
-    // Hybrid SEO Services: Soft-blurred Magnifying Glass + AI Sparkle
     return (
       <svg
         viewBox="0 0 180 180"
@@ -256,7 +252,7 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
             <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.88" />
           </linearGradient>
         </defs>
-        <g style={{ filter: "blur(3.5px)" }}>
+        <g>
           <circle cx="76" cy="76" r="44" stroke="url(#bzSeoSoftGrad)" strokeWidth="18" />
           <line
             x1="108"
@@ -278,7 +274,6 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
   }
 
   if (type === "prism") {
-    // Creative Design Studio: Soft-blurred Pen Nib / Vector Tool
     return (
       <svg
         viewBox="0 0 180 180"
@@ -293,7 +288,7 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
             <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.9" />
           </linearGradient>
         </defs>
-        <g style={{ filter: "blur(3.5px)" }}>
+        <g>
           <path
             d="M90 22 L140 94 L114 136 H66 L40 94 Z"
             fill="url(#bzPenSoftGrad)"
@@ -306,7 +301,6 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
     );
   }
 
-  // Marketing: Soft-blurred Megaphone / Broadcast Icon
   return (
     <svg
       viewBox="0 0 180 180"
@@ -321,7 +315,7 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
           <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.9" />
         </linearGradient>
       </defs>
-      <g style={{ filter: "blur(3.5px)" }}>
+      <g>
         <path
           d="M28 74 H58 L122 36 V144 L58 106 H28 A12 12 0 0 1 16 94 V86 A12 12 0 0 1 28 74 Z"
           fill="url(#bzMktSoftGrad)"
@@ -351,6 +345,24 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
 
 function ServicesShowcaseSection() {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+
+  const visibleCount = 4;
+  const slideStep = 2;
+  const maxOffset = Math.max(0, HOME_SERVICES.length - visibleCount);
+  const offsets = Array.from(
+    { length: Math.floor(maxOffset / slideStep) + 1 },
+    (_, i) => Math.min(i * slideStep, maxOffset)
+  );
+  const currentOffset = offsets[slideIndex] ?? 0;
+
+  const handlePrev = () => {
+    setSlideIndex((prev) => (prev <= 0 ? offsets.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setSlideIndex((prev) => (prev >= offsets.length - 1 ? 0 : prev + 1));
+  };
 
   return (
     <section
@@ -375,69 +387,131 @@ function ServicesShowcaseSection() {
         </Link>
       </div>
 
-      {/* Connected Flush Strip (Compact 2x3 Grid) */}
-      <div className="grid grid-cols-1 border border-[#F0D4BB] bg-[#FFFFFF] sm:grid-cols-2 lg:grid-cols-3">
-        {HOME_SERVICES.map((service, index) => {
-          const isActive = activeId === service.id;
+      {/* Connected 4-Card Flush Horizontal Slideshow Strip */}
+      <div className="relative border border-[#F0D4BB] bg-[#FFFFFF]">
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Previous services"
+          className="absolute top-1/2 -left-5 z-30 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-sm transition-colors duration-200 hover:border-[#A75D20] hover:bg-[#A75D20] hover:text-white"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
 
-          return (
-            <div
-              key={service.id}
-              onMouseEnter={() => setActiveId(service.id)}
-              onMouseLeave={() => setActiveId(null)}
-              onClick={() => setActiveId(service.id)}
-              className={`group relative flex min-h-[290px] cursor-pointer flex-col overflow-hidden bg-[#FFFFFF] transition-colors duration-300 ease-out sm:min-h-[300px] ${
-                index % 3 !== 0 ? "lg:border-l lg:border-[#F0D4BB]" : ""
-              } ${
-                index >= 3
-                  ? "border-t border-[#F0D4BB]"
-                  : index >= 2
-                  ? "border-t border-[#F0D4BB] lg:border-t-0"
-                  : index === 1
-                  ? "border-t border-[#F0D4BB] sm:border-t-0"
-                  : ""
-              } ${isActive ? "bg-[#FDFBF8]" : ""}`}
-            >
-              {/* Centered Service Icon (Fixed positioning prevents jump) */}
-              <div
-                className={`pointer-events-none absolute inset-x-0 flex items-center justify-center transition-all duration-300 ease-out ${
-                  isActive
-                    ? "top-3 opacity-80"
-                    : "top-8 opacity-95 group-hover:scale-105"
-                }`}
-              >
-                <ServiceCardGraphic type={service.graphic} />
-              </div>
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Next services"
+          className="absolute top-1/2 -right-5 z-30 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-sm transition-colors duration-200 hover:border-[#A75D20] hover:bg-[#A75D20] hover:text-white"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
 
-              {/* Content Area */}
-              <div
-                className={`relative z-10 flex flex-col px-6 ${
-                  isActive
-                    ? "mt-auto mb-auto pt-24 pb-6"
-                    : "mt-auto pt-2 pb-6"
-                }`}
-              >
-                <h3 className="erp-hero-marker text-[20px] font-bold leading-[1.2] tracking-[-0.015em] text-[#0B0A08] sm:text-[22px]">
-                  {service.title}
-                </h3>
+        <div className="overflow-hidden">
+          <div
+            className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              transform: `translateX(-${currentOffset * (100 / visibleCount)}%)`,
+            }}
+          >
+            {HOME_SERVICES.map((service, index) => {
+              const isActive = activeId === service.id;
 
-                {isActive && (
-                  <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-                    {service.tags.map((tag) => (
-                      <Link
-                        key={tag.label}
-                        href={tag.href}
-                        className="inline-flex items-center rounded-full bg-[#A75D20] px-2.5 py-1 text-[11.5px] font-semibold text-white shadow-[0_4px_12px_rgba(167,93,32,0.22)] transition-colors duration-200 hover:bg-[#E7A16D]"
-                      >
-                        {tag.label}
-                      </Link>
-                    ))}
+              return (
+                <div
+                  key={service.id}
+                  onMouseEnter={() => setActiveId(service.id)}
+                  onMouseLeave={() => setActiveId(null)}
+                  onClick={() => setActiveId(service.id)}
+                  className={`group relative flex min-h-[340px] w-full shrink-0 cursor-pointer flex-col overflow-hidden bg-[#FFFFFF] opacity-100 transition-all duration-300 ease-out sm:w-1/2 sm:min-h-[360px] lg:w-1/4 ${
+                    index !== 0 ? "border-l border-[#F0D4BB]" : ""
+                  } ${
+                    isActive
+                      ? "z-20 bg-[#FFFFFF] shadow-[0_18px_48px_rgba(42,26,16,0.16)]"
+                      : "z-10"
+                  }`}
+                >
+                  {/* Centered Service Icon (Crisp at rest, softly blurred behind text on hover) */}
+                  <div
+                    className={`pointer-events-none absolute inset-x-0 flex items-center justify-center transition-all duration-300 ease-out ${
+                      isActive
+                        ? "top-4 scale-105 opacity-55 blur-[7px]"
+                        : "top-14 opacity-95 blur-0 group-hover:scale-105"
+                    }`}
+                  >
+                    <ServiceCardGraphic type={service.graphic} />
                   </div>
-                )}
-              </div>
-            </div>
-          );
-        })}
+
+                  {/* Content Area */}
+                  <div
+                    className={`relative z-10 flex flex-col px-6 ${
+                      isActive
+                        ? "mt-auto mb-auto pt-24 pb-7"
+                        : "mt-auto pt-2 pb-7"
+                    }`}
+                  >
+                    <h3 className="erp-hero-marker text-[20px] font-bold leading-[1.2] tracking-[-0.015em] text-[#0B0A08] sm:text-[21px]">
+                      {service.title}
+                    </h3>
+
+                    {isActive && (
+                      <div className="relative z-20 mt-3.5 flex flex-wrap items-center gap-1.5">
+                        {service.tags.map((tag) => (
+                          <Link
+                            key={tag.label}
+                            href={tag.href}
+                            className="inline-flex items-center rounded-full bg-[#A75D20] px-2.5 py-1 text-[11.5px] font-semibold text-white shadow-[0_4px_12px_rgba(167,93,32,0.22)] transition-colors duration-200 hover:bg-[#E7A16D]"
+                          >
+                            {tag.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Slide Dots */}
+      <div className="mt-5 flex items-center justify-center gap-2">
+        {offsets.map((_, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => setSlideIndex(idx)}
+            aria-label={`Go to services slide ${idx + 1}`}
+            className={`h-2.5 rounded-full transition-all duration-200 ${
+              slideIndex === idx
+                ? "w-7 bg-[#A75D20]"
+                : "w-2.5 bg-[#F0D4BB] hover:bg-[#E7A16D]"
+            }`}
+          />
+        ))}
       </div>
     </section>
   );
@@ -453,8 +527,6 @@ function ProductShowcaseRow({
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
 
-  // Index 0 (ERP), 2 (AI Auditor), and 4 (AI Content Detector): Text Left, Image Right
-  // Index 1 (CRM) and 3 (ClearSight): Image Left, Text Right
   const isImageLeft = index % 2 === 1;
 
   useEffect(() => {
@@ -481,7 +553,6 @@ function ProductShowcaseRow({
       ref={sectionRef}
       className="relative grid scroll-mt-28 grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-7 shadow-[0_16px_48px_rgba(11,10,8,0.06)] sm:px-10 sm:py-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-9"
     >
-      {/* Text Column */}
       <div
         className={`flex flex-col justify-center lg:col-span-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isImageLeft ? "lg:order-2" : "lg:order-1"
@@ -501,7 +572,6 @@ function ProductShowcaseRow({
           {item.leadText}
         </p>
 
-        {/* Original Subheading + All Capability Capsules */}
         <div className="mt-4">
           <h3 className="text-[14px] font-bold text-[#0B0A08]">
             {item.subHeading}
@@ -519,12 +589,10 @@ function ProductShowcaseRow({
           </div>
         </div>
 
-        {/* Original Closing Paragraph */}
         <p className="mt-3.5 max-w-[520px] text-[14.5px] leading-[1.58] text-[#0B0A08]/75">
           {item.closingText}
         </p>
 
-        {/* Original Learn More Button */}
         <div className="mt-5">
           <Link
             href={item.href}
@@ -550,7 +618,6 @@ function ProductShowcaseRow({
         </div>
       </div>
 
-      {/* Image Column: Floating Dark Frame */}
       <div
         className={`relative lg:col-span-7 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isImageLeft ? "lg:order-1" : "lg:order-2"
@@ -671,7 +738,6 @@ function HeroCardVisual({ id }: { id: ProductLink["id"] }) {
     );
   }
 
-  // detector
   const totalSegments = 38;
   const filledSegments = 19;
   return (
@@ -1029,9 +1095,7 @@ export default function HomeClient({
       {/* HERO SECTION */}
       <section className="hero-grid-surface relative -mt-32 overflow-hidden border-b border-[#F0D4BB] px-6 pt-32 pb-12 sm:-mt-32 sm:pt-32 sm:pb-14 lg:px-12">
         <div className="relative z-10 mx-auto max-w-[1240px]">
-          {/* Centered Hero Copy & CTAs */}
           <div className="mx-auto mt-2 flex max-w-[880px] flex-col items-center text-center sm:mt-3">
-            {/* Two-Line Headline */}
             <h1 className="erp-hero-marker text-[40px] font-bold leading-[1.12] tracking-[-0.028em] text-[#FFFFFF] sm:text-[54px] lg:text-[62px]">
               Building{" "}
               <span className="text-[#E7A16D]">Intelligent Systems</span>
@@ -1039,13 +1103,11 @@ export default function HomeClient({
               for Global Enterprise Scale.
             </h1>
 
-            {/* Subtitle */}
             <p className="mt-5 max-w-[630px] text-[16px] leading-[1.6] text-[#F5F2ED]/85 sm:text-[18px]">
               Architecting secure custom enterprise ERP, CRM solutions, AI
               Auditor, and automated workflows synchronized in real time.
             </p>
 
-            {/* Primary & Secondary CTAs */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="#showcase-erp"
@@ -1087,7 +1149,6 @@ export default function HomeClient({
             </div>
           </div>
 
-          {/* Bottom 4-Card Enterprise Suite Dock */}
           <div className="mt-7 sm:mt-8">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
               {products
@@ -1127,7 +1188,6 @@ export default function HomeClient({
                         </h3>
                       </div>
 
-                      {/* Custom Inline Visual Matching Screenshot */}
                       <div className="my-1.5">
                         <HeroCardVisual id={product.id} />
                       </div>
