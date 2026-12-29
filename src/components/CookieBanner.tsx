@@ -68,27 +68,27 @@ export default function CookieBanner() {
       aria-label="Cookie preferences"
       className="fixed inset-x-0 bottom-0 z-50 px-4 pb-3 sm:px-6 sm:pb-4"
     >
-      <div className="mx-auto max-w-[1240px] overflow-hidden rounded-[14px] border border-[#dcdcdc] bg-white shadow-[0_16px_40px_rgba(0,24,69,0.14)]">
-        {/* Top Navy Accent Bar */}
-        <div className="h-[3px] w-full bg-[#001845]" />
+      <div className="mx-auto max-w-[1240px] overflow-hidden rounded-[14px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_16px_40px_rgba(42,26,16,0.16)]">
+        {/* Top Espresso Accent Bar */}
+        <div className="h-[3px] w-full bg-[#2A1A10]" />
 
         <div className="flex flex-col justify-between gap-3.5 px-5 py-3.5 sm:px-6 sm:py-4 lg:flex-row lg:items-center lg:gap-8">
           {/* Left Copy */}
           <div className="max-w-[820px]">
             <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B5B]" />
-              <h2 className="text-[15px] font-semibold leading-tight text-[#001845] sm:text-[16px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E7A16D]" />
+              <h2 className="text-[15px] font-semibold leading-tight text-[#0B0A08] sm:text-[16px]">
                 We value your privacy
               </h2>
             </div>
 
-            <p className="mt-1 text-[13px] leading-[1.45] text-[#4a4a4a] sm:text-[13.5px]">
+            <p className="mt-1 text-[13px] leading-[1.45] text-[#0B0A08]/75 sm:text-[13.5px]">
               BlackZero Technologies uses cookies to ensure platform security,
               remember your workspace preferences, and analyze site performance.
               Review our{" "}
               <Link
                 href="/privacy-policy"
-                className="font-semibold text-[#001845] underline decoration-[#FF6B5B] underline-offset-4 hover:text-[#FF6B5B]"
+                className="font-semibold text-[#2A1A10] underline decoration-[#A75D20] underline-offset-4 hover:text-[#A75D20]"
               >
                 Privacy Policy
               </Link>{" "}
@@ -101,7 +101,7 @@ export default function CookieBanner() {
             <button
               type="button"
               onClick={() => saveConsent("rejected")}
-              className="cursor-pointer rounded-[7px] border border-[#d0d0d0] bg-white px-4 py-2 text-[13px] font-semibold text-[#001845] transition-colors duration-200 hover:border-[#001845] hover:bg-[#001845] hover:text-white"
+              className="cursor-pointer rounded-[7px] border border-[#F0D4BB] bg-[#FFFFFF] px-4 py-2 text-[13px] font-semibold text-[#0B0A08] transition-colors duration-200 hover:border-[#2A1A10] hover:bg-[#2A1A10] hover:text-white"
             >
               Reject All
             </button>
@@ -109,7 +109,7 @@ export default function CookieBanner() {
             <button
               type="button"
               onClick={() => saveConsent("accepted")}
-              className="cursor-pointer rounded-[7px] bg-[#FF6B5B] px-5 py-2 text-[13px] font-semibold text-white shadow-[0_4px_12px_rgba(255,107,91,0.25)] transition-colors duration-200 hover:bg-[#f25a49]"
+              className="cursor-pointer rounded-[7px] bg-[#A75D20] px-5 py-2 text-[13px] font-semibold text-white shadow-[0_4px_12px_rgba(167,93,32,0.28)] transition-colors duration-200 hover:bg-[#E7A16D]"
             >
               Accept All
             </button>
