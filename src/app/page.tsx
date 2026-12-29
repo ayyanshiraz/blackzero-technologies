@@ -75,7 +75,7 @@ const PRODUCTS: ProductLink[] = [
     shortTitle: "ERP",
     tagline: "Inventory, BOM Production & Ledgers",
     metricBadge: "99.8% ACCURACY",
-    href: "/erp",
+    href: "/products/erp",
   },
   {
     id: "crm",
@@ -83,7 +83,7 @@ const PRODUCTS: ProductLink[] = [
     shortTitle: "CRM",
     tagline: "Revenue Pipeline & Omnichannel Inbox",
     metricBadge: "+38% CONVERSION",
-    href: "/crm",
+    href: "/products/crm",
   },
   {
     id: "auditor",
@@ -91,7 +91,7 @@ const PRODUCTS: ProductLink[] = [
     shortTitle: "AI AUDITOR",
     tagline: "Continuous Compliance & Risk Shield",
     metricBadge: "12X AUDIT SPEED",
-    href: "/ai-auditor",
+    href: "/products/ai-auditor",
   },
   {
     id: "clearsight",
@@ -99,7 +99,7 @@ const PRODUCTS: ProductLink[] = [
     shortTitle: "CLEARSIGHT",
     tagline: "Calibrated Optical Diagnostics",
     metricBadge: "90 SEC INTAKE",
-    href: "/clearsight",
+    href: "/products/clearsight",
   },
   {
     id: "detector",
@@ -107,7 +107,7 @@ const PRODUCTS: ProductLink[] = [
     shortTitle: "AI CONTENT DETECTOR",
     tagline: "AI Text & Content Verification",
     metricBadge: "99.2% PRECISION",
-    href: "/ai-content-detector",
+    href: "/products/ai-content-detector",
   },
 ];
 
@@ -129,7 +129,7 @@ const PRODUCT_SHOWCASES: ProductShowcaseItem[] = [
     ],
     closingText:
       "Growing manufacturers and distributors need instant visibility across every warehouse and ledger. BlackZero ERP eliminates manual bottlenecks and synchronizes every department.",
-    href: "/erp",
+    href: "/products/erp",
     imageSrc: "/erpdash.webp",
     imageAlt: "Industrial operations and unified ERP infrastructure",
     imageTagEyebrow: "NODE-01 // LIVE FABRIC",
@@ -155,7 +155,7 @@ const PRODUCT_SHOWCASES: ProductShowcaseItem[] = [
     ],
     closingText:
       "Fast response times determine which teams win enterprise contracts. BlackZero CRM centralizes every conversation from first touchpoint to signed agreement.",
-    href: "/crm",
+    href: "/products/crm",
     imageSrc: "/crmdash.webp",
     imageAlt: "Sales pipeline intelligence and customer engagement workspace",
     imageTagEyebrow: "NODE-02 // DEAL STREAM",
@@ -181,7 +181,7 @@ const PRODUCT_SHOWCASES: ProductShowcaseItem[] = [
     ],
     closingText:
       "Waiting until quarter-end to spot ledger discrepancies exposes organizations to preventable risk. AI Auditor inspects every transaction in real time.",
-    href: "/auditor",
+    href: "/products/AI-auditor",
     imageSrc: "/auditordash.webp",
     imageAlt: "Automated financial compliance and risk verification",
     imageTagEyebrow: "NODE-03 // RISK SHIELD",
@@ -208,7 +208,7 @@ const PRODUCT_SHOWCASES: ProductShowcaseItem[] = [
     ],
     closingText:
       "Editorial teams, institutions, and enterprises require transparent authorship verification without storing proprietary drafts. AI Content Detector delivers sentence-level probability scoring in seconds.",
-    href: "/ai-content-detector",
+    href: "/products/ai-content-detector",
     imageSrc: "/contentdash.webp",
     imageAlt: "AI text verification and content authenticity inspection",
     imageTagEyebrow: "NODE-05 // AUTH SHIELD",

@@ -23,7 +23,7 @@ const SERVICE_LINKS = [
 const PRODUCT_LINKS = [
   { label: "Enterprise Resource Planning (ERP)", href: "/products/erp" },
   { label: "Customer Relationship Management (CRM)", href: "/products/crm" },
-  { label: "AI Auditor", href: "/products/ai-auditor" },
+  { label: "AI Auditor", href: "/products/AI-auditor" },
   { label: "AI Content Detector", href: "/products/ai-content-detector" },
   { label: "Application Tracking System", href: "/products/application-tracking-system" },
   { label: "Company Invoicer", href: "/products/company-invoicer" },

@@ -34,7 +34,7 @@ const PRODUCT_LINKS = [
   {
     code: "03",
     title: "AI Auditor",
-    href: "/products/ai-auditor",
+    href: "/products/AI-auditor",
     subtitle: "Continuous Compliance & Risk Shield",
   },
   {
