@@ -372,7 +372,7 @@ function ServicesShowcaseSection() {
       {/* Header Row */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <h2 className="erp-hero-marker text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0B0A08] sm:text-[42px]">
-          Our services
+          Our Services
         </h2>
 
         <Link
