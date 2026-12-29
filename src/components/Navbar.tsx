@@ -445,8 +445,8 @@ export default function Navbar() {
           {/* Logo Image Housing */}
           <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full">
             <Image
-              src="/logo.png"
-              alt="BlackZero Technologies Logo"
+              src="/"
+              alt=""
               width={64}
               height={64}
               className="h-full w-full object-contain"

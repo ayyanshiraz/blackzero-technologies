@@ -19,6 +19,430 @@ interface HomeClientProps {
   platformPillarsRight: PlatformPillar[];
 }
 
+interface HomeServiceCard {
+  id: string;
+  title: string;
+  href: string;
+  tags: { label: string; href: string }[];
+  graphic: "diamond" | "ring" | "grid" | "ribbon" | "orbit" | "prism";
+}
+
+const HOME_SERVICES: HomeServiceCard[] = [
+  {
+    id: "ai-software-hub",
+    title: "AI and Software Hub",
+    href: "/services/ai-software-hub",
+    graphic: "diamond",
+    tags: [
+      { label: "Custom Software Development", href: "/services/ai-software-hub" },
+      { label: "Artificial Intelligence Solutions", href: "/services/ai-software-hub" },
+      { label: "ERP Integration", href: "/services/ai-software-hub" },
+      { label: "Module Integration", href: "/services/ai-software-hub" },
+      { label: "Intelligent System Architecture", href: "/services/ai-software-hub" },
+      { label: "Explainable AI (XAI)", href: "/services/ai-software-hub" },
+      { label: "Machine Learning Models", href: "/services/ai-software-hub" },
+      { label: "AI Knowledge Engines", href: "/services/ai-software-hub" },
+    ],
+  },
+  {
+    id: "data-analytics",
+    title: "Data Analytics",
+    href: "/services/data-analytics",
+    graphic: "ring",
+    tags: [
+      { label: "Dashboard Building", href: "/services/data-analytics" },
+      { label: "Automations", href: "/services/data-analytics" },
+      { label: "Excel / Sheetbots", href: "/services/data-analytics" },
+      { label: "Big Data Handling", href: "/services/data-analytics" },
+      { label: "SDLC", href: "/services/data-analytics" },
+      { label: "Database Systems", href: "/services/data-analytics" },
+      { label: "Python Programming", href: "/services/data-analytics" },
+      { label: "Research Analysis", href: "/services/data-analytics" },
+      { label: "Econometrics", href: "/services/data-analytics" },
+      { label: "Advanced Data Analysis", href: "/services/data-analytics" },
+      { label: "Business Decision Making", href: "/services/data-analytics" },
+      { label: "Business Consultancy", href: "/services/data-analytics" },
+    ],
+  },
+  {
+    id: "web-portal-systems",
+    title: "Advanced Website and Portal Systems",
+    href: "/services/advanced-website-portal-systems",
+    graphic: "grid",
+    tags: [
+      { label: "Custom Websites & Portals", href: "/services/advanced-website-portal-systems" },
+      { label: "UI/UX & 3D Platforms", href: "/services/advanced-website-portal-systems" },
+      { label: "App Development", href: "/services/advanced-website-portal-systems" },
+      { label: "WordPress / Shopify", href: "/services/advanced-website-portal-systems" },
+    ],
+  },
+  {
+    id: "hybrid-seo",
+    title: "Hybrid SEO Services (Traditional + AI)",
+    href: "/services/hybrid-seo-services",
+    graphic: "orbit",
+    tags: [
+      { label: "Search Engine Optimization", href: "/services/hybrid-seo-services" },
+      { label: "Traditional + AI SEO", href: "/services/hybrid-seo-services" },
+      { label: "Smart SEO + AI", href: "/services/hybrid-seo-services" },
+      { label: "Data-Driven SEO", href: "/services/hybrid-seo-services" },
+      { label: "Smarter Rankings", href: "/services/hybrid-seo-services" },
+    ],
+  },
+  {
+    id: "marketing",
+    title: "Marketing",
+    href: "/services/marketing",
+    graphic: "ribbon",
+    tags: [
+      { label: "Digital Marketing", href: "/services/marketing" },
+      { label: "Design and Branding", href: "/services/marketing" },
+      { label: "PR Campaigns", href: "/services/marketing" },
+      { label: "Traditional Marketing", href: "/services/marketing" },
+      { label: "Data-Driven Ads", href: "/services/marketing" },
+    ],
+  },
+  {
+    id: "creative-design-studio",
+    title: "Creative Design Studio",
+    href: "/services/creative-design-studio",
+    graphic: "prism",
+    tags: [
+      { label: "2D Animation", href: "/services/creative-design-studio" },
+      { label: "3D Animation", href: "/services/creative-design-studio" },
+      { label: "Scroll Stoppers", href: "/services/creative-design-studio" },
+      { label: "Explanatory Videos", href: "/services/creative-design-studio" },
+      { label: "Animes", href: "/services/creative-design-studio" },
+      { label: "Metaverse Characters", href: "/services/creative-design-studio" },
+      { label: "Photography & Videography", href: "/services/creative-design-studio" },
+    ],
+  },
+];
+
+function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
+  if (type === "diamond") {
+    // AI and Software Hub: Soft-blurred AI Microchip / Neural Core
+    return (
+      <svg
+        viewBox="0 0 180 180"
+        className="h-40 w-40 overflow-visible sm:h-44 sm:w-44"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="bzAiChipGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#E7A16D" stopOpacity="0.95" />
+            <stop offset="55%" stopColor="#A75D20" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.88" />
+          </linearGradient>
+        </defs>
+        <g style={{ filter: "blur(3.5px)" }}>
+          <rect
+            x="44"
+            y="44"
+            width="92"
+            height="92"
+            rx="22"
+            fill="url(#bzAiChipGrad)"
+            opacity="0.88"
+          />
+          <rect
+            x="66"
+            y="66"
+            width="48"
+            height="48"
+            rx="10"
+            fill="#F5F2ED"
+            opacity="0.65"
+          />
+          <path
+            d="M90 72 L95 85 L108 90 L95 95 L90 108 L85 95 L72 90 L85 85 Z"
+            fill="#A75D20"
+          />
+          <path
+            d="M68 22v22M90 22v22M112 22v22M68 136v22M90 136v22M112 136v22M22 68h22M22 90h22M22 112h22M136 68h22M136 90h22M136 112h22"
+            stroke="#A75D20"
+            strokeWidth="10"
+            strokeLinecap="round"
+            opacity="0.85"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  if (type === "ring") {
+    // Data Analytics: Soft-blurred Ascending 3-Bar Chart + Trend Line
+    return (
+      <svg
+        viewBox="0 0 180 180"
+        className="h-40 w-40 overflow-visible sm:h-44 sm:w-44"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="bzBarG1" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stopColor="#E7A16D" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#E7A16D" stopOpacity="0.95" />
+          </linearGradient>
+          <linearGradient id="bzBarG2" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stopColor="#A75D20" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#A75D20" stopOpacity="0.96" />
+          </linearGradient>
+          <linearGradient id="bzBarG3" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stopColor="#2A1A10" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.96" />
+          </linearGradient>
+        </defs>
+        <g style={{ filter: "blur(3.5px)" }}>
+          <rect x="28" y="96" width="32" height="58" rx="12" fill="url(#bzBarG1)" />
+          <rect x="74" y="68" width="32" height="86" rx="12" fill="url(#bzBarG2)" />
+          <rect x="120" y="38" width="32" height="116" rx="12" fill="url(#bzBarG3)" />
+          <path
+            d="M36 74 L84 44 L118 52 L150 24"
+            stroke="#2A1A10"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.82"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  if (type === "grid") {
+    // Advanced Website and Portal Systems: Soft-blurred Browser / Portal Window
+    return (
+      <svg
+        viewBox="0 0 180 180"
+        className="h-40 w-40 overflow-visible sm:h-44 sm:w-44"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="bzPortalGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#E7A16D" stopOpacity="0.95" />
+            <stop offset="58%" stopColor="#A75D20" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.86" />
+          </linearGradient>
+        </defs>
+        <g style={{ filter: "blur(3.5px)" }}>
+          <rect x="22" y="34" width="136" height="112" rx="20" fill="url(#bzPortalGrad)" opacity="0.88" />
+          <rect x="38" y="72" width="36" height="58" rx="8" fill="#F5F2ED" opacity="0.7" />
+          <rect x="86" y="72" width="56" height="24" rx="8" fill="#F5F2ED" opacity="0.6" />
+          <rect x="86" y="106" width="56" height="24" rx="8" fill="#F5F2ED" opacity="0.45" />
+          <circle cx="44" cy="52" r="5" fill="#F5F2ED" opacity="0.9" />
+          <circle cx="62" cy="52" r="5" fill="#F5F2ED" opacity="0.7" />
+          <circle cx="80" cy="52" r="5" fill="#F5F2ED" opacity="0.5" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (type === "orbit") {
+    // Hybrid SEO Services: Soft-blurred Magnifying Glass + AI Sparkle
+    return (
+      <svg
+        viewBox="0 0 180 180"
+        className="h-40 w-40 overflow-visible sm:h-44 sm:w-44"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="bzSeoSoftGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#E7A16D" stopOpacity="0.95" />
+            <stop offset="52%" stopColor="#A75D20" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.88" />
+          </linearGradient>
+        </defs>
+        <g style={{ filter: "blur(3.5px)" }}>
+          <circle cx="76" cy="76" r="44" stroke="url(#bzSeoSoftGrad)" strokeWidth="18" />
+          <line
+            x1="108"
+            y1="108"
+            x2="152"
+            y2="152"
+            stroke="url(#bzSeoSoftGrad)"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          <path
+            d="M76 54 L82 70 L98 76 L82 82 L76 98 L70 82 L54 76 L70 70 Z"
+            fill="#A75D20"
+            opacity="0.9"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  if (type === "prism") {
+    // Creative Design Studio: Soft-blurred Pen Nib / Vector Tool
+    return (
+      <svg
+        viewBox="0 0 180 180"
+        className="h-40 w-40 overflow-visible sm:h-44 sm:w-44"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="bzPenSoftGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#E7A16D" stopOpacity="0.96" />
+            <stop offset="55%" stopColor="#A75D20" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.9" />
+          </linearGradient>
+        </defs>
+        <g style={{ filter: "blur(3.5px)" }}>
+          <path
+            d="M90 22 L140 94 L114 136 H66 L40 94 Z"
+            fill="url(#bzPenSoftGrad)"
+          />
+          <circle cx="90" cy="90" r="14" fill="#F5F2ED" opacity="0.82" />
+          <line x1="90" y1="22" x2="90" y2="76" stroke="#F5F2ED" strokeWidth="8" strokeLinecap="round" opacity="0.7" />
+          <rect x="62" y="138" width="56" height="20" rx="8" fill="#2A1A10" opacity="0.88" />
+        </g>
+      </svg>
+    );
+  }
+
+  // Marketing: Soft-blurred Megaphone / Broadcast Icon
+  return (
+    <svg
+      viewBox="0 0 180 180"
+      className="h-40 w-40 overflow-visible sm:h-44 sm:w-44"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="bzMktSoftGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#E7A16D" stopOpacity="0.95" />
+          <stop offset="52%" stopColor="#A75D20" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#2A1A10" stopOpacity="0.9" />
+        </linearGradient>
+      </defs>
+      <g style={{ filter: "blur(3.5px)" }}>
+        <path
+          d="M28 74 H58 L122 36 V144 L58 106 H28 A12 12 0 0 1 16 94 V86 A12 12 0 0 1 28 74 Z"
+          fill="url(#bzMktSoftGrad)"
+        />
+        <path
+          d="M54 106 L64 148 H84 L74 114"
+          fill="#2A1A10"
+          opacity="0.86"
+        />
+        <path
+          d="M140 64 C152 74 156 82 156 90 C156 98 152 106 140 116"
+          stroke="#E7A16D"
+          strokeWidth="12"
+          strokeLinecap="round"
+        />
+        <path
+          d="M156 46 C172 60 176 75 176 90 C176 105 172 120 156 134"
+          stroke="#A75D20"
+          strokeWidth="10"
+          strokeLinecap="round"
+          opacity="0.72"
+        />
+      </g>
+    </svg>
+  );
+}
+
+function ServicesShowcaseSection() {
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  return (
+    <section
+      id="our-services"
+      className="mx-auto max-w-[1440px] px-4 pt-6 pb-20 sm:px-6 sm:pb-24 lg:px-8"
+    >
+      {/* Header Row */}
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <h2 className="erp-hero-marker text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0B0A08] sm:text-[42px]">
+          Our services
+        </h2>
+
+        <Link
+          href="/services"
+          className="group/btn relative inline-flex items-center justify-center overflow-hidden rounded-[6px] bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-transform duration-200 ease-out hover:-translate-y-0.5"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 -translate-x-full bg-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0"
+          />
+          <span className="relative z-10">View all services</span>
+        </Link>
+      </div>
+
+      {/* Connected Flush Strip (Compact 2x3 Grid) */}
+      <div className="grid grid-cols-1 border border-[#F0D4BB] bg-[#FFFFFF] sm:grid-cols-2 lg:grid-cols-3">
+        {HOME_SERVICES.map((service, index) => {
+          const isActive = activeId === service.id;
+
+          return (
+            <div
+              key={service.id}
+              onMouseEnter={() => setActiveId(service.id)}
+              onMouseLeave={() => setActiveId(null)}
+              onClick={() => setActiveId(service.id)}
+              className={`group relative flex min-h-[290px] cursor-pointer flex-col overflow-hidden bg-[#FFFFFF] transition-colors duration-300 ease-out sm:min-h-[300px] ${
+                index % 3 !== 0 ? "lg:border-l lg:border-[#F0D4BB]" : ""
+              } ${
+                index >= 3
+                  ? "border-t border-[#F0D4BB]"
+                  : index >= 2
+                  ? "border-t border-[#F0D4BB] lg:border-t-0"
+                  : index === 1
+                  ? "border-t border-[#F0D4BB] sm:border-t-0"
+                  : ""
+              } ${isActive ? "bg-[#FDFBF8]" : ""}`}
+            >
+              {/* Centered Service Icon (Fixed positioning prevents jump) */}
+              <div
+                className={`pointer-events-none absolute inset-x-0 flex items-center justify-center transition-all duration-300 ease-out ${
+                  isActive
+                    ? "top-3 opacity-80"
+                    : "top-8 opacity-95 group-hover:scale-105"
+                }`}
+              >
+                <ServiceCardGraphic type={service.graphic} />
+              </div>
+
+              {/* Content Area */}
+              <div
+                className={`relative z-10 flex flex-col px-6 ${
+                  isActive
+                    ? "mt-auto mb-auto pt-24 pb-6"
+                    : "mt-auto pt-2 pb-6"
+                }`}
+              >
+                <h3 className="erp-hero-marker text-[20px] font-bold leading-[1.2] tracking-[-0.015em] text-[#0B0A08] sm:text-[22px]">
+                  {service.title}
+                </h3>
+
+                {isActive && (
+                  <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+                    {service.tags.map((tag) => (
+                      <Link
+                        key={tag.label}
+                        href={tag.href}
+                        className="inline-flex items-center rounded-full bg-[#A75D20] px-2.5 py-1 text-[11.5px] font-semibold text-white shadow-[0_4px_12px_rgba(167,93,32,0.22)] transition-colors duration-200 hover:bg-[#E7A16D]"
+                      >
+                        {tag.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function ProductShowcaseRow({
   item,
   index,
@@ -730,6 +1154,9 @@ export default function HomeClient({
           <ProductShowcaseRow key={item.id} item={item} index={idx} />
         ))}
       </div>
+
+      {/* OUR SERVICES SECTION */}
+      <ServicesShowcaseSection />
     </main>
   );
 }

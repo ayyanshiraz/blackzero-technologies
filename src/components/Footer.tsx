@@ -192,8 +192,8 @@ export default function Footer() {
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E7A16D]/25 bg-white transition-transform duration-500 group-hover/brand:rotate-12 group-hover/brand:scale-105">
                 <Image
-                  src="/logo.png"
-                  alt="BlackZero Technologies Logo"
+                  src="/"
+                  alt=""
                   width={44}
                   height={44}
                   className="h-full w-full object-contain"
