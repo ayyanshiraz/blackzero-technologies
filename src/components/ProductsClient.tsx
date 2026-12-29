@@ -132,7 +132,7 @@ function FlagshipVisual({ id }: { id: string }) {
       <div className="relative hidden w-48 shrink-0 flex-col justify-between rounded-xl border border-white/12 bg-white/[0.04] p-3.5 sm:flex">
         <div className="flex items-center justify-between text-[10px] font-mono text-white/60">
           <span>SYNC ENGINE</span>
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34D399]" />
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E7A16D]" />
         </div>
         <div className="my-3 flex items-end gap-1.5 h-16">
           {[42, 68, 54, 88, 76, 95].map((h, i) => (
@@ -142,13 +142,13 @@ function FlagshipVisual({ id }: { id: string }) {
                 height: `${h}%`,
                 animationDelay: `${i * 120}ms`,
               }}
-              className="prod-bar-pulse flex-1 rounded-t bg-gradient-to-t from-[#FF6B5B]/40 to-[#FF6B5B]"
+              className="prod-bar-pulse flex-1 rounded-t bg-gradient-to-t from-[#A75D20]/60 to-[#E7A16D]"
             />
           ))}
         </div>
         <div className="flex justify-between font-mono text-[9.5px] text-white/55">
           <span>16 SUITES</span>
-          <span className="text-[#34D399]">LIVE DB</span>
+          <span className="text-[#E7A16D]">LIVE DB</span>
         </div>
       </div>
     );
@@ -159,14 +159,14 @@ function FlagshipVisual({ id }: { id: string }) {
       <div className="relative hidden w-48 shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-white/12 bg-white/[0.04] p-3.5 sm:flex">
         <div className="flex items-center justify-between text-[10px] font-mono text-white/60">
           <span>SYNTAX SCAN</span>
-          <span className="text-[#FF6B5B]">ACTIVE</span>
+          <span className="text-[#E7A16D]">ACTIVE</span>
         </div>
         <div className="relative my-3 space-y-2 py-1">
           <div className="h-2 w-full rounded bg-white/15" />
-          <div className="h-2 w-4/5 rounded bg-[#FF6B5B]/50" />
+          <div className="h-2 w-4/5 rounded bg-[#E7A16D]/55" />
           <div className="h-2 w-11/12 rounded bg-white/15" />
-          <div className="h-2 w-3/5 rounded bg-[#34D399]/50" />
-          <div className="prod-scan-line pointer-events-none absolute inset-x-0 h-[2px] bg-[#FF6B5B] shadow-[0_0_10px_#FF6B5B]" />
+          <div className="h-2 w-3/5 rounded bg-[#F0D4BB]/55" />
+          <div className="prod-scan-line pointer-events-none absolute inset-x-0 h-[2px] bg-[#E7A16D] shadow-[0_0_10px_#E7A16D]" />
         </div>
         <div className="flex justify-between font-mono text-[9.5px] text-white/55">
           <span>ZERO RETENTION</span>
@@ -181,25 +181,25 @@ function FlagshipVisual({ id }: { id: string }) {
       <div className="relative hidden w-48 shrink-0 flex-col justify-between rounded-xl border border-white/12 bg-white/[0.04] p-3.5 sm:flex">
         <div className="flex items-center justify-between text-[10px] font-mono text-white/60">
           <span>HIRING FUNNEL</span>
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34D399]" />
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E7A16D]" />
         </div>
         <div className="my-3 space-y-2">
           <div className="h-2 w-full rounded-full bg-white/15">
-            <div className="h-2 w-[92%] rounded-full bg-[#38BDF8]" />
+            <div className="h-2 w-[92%] rounded-full bg-[#F0D4BB]" />
           </div>
           <div className="h-2 w-full rounded-full bg-white/15">
-            <div className="h-2 w-[68%] rounded-full bg-[#F9B84A]" />
+            <div className="h-2 w-[68%] rounded-full bg-[#E7A16D]" />
           </div>
           <div className="h-2 w-full rounded-full bg-white/15">
-            <div className="h-2 w-[45%] rounded-full bg-[#FF6B5B]" />
+            <div className="h-2 w-[45%] rounded-full bg-[#A75D20]" />
           </div>
           <div className="h-2 w-full rounded-full bg-white/15">
-            <div className="h-2 w-[26%] rounded-full bg-[#34D399]" />
+            <div className="h-2 w-[26%] rounded-full bg-[#E7A16D]/80" />
           </div>
         </div>
         <div className="flex justify-between font-mono text-[9.5px] text-white/55">
           <span>4 STAGES</span>
-          <span className="text-[#34D399]">RBAC READY</span>
+          <span className="text-[#E7A16D]">RBAC READY</span>
         </div>
       </div>
     );
@@ -210,7 +210,7 @@ function FlagshipVisual({ id }: { id: string }) {
       <div className="relative hidden w-48 shrink-0 flex-col justify-between rounded-xl border border-white/12 bg-white/[0.04] p-3.5 sm:flex">
         <div className="flex items-center justify-between text-[10px] font-mono text-white/60">
           <span>LEAD RADAR</span>
-          <span className="text-[#FF6B5B]">FILTERING</span>
+          <span className="text-[#E7A16D]">FILTERING</span>
         </div>
         <div className="my-3 flex items-center justify-center">
           <svg
@@ -222,20 +222,20 @@ function FlagshipVisual({ id }: { id: string }) {
           >
             <path
               d="M8 52 L38 40 L68 44 L98 22 L128 26 L152 10"
-              stroke="#FF6B5B"
+              stroke="#E7A16D"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <circle cx="38" cy="40" r="3" fill="#FFFFFF" />
             <circle cx="68" cy="44" r="3" fill="#FFFFFF" />
-            <circle cx="98" cy="22" r="3.5" fill="#FF6B5B" />
-            <circle cx="152" cy="10" r="4" fill="#34D399" />
+            <circle cx="98" cy="22" r="3.5" fill="#E7A16D" />
+            <circle cx="152" cy="10" r="4" fill="#F0D4BB" />
           </svg>
         </div>
         <div className="flex justify-between font-mono text-[9.5px] text-white/55">
           <span>DEDUPLICATED</span>
-          <span className="text-[#34D399]">CSV READY</span>
+          <span className="text-[#E7A16D]">CSV READY</span>
         </div>
       </div>
     );
@@ -246,7 +246,7 @@ function FlagshipVisual({ id }: { id: string }) {
       <div className="relative hidden w-48 shrink-0 flex-col justify-between rounded-xl border border-white/12 bg-white/[0.04] p-3.5 sm:flex">
         <div className="flex items-center justify-between text-[10px] font-mono text-white/60">
           <span>S-DOMAIN</span>
-          <span className="text-[#34D399]">SOLVED</span>
+          <span className="text-[#E7A16D]">SOLVED</span>
         </div>
         <div className="my-3 flex items-center justify-center">
           <svg
@@ -265,7 +265,7 @@ function FlagshipVisual({ id }: { id: string }) {
             />
             <path
               d="M6 32 C 20 2, 34 2, 46 32 C 58 58, 72 58, 84 32 C 96 14, 110 14, 122 32 C 134 44, 144 42, 154 32"
-              stroke="#FF6B5B"
+              stroke="#E7A16D"
               strokeWidth="2.5"
               strokeLinecap="round"
             />
@@ -284,20 +284,20 @@ function FlagshipVisual({ id }: { id: string }) {
       <div className="relative hidden w-48 shrink-0 flex-col justify-between rounded-xl border border-white/12 bg-white/[0.04] p-3.5 sm:flex">
         <div className="flex items-center justify-between text-[10px] font-mono text-white/60">
           <span>DIAL LOOKUP</span>
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34D399]" />
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E7A16D]" />
         </div>
         <div className="my-3 space-y-2 py-1 font-mono text-[10.5px]">
           <div className="flex items-center justify-between rounded bg-white/10 px-2 py-1 text-white/85">
             <span>+1 (415) •••</span>
-            <span className="text-[#34D399]">OK</span>
+            <span className="text-[#F0D4BB]">OK</span>
           </div>
           <div className="flex items-center justify-between rounded bg-white/10 px-2 py-1 text-white/85">
             <span>+44 20 ••••</span>
-            <span className="text-[#34D399]">OK</span>
+            <span className="text-[#F0D4BB]">OK</span>
           </div>
           <div className="flex items-center justify-between rounded bg-white/10 px-2 py-1 text-white/85">
             <span>+92 324 •••</span>
-            <span className="text-[#FF6B5B]">E.164</span>
+            <span className="text-[#E7A16D]">E.164</span>
           </div>
         </div>
         <div className="flex justify-between font-mono text-[9.5px] text-white/55">
@@ -339,7 +339,7 @@ function FlagshipBentoCard({
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       style={{ animationDelay: `${index * 80}ms` }}
-      className={`prod-card-enter group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/12 bg-[#001845] p-6 text-white shadow-[0_20px_50px_rgba(0,24,69,0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF6B5B]/70 hover:shadow-[0_30px_64px_rgba(0,24,69,0.32)] sm:p-7 ${
+      className={`prod-card-enter group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F0D4BB]/20 bg-[#2A1A10] p-6 text-white shadow-[0_20px_50px_rgba(42,26,16,0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#E7A16D]/80 hover:shadow-[0_30px_64px_rgba(42,26,16,0.3)] sm:p-7 ${
         isWide ? "md:col-span-2" : "md:col-span-1"
       }`}
     >
@@ -347,7 +347,7 @@ function FlagshipBentoCard({
       <div
         aria-hidden="true"
         style={{
-          background: `radial-gradient(420px circle at ${coords.x}% ${coords.y}%, rgba(255, 107, 91, 0.22), transparent 62%)`,
+          background: `radial-gradient(420px circle at ${coords.x}% ${coords.y}%, rgba(231, 161, 109, 0.22), transparent 62%)`,
           opacity: hovering ? 1 : 0,
         }}
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
@@ -356,7 +356,7 @@ function FlagshipBentoCard({
       {/* AMBIENT INDEX WATERMARK */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-3 -bottom-6 font-mono text-[108px] font-black leading-none text-white/[0.03] transition-transform duration-500 group-hover:scale-110 group-hover:text-[#FF6B5B]/[0.07]"
+        className="pointer-events-none absolute -right-3 -bottom-6 font-mono text-[108px] font-black leading-none text-white/[0.03] transition-transform duration-500 group-hover:scale-110 group-hover:text-[#E7A16D]/[0.08]"
       >
         {String(index + 1).padStart(2, "0")}
       </span>
@@ -365,26 +365,26 @@ function FlagshipBentoCard({
         <div className="flex items-start justify-between gap-5">
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#FF6B5B] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                 <ProductIcon id={product.id} />
               </span>
-              <span className="rounded-full border border-[#FF6B5B]/40 bg-[#FF6B5B]/15 px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#FF6B5B] uppercase">
+              <span className="rounded-full border border-[#E7A16D]/40 bg-[#E7A16D]/15 px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#E7A16D] uppercase">
                 {product.code}
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold tracking-wider text-[#34D399] uppercase">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold tracking-wider text-[#F0D4BB] uppercase">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-65" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E7A16D] opacity-65" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E7A16D]" />
                 </span>
                 {product.status}
               </span>
             </div>
 
-            <h3 className="products-heading-font mt-5 text-[24px] leading-[1.2] text-white transition-colors group-hover:text-[#FF6B5B] sm:text-[26px]">
+            <h3 className="products-heading-font mt-5 text-[24px] leading-[1.2] text-white transition-colors group-hover:text-[#E7A16D] sm:text-[26px]">
               {product.name}
             </h3>
 
-            <p className="mt-2.5 max-w-[520px] text-[15px] leading-[1.62] text-white/75">
+            <p className="mt-2.5 max-w-[520px] text-[15px] leading-[1.62] text-[#F5F2ED]/80">
               {product.description}
             </p>
 
@@ -392,7 +392,7 @@ function FlagshipBentoCard({
               {product.highlights.map((feat) => (
                 <span
                   key={feat}
-                  className="rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[12px] font-medium text-white/85"
+                  className="rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[12px] font-medium text-[#F0D4BB]"
                 >
                   {feat}
                 </span>
@@ -407,14 +407,14 @@ function FlagshipBentoCard({
           <div className="flex items-center gap-2.5">
             <Link
               href={product.quoteHref}
-              className="rounded-full bg-[#FF6B5B] px-5 py-2 text-[13px] font-bold text-white shadow-[0_8px_20px_rgba(255,107,91,0.3)] transition-all hover:scale-[1.03] hover:bg-white hover:text-[#001845]"
+              className="rounded-full bg-[#A75D20] px-5 py-2 text-[13px] font-bold text-white shadow-[0_8px_20px_rgba(167,93,32,0.3)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D]"
             >
               Get a Quote
             </Link>
             <button
               type="button"
               onClick={() => onPreview(product)}
-              className="cursor-pointer rounded-full border border-white/20 bg-white/8 px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/15"
+              className="cursor-pointer rounded-full border border-white/20 bg-white/8 px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:border-[#E7A16D]/60 hover:bg-white/15"
             >
               Quick Preview
             </button>
@@ -422,7 +422,7 @@ function FlagshipBentoCard({
 
           <Link
             href={product.detailsHref}
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/90 transition-colors hover:text-[#FF6B5B]"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/90 transition-colors hover:text-[#E7A16D]"
           >
             <span>Explore Platform</span>
             <svg
@@ -505,7 +505,7 @@ export default function ProductsClient({
   );
 
   return (
-    <main className="products-font relative min-h-screen bg-[#F5F7FA] text-[#161513]">
+    <main className="products-font relative min-h-screen bg-[#F5F2ED] text-[#0B0A08]">
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap");
 
@@ -516,18 +516,21 @@ export default function ProductsClient({
         .products-heading-font {
           font-family: "Merriweather", Georgia, serif;
           font-weight: 700;
+          text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
         }
 
         .products-hero-grid {
-          background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-          background-size: 48px 48px;
-          animation: prodGridDrift 22s linear infinite;
+          background-color: #2A1A10;
+          background-image:
+            radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+          background-size: 100% 100%, 72px 72px, 72px 72px;
         }
 
-        @keyframes prodGridDrift {
-          0% { background-position: 0 0; }
-          100% { background-position: 48px 48px; }
+        .products-cta-surface {
+          background-color: #2A1A10;
+          background-image: radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%);
         }
 
         @keyframes prodMarquee {
@@ -568,14 +571,6 @@ export default function ProductsClient({
           animation: prodScanLine 2.8s ease-in-out infinite;
         }
 
-        @keyframes prodOrbitRing {
-          0% { transform: translate(-50%, -50%) rotate(0deg); }
-          100% { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-        .prod-orbit-ring {
-          animation: prodOrbitRing 32s linear infinite;
-        }
-
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
@@ -587,39 +582,24 @@ export default function ProductsClient({
       >
         <div
           style={{ width: `${scrollProgress}%` }}
-          className="h-full bg-gradient-to-r from-[#001845] via-[#FF6B5B] to-[#FF6B5B] shadow-[0_0_12px_rgba(255,107,91,0.8)] transition-[width] duration-75"
+          className="h-full bg-gradient-to-r from-[#A75D20] via-[#E7A16D] to-[#E7A16D] shadow-[0_0_12px_rgba(231,161,109,0.8)] transition-[width] duration-75"
         />
       </div>
 
       {/* HERO BANNER */}
-      <section className="relative -mt-32 overflow-hidden bg-[#001845] px-6 pt-36 pb-20 sm:-mt-32 sm:pt-40 sm:pb-24 lg:px-12">
+      <section className="products-hero-grid relative -mt-32 overflow-hidden border-b border-[#F0D4BB] px-6 pt-36 pb-20 sm:-mt-32 sm:pt-40 sm:pb-24 lg:px-12">
         <div
           aria-hidden="true"
-          className="products-hero-grid pointer-events-none absolute inset-0"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[360px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6B5B]/16 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="prod-orbit-ring pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[540px] rounded-full border border-dashed border-white/[0.1]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[360px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E7A16D]/16 blur-[120px]"
         />
 
         <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6B5B]/45 bg-[#001845]/80 px-4 py-1.5 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF6B5B]" />
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF6B5B]">
-              12 Production-Ready Platforms
-            </span>
-          </div>
-
-          <h1 className="products-heading-font mt-6 max-w-none text-[42px] leading-[1.08] tracking-[-0.025em] text-white sm:whitespace-nowrap sm:text-[56px] xl:text-[64px]">
+          <h1 className="products-heading-font mt-6 max-w-none text-[48px] leading-[1.08] tracking-[-0.025em] text-[#FFFFFF] sm:whitespace-nowrap sm:text-[64px] xl:text-[74px]">
             Engineered to Run{" "}
-            <span className="text-[#FF6B5B]">Every Layer</span>
+            <span className="text-[#E7A16D]">Every Layer</span>
           </h1>
 
-          <p className="mt-4 max-w-[660px] text-[17.5px] leading-[1.65] text-white/75 sm:text-[19px]">
+          <p className="mt-4 max-w-[740px] text-[19.5px] leading-[1.65] text-[#F5F2ED]/85 sm:text-[22px]">
             Explore our flagship enterprise platforms ERP, CRM, AI Auditor, and
             AI Content Detector plus specialized tools built for HR, finance,
             marketing, sales, and education.
@@ -627,8 +607,8 @@ export default function ProductsClient({
 
           {/* INLINE SEARCH COMMAND BAR */}
           <div className="mt-8 w-full max-w-[680px]">
-            <div className="flex items-center rounded-2xl border border-white/15 bg-white/10 p-2 backdrop-blur-md transition-all focus-within:border-[#FF6B5B] focus-within:bg-white">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF6B5B] text-white">
+            <div className="flex items-center rounded-2xl border border-[#F0D4BB]/30 bg-white/10 p-2 backdrop-blur-md transition-all focus-within:border-[#E7A16D] focus-within:bg-[#FFFFFF]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#A75D20] text-white">
                 <svg
                   width="17"
                   height="17"
@@ -646,13 +626,13 @@ export default function ProductsClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by product name, code (BZ-ERP-01), or category..."
-                className="w-full bg-transparent px-4 py-2 text-[15px] text-white placeholder-white/60 outline-none focus:text-[#001845] focus:placeholder-[#6f7889]"
+                className="w-full bg-transparent px-4 py-2 text-[15px] text-white placeholder-white/65 outline-none focus:text-[#0B0A08] focus:placeholder-[#0B0A08]/45"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="mr-1 shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold text-white/80 hover:text-[#FF6B5B]"
+                  className="mr-1 shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold text-white/80 hover:text-[#E7A16D]"
                 >
                   Clear
                 </button>
@@ -663,20 +643,20 @@ export default function ProductsClient({
       </section>
 
       {/* KINETIC PRODUCT TICKER */}
-      <div className="prod-marquee-wrap relative overflow-hidden border-y border-[#001845]/10 bg-[#0A2558] py-3 text-white">
+     <div className="prod-marquee-wrap relative z-20 -mt-6 overflow-hidden border-y border-[#F0D4BB]/25 bg-[#A75D20] py-3 text-white shadow-[0_12px_28px_rgba(42,26,16,0.18)]">
         <div className="prod-marquee-track flex w-max items-center gap-8">
           {tickerItems.map((item, i) => (
             <button
               key={`${item.id}-${i}`}
               type="button"
               onClick={() => setPreviewProduct(item)}
-              className="flex shrink-0 cursor-pointer items-center gap-2.5 text-[12.5px] font-semibold tracking-wide text-white/85 transition-colors hover:text-[#FF6B5B]"
+              className="flex shrink-0 cursor-pointer items-center gap-2.5 text-[16px] font-semibold tracking-wide text-white/90 transition-colors hover:text-[#F0D4BB]"
             >
-              <span className="font-mono text-[10.5px] text-[#FF6B5B]">
+              <span className="font-mono text-[13.5px] text-[#F0D4BB]">
                 {item.code}
               </span>
               <span>{item.name}</span>
-              <span className="h-1 w-1 rounded-full bg-white/30" />
+              <span className="h-1 w-1 rounded-full bg-white/40" />
             </button>
           ))}
         </div>
@@ -695,16 +675,16 @@ export default function ProductsClient({
                 onClick={() => setSelectedCategory(category)}
                 className={`flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[13.5px] font-semibold transition-all duration-200 ${
                   active
-                    ? "border-[#001845] bg-[#001845] text-white shadow-[0_8px_20px_rgba(0,24,69,0.2)]"
-                    : "border-[#001845]/12 bg-white text-[#2c3442] hover:border-[#FF6B5B] hover:text-[#001845]"
+                    ? "border-[#2A1A10] bg-[#2A1A10] text-white shadow-[0_8px_20px_rgba(42,26,16,0.2)]"
+                    : "border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08]/80 hover:border-[#E7A16D] hover:text-[#0B0A08]"
                 }`}
               >
                 <span>{category}</span>
                 <span
                   className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold ${
                     active
-                      ? "bg-[#FF6B5B] text-white"
-                      : "bg-[#F2F4F8] text-[#555f71]"
+                      ? "bg-[#E7A16D] text-white"
+                      : "bg-[#F5F2ED] text-[#A75D20]"
                   }`}
                 >
                   {categoryCounts[category] || 0}
@@ -720,19 +700,19 @@ export default function ProductsClient({
             <>
               {flagshipProducts.length > 0 && (
                 <section>
-                  <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#001845]/10 pb-4">
+                  <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#F0D4BB] pb-4">
                     <div>
                       <div className="flex items-center gap-2.5">
-                        <span className="h-[2px] w-7 bg-[#FF6B5B]" />
-                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF6B5B]">
+                        <span className="h-[2px] w-7 bg-[#E7A16D]" />
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#A75D20]">
                           Core Suite
                         </span>
                       </div>
-                      <h2 className="products-heading-font mt-2 text-[28px] text-[#001845] sm:text-[34px]">
+                      <h2 className="products-heading-font mt-2 text-[28px] text-[#0B0A08] sm:text-[34px]">
                         Flagship Enterprise Platforms
                       </h2>
                     </div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#555f71]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0A08]/60">
                       {flagshipProducts.length} platforms
                     </span>
                   </div>
@@ -754,21 +734,21 @@ export default function ProductsClient({
 
               {toolProducts.length > 0 && (
                 <section>
-                  <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#001845]/10 pb-4">
+                  <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#F0D4BB] pb-4">
                     <div>
                       <div className="flex items-center gap-2.5">
-                        <span className="h-[2px] w-7 bg-[#FF6B5B]" />
-                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF6B5B]">
+                        <span className="h-[2px] w-7 bg-[#E7A16D]" />
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#A75D20]">
                           Specialized Software
                         </span>
                       </div>
-                      <h2 className="products-heading-font mt-2 text-[28px] text-[#001845] sm:text-[34px]">
+                      <h2 className="products-heading-font mt-2 text-[28px] text-[#0B0A08] sm:text-[34px]">
                         {selectedCategory === "All"
                           ? "Business Tools & AI Utilities"
                           : `${selectedCategory} Products`}
                       </h2>
                     </div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#555f71]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0A08]/60">
                       {toolProducts.length}{" "}
                       {toolProducts.length === 1 ? "product" : "products"}
                     </span>
@@ -790,11 +770,11 @@ export default function ProductsClient({
               )}
             </>
           ) : (
-            <div className="rounded-2xl border border-[#001845]/10 bg-white px-6 py-16 text-center shadow-sm">
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FF6B5B]">
+            <div className="rounded-2xl border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-16 text-center shadow-sm">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#E7A16D]">
                 No Matching Products
               </p>
-              <h3 className="products-heading-font mt-2 text-[24px] text-[#001845]">
+              <h3 className="products-heading-font mt-2 text-[24px] text-[#0B0A08]">
                 No products matched your current filter or search term
               </h3>
               <button
@@ -803,7 +783,7 @@ export default function ProductsClient({
                   setSelectedCategory("All");
                   setSearchQuery("");
                 }}
-                className="mt-6 cursor-pointer rounded-full bg-[#001845] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#FF6B5B]"
+                className="mt-6 cursor-pointer rounded-full bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#E7A16D]"
               >
                 Reset filters
               </button>
@@ -812,26 +792,18 @@ export default function ProductsClient({
         </div>
 
         {/* BOTTOM CTA */}
-        <section className="relative mt-20 overflow-hidden rounded-3xl bg-[#001845] p-8 text-white shadow-[0_24px_60px_rgba(0,24,69,0.2)] sm:p-12 lg:p-14">
+        <section className="products-cta-surface relative mt-20 overflow-hidden rounded-3xl border border-[#F0D4BB]/25 p-8 text-white shadow-[0_24px_60px_rgba(42,26,16,0.2)] sm:p-12 lg:p-14">
           <div
             aria-hidden="true"
-            className="products-hero-grid pointer-events-none absolute inset-0 opacity-60"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-[340px] w-[340px] rounded-full bg-[#FF6B5B]/20 blur-[100px]"
+            className="pointer-events-none absolute -top-24 -right-24 h-[340px] w-[340px] rounded-full bg-[#E7A16D]/20 blur-[100px]"
           />
 
           <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-[620px]">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF6B5B]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF6B5B]" />
-                Customized Solutions
-              </span>
               <h2 className="products-heading-font mt-3 text-[28px] leading-[1.2] text-white sm:text-[36px]">
                 Need a custom deployment or dedicated product demo?
               </h2>
-              <p className="mt-3 text-[15.5px] leading-[1.68] text-white/75">
+              <p className="mt-3 text-[15.5px] leading-[1.68] text-[#F5F2ED]/80">
                 Talk directly with our team to explore licensing, integrations,
                 or bespoke software tailored to your workflows.
               </p>
@@ -840,13 +812,13 @@ export default function ProductsClient({
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/contact"
-                className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[14.5px] font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
+                className="rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-7 py-3.5 text-[14.5px] font-semibold text-[#0B0A08] shadow-[0_4px_14px_rgba(11,10,8,0.05)] transition-all hover:-translate-y-0.5 hover:border-[#A75D20]"
               >
                 Contact us
               </Link>
               <Link
                 href="/try-free"
-                className="rounded-full bg-[#FF6B5B] px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(255,107,91,0.35)] transition-all hover:scale-[1.03] hover:bg-[#ff5644]"
+                className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D]"
               >
                 Schedule a demo
               </Link>
@@ -858,24 +830,24 @@ export default function ProductsClient({
       {/* SLIDE-OVER QUICK PREVIEW DRAWER */}
       {previewProduct && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#001845]/50 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex justify-end bg-[#2A1A10]/60 backdrop-blur-sm"
           onClick={() => setPreviewProduct(null)}
         >
           <aside
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-[460px] flex-col justify-between bg-[#001845] p-7 text-white shadow-2xl"
+            className="flex h-full w-full max-w-[460px] flex-col justify-between bg-[#2A1A10] p-7 text-white shadow-2xl"
           >
             <div>
               <div className="flex items-center justify-between border-b border-white/12 pb-5">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#FF6B5B]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#E7A16D]">
                     <ProductIcon id={previewProduct.id} />
                   </span>
                   <div>
-                    <div className="font-mono text-[10.5px] font-bold tracking-wider text-[#FF6B5B]">
+                    <div className="font-mono text-[10.5px] font-bold tracking-wider text-[#E7A16D]">
                       {previewProduct.code}
                     </div>
-                    <div className="text-[12px] text-white/70">
+                    <div className="text-[12px] text-[#F5F2ED]/75">
                       {previewProduct.category}
                     </div>
                   </div>
@@ -883,7 +855,7 @@ export default function ProductsClient({
                 <button
                   type="button"
                   onClick={() => setPreviewProduct(null)}
-                  className="cursor-pointer rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-white/80 hover:border-[#FF6B5B] hover:text-[#FF6B5B]"
+                  className="cursor-pointer rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-white/80 hover:border-[#E7A16D] hover:text-[#E7A16D]"
                 >
                   Close ✕
                 </button>
@@ -892,11 +864,11 @@ export default function ProductsClient({
               <h3 className="products-heading-font mt-6 text-[26px] leading-[1.2] text-white">
                 {previewProduct.name}
               </h3>
-              <p className="mt-1.5 text-[14px] font-semibold text-[#FF6B5B]">
+              <p className="mt-1.5 text-[14px] font-semibold text-[#E7A16D]">
                 {previewProduct.tagline}
               </p>
 
-              <p className="mt-4 text-[15.5px] leading-[1.7] text-white/80">
+              <p className="mt-4 text-[15.5px] leading-[1.7] text-[#F5F2ED]/85">
                 {previewProduct.description}
               </p>
 
@@ -904,10 +876,10 @@ export default function ProductsClient({
                 <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/60">
                   Key Capabilities
                 </div>
-                <ul className="mt-3 space-y-2.5 text-[14px] text-white/90">
+                <ul className="mt-3 space-y-2.5 text-[14px] text-[#F5F2ED]/90">
                   {previewProduct.highlights.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
-                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#FF6B5B]" />
+                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#E7A16D]" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -918,13 +890,13 @@ export default function ProductsClient({
             <div className="flex flex-col gap-3 border-t border-white/12 pt-5">
               <Link
                 href={previewProduct.detailsHref}
-                className="flex w-full items-center justify-center rounded-full bg-[#FF6B5B] px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-[#ff5644]"
+                className="flex w-full items-center justify-center rounded-full bg-[#A75D20] px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-[#E7A16D]"
               >
                 Open Full Product Page →
               </Link>
               <Link
                 href={previewProduct.quoteHref}
-                className="flex w-full items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-white hover:text-[#001845]"
+                className="flex w-full items-center justify-center rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[14px] font-semibold text-[#0B0A08] transition-colors hover:border-[#A75D20]"
               >
                 Request Custom Quote
               </Link>

@@ -87,7 +87,7 @@ function ProductShowcaseRow({
               <Link
                 key={cap}
                 href={item.href}
-                className="inline-flex items-center rounded-full bg-[#E7A16D] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(231,161,109,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#A75D20]"
+                className="inline-flex items-center rounded-full bg-[#A75D20] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(167,93,32,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D]"
               >
                 {cap}
               </Link>
@@ -144,6 +144,131 @@ function ProductShowcaseRow({
   );
 }
 
+function HeroCardVisual({ id }: { id: ProductLink["id"] }) {
+  if (id === "erp") {
+    return (
+      <svg
+        viewBox="0 0 260 64"
+        className="h-[64px] w-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="erpAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#E7A16D" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#E7A16D" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M4 54 C 24 44, 34 36, 54 39 C 76 42, 86 48, 108 44 C 132 39, 148 22, 174 24 C 194 27, 206 30, 222 28 C 236 25, 246 15, 256 9 L 256 62 L 4 62 Z"
+          fill="url(#erpAreaGrad)"
+          className="animate-erp-area"
+        />
+        <path
+          d="M4 54 C 24 44, 34 36, 54 39 C 76 42, 86 48, 108 44 C 132 39, 148 22, 174 24 C 194 27, 206 30, 222 28 C 236 25, 246 15, 256 9"
+          stroke="#A75D20"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          pathLength="100"
+          className="animate-erp-line"
+        />
+        <circle cx="4" cy="54" r="3.8" fill="#A75D20" className="animate-node-pulse" style={{ animationDelay: "0s" }} />
+        <circle cx="54" cy="39" r="3.8" fill="#A75D20" className="animate-node-pulse" style={{ animationDelay: "0.35s" }} />
+        <circle cx="108" cy="44" r="3.8" fill="#A75D20" className="animate-node-pulse" style={{ animationDelay: "0.7s" }} />
+        <circle cx="174" cy="24" r="3.8" fill="#A75D20" className="animate-node-pulse" style={{ animationDelay: "1.05s" }} />
+        <circle cx="222" cy="28" r="3.8" fill="#A75D20" className="animate-node-pulse" style={{ animationDelay: "1.4s" }} />
+        <circle cx="256" cy="9" r="3.8" fill="#A75D20" className="animate-node-pulse" style={{ animationDelay: "1.75s" }} />
+      </svg>
+    );
+  }
+
+  if (id === "crm") {
+    return (
+      <div className="flex h-[64px] flex-col justify-center gap-3" aria-hidden="true">
+        <div className="relative flex h-[14px] w-full items-center gap-1.5 overflow-hidden rounded-full border border-[#E7A16D]/55 bg-[#FFFFFF] p-[2.5px]">
+          <div className="h-full w-[32%] rounded-full bg-[#E7A16D]/85 animate-crm-bar-1" />
+          <div className="h-full w-[32%] rounded-full bg-[#E7A16D]/85 animate-crm-bar-2" />
+          <div className="h-full w-[18%] rounded-full bg-[#A75D20] animate-crm-bar-3" />
+          <div className="pointer-events-none absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/50 to-transparent animate-bar-sheen" />
+        </div>
+        <div className="relative flex h-[14px] w-full items-center gap-1.5 overflow-hidden rounded-full border border-[#E7A16D]/55 bg-[#FFFFFF] p-[2.5px]">
+          <div className="h-full w-[44%] rounded-full bg-[#E7A16D]/85 animate-crm-bar-2" />
+          <div className="h-full w-[18%] rounded-full bg-[#E7A16D]/85 animate-crm-bar-3" />
+          <div className="h-full w-[14%] rounded-full bg-[#A75D20] animate-crm-bar-1" />
+          <div
+            className="pointer-events-none absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/50 to-transparent animate-bar-sheen"
+            style={{ animationDelay: "1.1s" }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "auditor") {
+    return (
+      <svg
+        viewBox="0 0 260 64"
+        className="h-[64px] w-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="auditAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#E7A16D" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#E7A16D" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M2 40 L22 40 C30 40, 34 30, 42 30 C50 30, 54 52, 62 52 C70 52, 74 32, 82 32 C90 32, 94 46, 102 46 C112 46, 114 14, 124 14 C134 14, 136 54, 146 54 C156 54, 162 32, 172 22 C180 14, 186 8, 194 14 C202 22, 206 44, 214 44 C222 44, 226 34, 234 34 C242 34, 246 40, 258 40 L258 62 L2 62 Z"
+          fill="url(#auditAreaGrad)"
+          className="animate-erp-area"
+        />
+        <path
+          d="M2 40 L22 40 C30 40, 34 30, 42 30 C50 30, 54 52, 62 52 C70 52, 74 32, 82 32 C90 32, 94 46, 102 46 C112 46, 114 14, 124 14 C134 14, 136 54, 146 54 C156 54, 162 32, 172 22 C180 14, 186 8, 194 14 C202 22, 206 44, 214 44 C222 44, 226 34, 234 34 C242 34, 246 40, 258 40"
+          stroke="#A75D20"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          pathLength="100"
+          className="animate-audit-wave"
+        />
+        <circle cx="42" cy="30" r="7" fill="#E7A16D" fillOpacity="0.32" className="animate-radar-ring" />
+        <circle cx="42" cy="30" r="3.6" fill="#A75D20" />
+        <circle
+          cx="190"
+          cy="11"
+          r="8"
+          fill="#E7A16D"
+          fillOpacity="0.38"
+          className="animate-radar-ring"
+          style={{ animationDelay: "0.9s" }}
+        />
+        <circle cx="190" cy="11" r="4" fill="#A75D20" />
+      </svg>
+    );
+  }
+
+  // detector
+  const totalSegments = 38;
+  const filledSegments = 19;
+  return (
+    <div className="flex h-[64px] items-center" aria-hidden="true">
+      <div className="flex h-[18px] w-full items-center gap-[2.5px] rounded-full border border-[#E7A16D]/55 bg-[#FFFFFF] px-[5px] py-[3px]">
+        {Array.from({ length: totalSegments }).map((_, i) => (
+          <span
+            key={i}
+            style={{ animationDelay: `${i * 0.05}s` }}
+            className={`h-full flex-1 rounded-[1.5px] ${
+              i < filledSegments
+                ? "bg-[#A75D20] animate-detector-seg"
+                : "bg-[#F0D4BB]/45 animate-detector-seg-dim"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const HERO_CARD_META: Record<
   ProductLink["id"],
   {
@@ -159,20 +284,23 @@ const HERO_CARD_META: Record<
     metricSub: "Revenue Pipeline",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <circle cx="6" cy="6" r="2.2" />
-        <circle cx="18" cy="6" r="2.2" />
-        <circle cx="6" cy="18" r="2.2" />
-        <circle cx="18" cy="18" r="2.2" />
-        <path d="M8 7.5L16 16.5M16 7.5L8 16.5" />
+        <path d="M15 3h6v6" />
+        <path d="M9 21H3v-6" />
+        <path d="M21 3l-7 7" />
+        <path d="M3 21l7-7" />
+        <path d="M9 3H3v6" />
+        <path d="M15 21h6v-6" />
+        <path d="M3 3l7 7" />
+        <path d="M21 21l-7-7" />
       </svg>
     ),
   },
@@ -182,8 +310,8 @@ const HERO_CARD_META: Record<
     metricSub: "Inventory & Ledgers",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -191,8 +319,9 @@ const HERO_CARD_META: Record<
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M8.5 9.5h4M8.5 14.5h4M15 8v8M8.5 9.5v5" />
+        <ellipse cx="12" cy="5.5" rx="7" ry="2.8" />
+        <path d="M5 5.5v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6" />
+        <path d="M5 11.5v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6" />
       </svg>
     ),
   },
@@ -202,12 +331,12 @@ const HERO_CARD_META: Record<
     metricSub: "Continuous Risk Shield",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
@@ -222,8 +351,8 @@ const HERO_CARD_META: Record<
     metricSub: "Browser Optical Diagnostics",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -242,8 +371,8 @@ const HERO_CARD_META: Record<
     metricSub: "Text Authenticity",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -307,12 +436,169 @@ export default function HomeClient({
           }
         }
 
+        @keyframes erpLineDraw {
+          0% {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+          }
+          45%, 85% {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 0;
+          }
+          100% {
+            stroke-dasharray: 100;
+            stroke-dashoffset: -100;
+          }
+        }
+
+        @keyframes erpAreaPulse {
+          0%, 100% {
+            opacity: 0.65;
+          }
+          50% {
+            opacity: 1;
+          }
+        }
+
+        @keyframes nodePulse {
+          0%, 100% {
+            opacity: 0.75;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.35);
+          }
+        }
+
+        @keyframes crmPulse1 {
+          0%, 100% { transform: scaleX(1); opacity: 0.9; }
+          50% { transform: scaleX(1.06); opacity: 1; }
+        }
+
+        @keyframes crmPulse2 {
+          0%, 100% { transform: scaleX(1); opacity: 0.85; }
+          50% { transform: scaleX(0.92); opacity: 1; }
+        }
+
+        @keyframes crmPulse3 {
+          0%, 100% { transform: scaleX(1); opacity: 0.95; }
+          50% { transform: scaleX(1.12); opacity: 1; }
+        }
+
+        @keyframes barSheen {
+          0% { left: -40%; }
+          100% { left: 130%; }
+        }
+
+        @keyframes auditWaveScan {
+          0% {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+          }
+          50%, 88% {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 0;
+          }
+          100% {
+            stroke-dasharray: 100;
+            stroke-dashoffset: -100;
+          }
+        }
+
+        @keyframes radarRing {
+          0% {
+            transform: scale(0.7);
+            opacity: 0.9;
+          }
+          70% {
+            transform: scale(1.9);
+            opacity: 0;
+          }
+          100% {
+            transform: scale(1.9);
+            opacity: 0;
+          }
+        }
+
+        @keyframes detectorWave {
+          0%, 100% {
+            opacity: 0.6;
+            transform: scaleY(0.82);
+          }
+          50% {
+            opacity: 1;
+            transform: scaleY(1);
+          }
+        }
+
+        @keyframes detectorWaveDim {
+          0%, 100% {
+            opacity: 0.45;
+          }
+          50% {
+            opacity: 0.85;
+          }
+        }
+
         .animate-tag-orbit {
           animation: tagOrbit 4.5s linear infinite;
         }
 
         .animate-tag-scan {
           animation: tagScan 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .animate-erp-line {
+          animation: erpLineDraw 4.2s ease-in-out infinite;
+        }
+
+        .animate-erp-area {
+          animation: erpAreaPulse 3.2s ease-in-out infinite;
+        }
+
+        .animate-node-pulse {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: nodePulse 2.4s ease-in-out infinite;
+        }
+
+        .animate-crm-bar-1 {
+          transform-origin: left center;
+          animation: crmPulse1 2.8s ease-in-out infinite;
+        }
+
+        .animate-crm-bar-2 {
+          transform-origin: left center;
+          animation: crmPulse2 3.2s ease-in-out infinite;
+        }
+
+        .animate-crm-bar-3 {
+          transform-origin: left center;
+          animation: crmPulse3 2.5s ease-in-out infinite;
+        }
+
+        .animate-bar-sheen {
+          animation: barSheen 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .animate-audit-wave {
+          animation: auditWaveScan 3.8s ease-in-out infinite;
+        }
+
+        .animate-radar-ring {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: radarRing 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        .animate-detector-seg {
+          transform-origin: center;
+          animation: detectorWave 1.9s ease-in-out infinite;
+        }
+
+        .animate-detector-seg-dim {
+          animation: detectorWaveDim 2.4s ease-in-out infinite;
         }
       `}</style>
 
@@ -385,38 +671,55 @@ export default function HomeClient({
           </div>
 
           {/* Bottom 4-Card Enterprise Suite Dock */}
-          <div className="mt-8 sm:mt-10">
+          <div className="mt-7 sm:mt-8">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
               {products
                 .filter((product) => product.id !== "clearsight")
-                .map((product, idx) => {
+                .map((product) => {
                   const meta = HERO_CARD_META[product.id];
                   return (
                     <Link
                       key={product.id}
                       href={product.href}
-                      className="group flex flex-col justify-between rounded-[14px] border border-[#F0D4BB] bg-[#FFFFFF] p-5 shadow-[0_4px_16px_rgba(11,10,8,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#E7A16D] hover:shadow-[0_10px_28px_rgba(167,93,32,0.14)]"
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#F0D4BB] border-t-[3px] border-t-[#E7A16D] bg-[#FFFFFF] p-4 shadow-[0_6px_20px_rgba(11,10,8,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-[#E7A16D] hover:shadow-[0_12px_28px_rgba(167,93,32,0.2)]"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#A75D20] text-white shadow-sm transition-colors duration-200 group-hover:bg-[#E7A16D]">
+                          <span className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#A75D20] text-white shadow-sm transition-colors duration-200 group-hover:bg-[#E7A16D]">
                             {meta.icon}
                           </span>
-                          <span className="rounded-[6px] bg-[#F0D4BB]/50 px-2 py-0.5 font-mono text-[10px] font-bold text-[#A75D20]">
-                            {String(idx + 1).padStart(2, "0")}
+                          <span className="inline-flex items-center font-mono text-[10.5px] font-bold text-[#A75D20]">
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            >
+                              <path d="M7 17L17 7M9 7h8v8" />
+                            </svg>
                           </span>
                         </div>
 
-                        <h3 className="mt-4 text-[15px] font-bold uppercase tracking-[0.02em] text-[#0B0A08]">
+                        <h3 className="mt-3 text-[13.5px] font-bold uppercase tracking-[0.03em] text-[#0B0A08]">
                           {meta.displayTitle}
                         </h3>
                       </div>
 
-                      <div className="mt-7 border-t border-[#F0D4BB]/70 pt-3">
-                        <p className="text-[14px] font-bold leading-snug text-[#0B0A08]">
+                      {/* Custom Inline Visual Matching Screenshot */}
+                      <div className="my-1.5">
+                        <HeroCardVisual id={product.id} />
+                      </div>
+
+                      <div className="pt-0.5">
+                        <p className="text-[15.5px] font-bold leading-snug tracking-[-0.01em] text-[#0B0A08]">
                           {meta.metricHeadline}
                         </p>
-                        <p className="mt-0.5 text-[11.5px] font-medium text-[#0B0A08]/65">
+                        <p className="mt-0.5 text-[11px] font-medium text-[#0B0A08]/60">
                           {meta.metricSub}
                         </p>
                       </div>
