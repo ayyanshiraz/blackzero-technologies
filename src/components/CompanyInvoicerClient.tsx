@@ -17,9 +17,9 @@ export default function CompanyInvoicerClient({
   features,
 }: CompanyInvoicerClientProps) {
   return (
-    <main className="inv-font relative min-h-screen bg-[#F5F7FA] text-[#161513]">
+    <main className="inv-font relative min-h-screen bg-[#F5F2ED] text-[#0B0A08]">
       <style>{`
-        @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap");
+        @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@200;300;400;600;700&display=swap");
 
         .inv-font {
           font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -28,63 +28,47 @@ export default function CompanyInvoicerClient({
         .inv-heading-font {
           font-family: "Merriweather", Georgia, serif;
           font-weight: 700;
+          text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
         }
 
         .inv-hero-grid {
-          background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-          background-size: 48px 48px;
-          animation: invGridDrift 22s linear infinite;
-        }
-
-        @keyframes invGridDrift {
-          0% { background-position: 0 0; }
-          100% { background-position: 48px 48px; }
+          background-color: #2A1A10;
+          background-image:
+            radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+          background-size: 100% 100%, 72px 72px, 72px 72px;
         }
       `}</style>
 
       {/* HERO SECTION */}
-      <section className="relative -mt-32 overflow-hidden bg-[#001845] px-6 pt-36 pb-20 sm:-mt-32 sm:pt-44 sm:pb-24 lg:px-12">
-        <img
-          src="/erp.jfif"
-          alt="BlackZero Company Invoicer"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-25 mix-blend-luminosity"
-        />
+      <section className="inv-hero-grid relative -mt-32 overflow-hidden px-6 pt-36 pb-20 sm:-mt-32 sm:pt-44 sm:pb-24 lg:px-12">
         <div
           aria-hidden="true"
-          className="inv-hero-grid pointer-events-none absolute inset-0"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#001845]/85 via-[#001845]/75 to-[#001845]/95"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6B5B]/15 blur-[120px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E7A16D]/18 blur-[120px]"
         />
 
         <div className="relative z-10 mx-auto max-w-[1240px]">
           <div className="max-w-[920px]">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6B5B]/45 bg-[#001845]/80 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF6B5B]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF6B5B]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E7A16D]/45 bg-[#2A1A10]/80 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#E7A16D]">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E7A16D]" />
                 BZ-INV-02
               </span>
               <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-white/85">
                 Finance
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#34D399] uppercase">
-                <span className="h-2 w-2 rounded-full bg-[#34D399]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#F0D4BB] uppercase">
+                <span className="h-2 w-2 rounded-full bg-[#E7A16D]" />
                 Available
               </span>
             </div>
 
             <h1 className="inv-heading-font mt-5 text-[44px] leading-[1.08] tracking-[-0.02em] text-white sm:text-[58px] xl:text-[68px]">
-              Company <span className="text-[#FF6B5B]">Invoicer</span>
+              Company <span className="text-[#E7A16D]">Invoicer</span>
             </h1>
 
-            <p className="mt-5 max-w-[680px] text-[18.5px] leading-[1.68] text-white/75 sm:text-[21px]">
+            <p className="mt-5 max-w-[680px] text-[18.5px] leading-[1.68] text-[#F5F2ED]/85 sm:text-[21px]">
               Create branded invoices, manage recurring billing, apply tax
               rules, track overdue balances, and export clean financial
               summaries in seconds.
@@ -93,13 +77,13 @@ export default function CompanyInvoicerClient({
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/try-free?product=company-invoicer"
-                className="rounded-full bg-[#FF6B5B] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_26px_rgba(255,107,91,0.35)] transition-all hover:scale-[1.03] hover:bg-[#ff5644]"
+                className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_26px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D]"
               >
                 Get a Quote
               </Link>
               <Link
                 href="/contact"
-                className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[14.5px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                className="rounded-full border border-[#F0D4BB]/40 bg-white/10 px-7 py-3.5 text-[14.5px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
               >
                 Schedule a Demo
               </Link>
@@ -111,33 +95,33 @@ export default function CompanyInvoicerClient({
       {/* BREADCRUMBS */}
       <nav
         aria-label="Breadcrumb"
-        className="border-b border-[#001845]/10 bg-white"
+        className="border-b border-[#F0D4BB] bg-[#FFFFFF]"
       >
         <div className="mx-auto max-w-[1240px] px-6 py-3.5 lg:px-12">
-          <ol className="flex flex-wrap items-center gap-2 text-[13.5px] text-[#555f71]">
+          <ol className="flex flex-wrap items-center gap-2 text-[13.5px] text-[#0B0A08]/65">
             <li>
               <Link
                 href="/"
-                className="transition-colors hover:text-[#FF6B5B]"
+                className="transition-colors hover:text-[#A75D20]"
               >
                 Home
               </Link>
             </li>
-            <li aria-hidden="true" className="text-[#94A3B8]">
+            <li aria-hidden="true" className="text-[#0B0A08]/35">
               /
             </li>
             <li>
               <Link
                 href="/products"
-                className="transition-colors hover:text-[#FF6B5B]"
+                className="transition-colors hover:text-[#A75D20]"
               >
                 Products
               </Link>
             </li>
-            <li aria-hidden="true" className="text-[#94A3B8]">
+            <li aria-hidden="true" className="text-[#0B0A08]/35">
               /
             </li>
-            <li aria-current="page" className="font-semibold text-[#001845]">
+            <li aria-current="page" className="font-semibold text-[#0B0A08]">
               Company Invoicer
             </li>
           </ol>
@@ -150,15 +134,15 @@ export default function CompanyInvoicerClient({
           {metrics.map((metric) => (
             <div
               key={metric.label}
-              className="rounded-2xl border border-[#001845]/10 bg-white p-5 shadow-[0_14px_34px_rgba(0,24,69,0.08)]"
+              className="rounded-2xl border border-[#F0D4BB] bg-[#FFFFFF] p-5 shadow-[0_14px_34px_rgba(11,10,8,0.06)]"
             >
-              <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#FF6B5B]">
+              <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#A75D20]">
                 {metric.label}
               </div>
-              <div className="inv-heading-font mt-1.5 text-[30px] text-[#001845]">
+              <div className="inv-heading-font mt-1.5 text-[30px] text-[#0B0A08]">
                 {metric.value}
               </div>
-              <p className="mt-1 text-[13.5px] leading-[1.45] text-[#454f60]">
+              <p className="mt-1 text-[13.5px] leading-[1.45] text-[#0B0A08]/70">
                 {metric.detail}
               </p>
             </div>
@@ -170,15 +154,15 @@ export default function CompanyInvoicerClient({
       <section className="mx-auto max-w-[1240px] px-6 py-16 sm:py-20 lg:px-12">
         <div className="mb-10 max-w-[680px]">
           <div className="flex items-center gap-2.5">
-            <span className="h-[2px] w-7 bg-[#FF6B5B]" />
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF6B5B]">
+            <span className="h-[2px] w-7 bg-[#A75D20]" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#A75D20]">
               Core Capabilities
             </span>
           </div>
-          <h2 className="inv-heading-font mt-2.5 text-[30px] text-[#001845] sm:text-[38px]">
+          <h2 className="inv-heading-font mt-2.5 text-[30px] text-[#0B0A08] sm:text-[38px]">
             Built for Fast, Accurate Billing
           </h2>
-          <p className="mt-3 text-[16px] leading-[1.65] text-[#454f60]">
+          <p className="mt-3 text-[16px] leading-[1.65] text-[#0B0A08]/70">
             Every step from creating a draft invoice to tracking client payments
             and exporting tax summaries runs inside one organized workspace.
           </p>
@@ -188,25 +172,25 @@ export default function CompanyInvoicerClient({
           {features.map((feat) => (
             <article
               key={feat.id}
-              className="group relative overflow-hidden rounded-2xl border border-[#001845]/12 bg-white p-7 shadow-[0_10px_28px_rgba(0,24,69,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6B5B]"
+              className="group relative overflow-hidden rounded-2xl border border-[#F0D4BB] bg-[#FFFFFF] p-7 shadow-[0_10px_28px_rgba(11,10,8,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#A75D20]"
             >
               <span
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 left-0 w-1 origin-top scale-y-0 bg-[#FF6B5B] transition-transform duration-300 group-hover:scale-y-100"
+                className="absolute top-0 bottom-0 left-0 w-1 origin-top scale-y-0 bg-[#A75D20] transition-transform duration-300 group-hover:scale-y-100"
               />
-              <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#FF6B5B]">
+              <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#E7A16D]">
                 {feat.code}
               </span>
-              <h3 className="inv-heading-font mt-2 text-[22px] text-[#001845]">
+              <h3 className="inv-heading-font mt-2 text-[22px] text-[#0B0A08]">
                 {feat.title}
               </h3>
-              <p className="mt-2.5 text-[15px] leading-[1.65] text-[#454f60]">
+              <p className="mt-2.5 text-[15px] leading-[1.65] text-[#0B0A08]/75">
                 {feat.description}
               </p>
-              <ul className="mt-5 space-y-2 border-t border-[#001845]/8 pt-4 text-[13.5px] text-[#2c3442]">
+              <ul className="mt-5 space-y-2 border-t border-[#F0D4BB]/70 pt-4 text-[13.5px] text-[#0B0A08]/85">
                 {feat.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B5B]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A75D20]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -218,26 +202,22 @@ export default function CompanyInvoicerClient({
 
       {/* BOTTOM CTA */}
       <section className="mx-auto max-w-[1240px] px-6 pb-20 lg:px-12">
-        <div className="relative overflow-hidden rounded-3xl bg-[#001845] p-8 text-white shadow-[0_24px_60px_rgba(0,24,69,0.2)] sm:p-12 lg:p-14">
+        <div className="relative overflow-hidden rounded-3xl bg-[#2A1A10] p-8 text-white shadow-[0_24px_60px_rgba(42,26,16,0.22)] sm:p-12 lg:p-14">
           <div
             aria-hidden="true"
-            className="inv-hero-grid pointer-events-none absolute inset-0 opacity-60"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-[320px] w-[320px] rounded-full bg-[#FF6B5B]/20 blur-[100px]"
+            className="pointer-events-none absolute -top-24 -right-24 h-[320px] w-[320px] rounded-full bg-[#E7A16D]/20 blur-[100px]"
           />
 
           <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-[600px]">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF6B5B]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF6B5B]" />
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#E7A16D]">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E7A16D]" />
                 Deploy Company Invoicer
               </span>
               <h2 className="inv-heading-font mt-3 text-[28px] leading-[1.2] text-white sm:text-[36px]">
                 Ready to simplify your company billing?
               </h2>
-              <p className="mt-3 text-[15.5px] leading-[1.68] text-white/75">
+              <p className="mt-3 text-[15.5px] leading-[1.68] text-[#F5F2ED]/80">
                 Get a tailored walkthrough of BlackZero Company Invoicer and see
                 how it streamlines invoices, taxes, and payment tracking.
               </p>
@@ -246,13 +226,13 @@ export default function CompanyInvoicerClient({
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/contact"
-                className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/20"
+                className="rounded-full border border-[#F0D4BB]/40 bg-white/10 px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/20"
               >
                 Contact us
               </Link>
               <Link
                 href="/try-free?product=company-invoicer"
-                className="rounded-full bg-[#FF6B5B] px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(255,107,91,0.35)] transition-all hover:scale-[1.03] hover:bg-[#ff5644]"
+                className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D]"
               >
                 Schedule a demo
               </Link>

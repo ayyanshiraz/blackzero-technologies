@@ -57,42 +57,55 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   );
 
   return (
-    <main className="min-h-screen bg-white text-[#161513]">
+    <main className="-mt-32 min-h-screen bg-[#F5F2ED] pt-32 text-[#0B0A08]">
       <style>{`
+        @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@200;300;400;600;700&display=swap");
+
+        .blog-heading-font {
+          font-family: "Merriweather", Georgia, serif;
+          font-weight: 700;
+          text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
+        }
+
         .blog-rich-content h2,
         .blog-rich-content h3 {
-          color: #001845;
+          color: #0B0A08;
+          font-family: "Merriweather", Georgia, serif;
+          font-weight: 700;
           margin-top: 2rem;
           margin-bottom: 0.85rem;
           line-height: 1.25;
         }
         .blog-rich-content h4 {
-          color: #001845;
+          color: #0B0A08;
+          font-family: "Merriweather", Georgia, serif;
+          font-weight: 700;
           margin-top: 1.5rem;
           margin-bottom: 0.65rem;
         }
         .blog-rich-content p {
-          color: #2a2a2a;
+          color: #0B0A08;
+          opacity: 0.82;
           font-size: 16.5px;
           line-height: 1.75;
         }
         .blog-rich-content a {
-          color: #FF6B5B;
+          color: #A75D20;
           font-weight: 600;
           text-decoration: none;
         }
         .blog-rich-content a:hover {
-          color: #001845;
+          color: #E7A16D;
           text-decoration: underline;
         }
         .blog-rich-content table {
           border-collapse: collapse;
           border-radius: 12px;
           overflow: hidden;
-          border: 1px solid #e5e5e5;
+          border: 1px solid #F0D4BB;
         }
         .blog-rich-content thead tr {
-          background-color: #001845;
+          background-color: #2A1A10;
         }
         .blog-rich-content thead th {
           color: #ffffff;
@@ -106,13 +119,13 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         <div className="mb-8">
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-2 rounded-full border border-[#e0e0e0] bg-[#f8f8f8] px-4 py-1.5 text-xs font-semibold text-[#001845] transition-colors hover:border-[#FF6B5B] hover:text-[#FF6B5B]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#0B0A08] transition-colors hover:border-[#A75D20] hover:text-[#A75D20]"
           >
             <span>← Back to all articles</span>
           </Link>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-[#6f6f6f]">
-            <span className="rounded-full bg-[#FF6B5B] px-3 py-1 font-mono uppercase tracking-wider text-white">
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-[#0B0A08]/60">
+            <span className="rounded-full bg-[#A75D20] px-3 py-1 font-mono uppercase tracking-wider text-white">
               {post.category}
             </span>
             <span>{post.publishedAt}</span>
@@ -120,22 +133,22 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             <span>{post.readTime}</span>
           </div>
 
-          <h1 className="mt-4 text-[34px] font-normal leading-[1.15] tracking-[-0.02em] text-[#001845] sm:text-[46px]">
+          <h1 className="blog-heading-font mt-4 text-[34px] leading-[1.15] tracking-[-0.02em] text-[#0B0A08] sm:text-[46px]">
             {post.title}
           </h1>
 
-          <p className="mt-4 text-[17px] leading-[1.65] text-[#3a3a3a]">
+          <p className="mt-4 text-[17px] leading-[1.65] text-[#0B0A08]/75">
             {post.excerpt}
           </p>
 
-          <div className="mt-5 text-sm text-[#161513]">
-            <span className="font-bold text-[#001845]">{post.author.name}</span>
-            <span className="mx-2 text-[#cccccc]">|</span>
-            <span className="text-[#6f6f6f]">{post.author.role}</span>
+          <div className="mt-5 text-sm text-[#0B0A08]">
+            <span className="font-bold text-[#0B0A08]">{post.author.name}</span>
+            <span className="mx-2 text-[#F0D4BB]">|</span>
+            <span className="text-[#0B0A08]/60">{post.author.role}</span>
           </div>
         </div>
 
-        <div className="mb-12 overflow-hidden rounded-2xl border border-[#e5e5e5] bg-[#001845] shadow-[0_12px_32px_rgba(0,0,0,0.06)]">
+        <div className="mb-12 overflow-hidden rounded-2xl border border-[#F0D4BB] bg-[#2A1A10] shadow-[0_12px_32px_rgba(11,10,8,0.08)]">
           <img
             src={post.coverImage}
             alt={post.imgAltText || post.title}
@@ -151,15 +164,15 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       </article>
 
       {/* RELATED ARTICLES */}
-      <section className="border-t border-[#e5e5e5] bg-[#f8f8f8] px-6 py-16 sm:px-10 lg:px-12">
+      <section className="border-t border-[#F0D4BB] bg-[#FFFFFF] px-6 py-16 sm:px-10 lg:px-12">
         <div className="mx-auto max-w-[1240px]">
           <div className="mb-10 flex items-center justify-between">
-            <h2 className="text-[28px] font-light text-[#161513] sm:text-[34px]">
+            <h2 className="blog-heading-font text-[28px] text-[#0B0A08] sm:text-[34px]">
               More Engineering & Product Articles
             </h2>
             <Link
               href="/blogs"
-              className="text-sm font-semibold text-[#FF6B5B] hover:underline"
+              className="text-sm font-semibold text-[#A75D20] hover:underline"
             >
               View all →
             </Link>
@@ -169,11 +182,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             {relatedPosts.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-[18px] border border-[#e5e5e5] bg-white shadow-[0_10px_28px_rgba(0,0,0,0.04)]"
+                className="flex flex-col overflow-hidden rounded-[18px] border border-[#F0D4BB] bg-[#F5F2ED]/40 shadow-[0_10px_28px_rgba(11,10,8,0.04)]"
               >
                 <Link
                   href={`/blogs/${item.slug}`}
-                  className="relative block aspect-[1200/630] w-full overflow-hidden bg-[#001845]"
+                  className="relative block aspect-[1200/630] w-full overflow-hidden bg-[#2A1A10]"
                 >
                   <img
                     src={item.coverImage}
@@ -182,18 +195,18 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   />
                 </Link>
                 <div className="flex flex-1 flex-col p-6">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6B5B]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A75D20]">
                     {item.category}
                   </span>
-                  <h3 className="mt-2 text-[19px] font-semibold leading-[1.3] text-[#001845]">
+                  <h3 className="blog-heading-font mt-2 text-[19px] leading-[1.3] text-[#0B0A08]">
                     <Link
                       href={`/blogs/${item.slug}`}
-                      className="hover:text-[#FF6B5B]"
+                      className="hover:text-[#A75D20]"
                     >
                       {item.title}
                     </Link>
                   </h3>
-                  <p className="mt-2.5 flex-1 text-[14px] leading-[1.6] text-[#3a3a3a]">
+                  <p className="mt-2.5 flex-1 text-[14px] leading-[1.6] text-[#0B0A08]/75">
                     {item.excerpt}
                   </p>
                 </div>

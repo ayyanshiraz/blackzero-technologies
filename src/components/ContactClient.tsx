@@ -258,7 +258,7 @@ function CountryFlagSvg({ country }: { country: CountryOption }) {
       height="16"
       viewBox="0 0 24 16"
       fill="none"
-      className="shrink-0 rounded-[2px] border border-[#E5E7EB]"
+      className="shrink-0 rounded-[2px] border border-[#F0D4BB]"
     >
       {f.type === "pk" && (
         <>
@@ -463,94 +463,44 @@ function CountryFlagSvg({ country }: { country: CountryOption }) {
 function DirectContactIcon({ type }: { type: "calendar" | "support" }) {
   if (type === "support") {
     return (
-      <svg
-        aria-hidden="true"
-        width="54"
-        height="54"
-        viewBox="0 0 64 64"
-        fill="none"
-        className="shrink-0"
-      >
-        <path
-          d="M16 33V29C16 20.1634 23.1634 13 32 13C40.8366 13 48 20.1634 48 29V33"
-          stroke="#001845"
-          strokeWidth="3.5"
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E7A16D]/35 bg-[#A75D20]/20 text-[#E7A16D]">
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
           strokeLinecap="round"
-        />
-        <rect
-          x="11"
-          y="29"
-          width="9"
-          height="16"
-          rx="4.5"
-          fill="#ff4f00"
-          stroke="#001845"
-          strokeWidth="2.8"
-        />
-        <rect
-          x="44"
-          y="29"
-          width="9"
-          height="16"
-          rx="4.5"
-          fill="#ff4f00"
-          stroke="#001845"
-          strokeWidth="2.8"
-        />
-        <path
-          d="M48 45C48 50.5 43.5 54 37 54H32"
-          stroke="#001845"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <rect x="27" y="51" width="9" height="6" rx="3" fill="#001845" />
-      </svg>
+          strokeLinejoin="round"
+        >
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+        </svg>
+      </span>
     );
   }
 
   return (
-    <svg
-      aria-hidden="true"
-      width="54"
-      height="54"
-      viewBox="0 0 64 64"
-      fill="none"
-      className="shrink-0"
-    >
-      <g transform="rotate(-8 32 32)">
-        <rect
-          x="12"
-          y="14"
-          width="40"
-          height="38"
-          rx="6"
-          fill="#FFFFFF"
-          stroke="#001845"
-          strokeWidth="3"
-        />
-        <path
-          d="M12 20C12 16.6863 14.6863 14 18 14H46C49.3137 14 52 16.6863 52 20V25H12V20Z"
-          fill="#ff4f00"
-        />
-        <path
-          d="M22 10V18M42 10V18"
-          stroke="#001845"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <text
-          x="32"
-          y="42"
-          textAnchor="middle"
-          fill="#001845"
-          fontSize="15"
-          fontWeight="700"
-          fontFamily="Inter, sans-serif"
-        >
-          31
-        </text>
-      </g>
-    </svg>
+    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E7A16D]/35 bg-[#A75D20]/20 text-[#E7A16D]">
+      <svg
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </svg>
+    </span>
   );
 }
 
@@ -669,28 +619,28 @@ export default function ContactClient({
       : "Not provided";
 
     try {
+      const payload = new FormData();
+      payload.append("name", formData.name);
+      payload.append("email", formData.email);
+      payload.append("phone", fullPhone);
+      payload.append("country", selectedCountry.name);
+      payload.append("company", formData.company || "Not provided");
+      payload.append("topic", formData.subject);
+      payload.append("teamSize", formData.companySize);
+      payload.append("message", formData.message);
+      payload.append("_subject", `New Contact Inquiry: ${formData.subject}`);
+      payload.append("_replyto", formData.email);
+      payload.append("_template", "table");
+      payload.append("_captcha", "false");
+
       const response = await fetch(
         "https://formsubmit.co/ajax/info@blackzero.org",
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            phone: fullPhone,
-            country: selectedCountry.name,
-            company: formData.company || "Not provided",
-            topic: formData.subject,
-            teamSize: formData.companySize,
-            message: formData.message,
-            _subject: `New Contact Inquiry: ${formData.subject}`,
-            _replyto: formData.email,
-            _template: "table",
-            _captcha: "false",
-          }),
+          body: payload,
         }
       );
 
@@ -723,19 +673,28 @@ export default function ContactClient({
   }
 
   return (
-    <main className="contact-page-font min-h-screen bg-white text-[#151828]">
+    <main className="contact-page-font -mt-32 min-h-screen bg-[#F5F2ED] text-[#0B0A08]">
       <style>{`
-        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap");
+        @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@200;300;400;600;700&display=swap");
 
         .contact-page-font {
-          font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
         .contact-hero-marker {
           font-family: "Merriweather", Georgia, serif;
           font-weight: 700;
-          letter-spacing: 0.02em;
-          text-shadow: 3px 3px 0px rgba(21, 24, 40, 0.14);
+          letter-spacing: -0.015em;
+          text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
+        }
+
+        .contact-hero-grid {
+          background-color: #2A1A10;
+          background-image:
+            radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+          background-size: 100% 100%, 72px 72px, 72px 72px;
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -748,27 +707,184 @@ export default function ContactClient({
         }
       `}</style>
 
-      <div className="mx-auto max-w-[1240px] px-6 pt-10 pb-24 sm:px-10 sm:pt-14 sm:pb-28">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* LEFT COLUMN: CONTACT US FORM */}
-          <section id="contact-form" className="lg:col-span-7">
-            <h1 className="contact-hero-marker text-[38px] font-bold tracking-[-0.025em] text-[#151828] sm:text-[46px]">
-              Get in touch
-            </h1>
-            <p className="mt-2.5 text-[16.5px] text-[#4B5563]">
-              Have a project in mind? Share your requirements below and our
-              engineering specialists will follow up shortly.
-            </p>
+      {/* ARCHITECTURAL HERO BAND */}
+      <section className="contact-hero-grid relative overflow-hidden border-b border-[#F0D4BB] px-6 pt-40 pb-24 sm:pt-44 sm:pb-28 lg:px-12">
+        <div className="relative z-10 mx-auto max-w-[1240px]">
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-[780px]">
+              <h1 className="contact-hero-marker text-[44px] leading-[1.1] text-white sm:text-[58px] xl:text-[68px]">
+                Let&apos;s Build{" "}
+                <span className="text-[#E7A16D]">Intelligent Systems</span>
+              </h1>
+              <p className="mt-4 max-w-[620px] text-[18px] leading-[1.6] text-[#F5F2ED]/85 sm:text-[20px]">
+                Direct access to our engineering architects in Lahore. Share
+                your project scope below or connect instantly through a direct
+                channel.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+      {/* UNIFIED OVERLAPPING COMMAND CONSOLE */}
+      <div className="relative z-20 mx-auto -mt-12 max-w-[1240px] px-4 pb-24 sm:px-6 sm:pb-28 lg:px-8">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_28px_80px_rgba(42,26,16,0.14)] lg:grid-cols-12">
+          {/* LEFT PANEL: DARK ESPRESSO DIRECT CHANNELS DOSSIER */}
+          <aside className="relative flex flex-col justify-between bg-[#2A1A10] p-7 text-white sm:p-10 lg:col-span-5">
+            {/* Corner Blueprint Accents */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-4 right-4 h-5 w-5 border-t-2 border-r-2 border-[#E7A16D]/50"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-4 left-4 h-5 w-5 border-b-2 border-l-2 border-[#E7A16D]/50"
+            />
+
+            <div>
+              <span className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#E7A16D] uppercase">
+                DIRECT CHANNELS
+              </span>
+              <h2 className="contact-hero-marker mt-2 text-[28px] leading-[1.2] text-white sm:text-[32px]">
+                Skip the queue.
+              </h2>
+              <p className="mt-2 text-[15px] leading-[1.6] text-[#F5F2ED]/75">
+                Speak directly with our solutions architects or book a tailored
+                live walkthrough.
+              </p>
+
+              {/* Featured Hotline */}
+              <a
+                href="tel:+923244333267"
+                className="group mt-6 flex items-center justify-between rounded-xl border border-[#E7A16D]/35 bg-[#1B100A] px-5 py-4 transition-colors hover:border-[#E7A16D]"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#A75D20] text-white">
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#E7A16D] uppercase">
+                      Direct Line
+                    </div>
+                    <div className="text-[17px] font-bold text-white">
+                      +92 324 4333267
+                    </div>
+                  </div>
+                </div>
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  className="text-[#E7A16D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  <path d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </a>
+
+              {/* Direct Channel Cards */}
+              <div className="mt-5 space-y-3">
+                {directContacts.map((card) => {
+                  const isExternal = card.href.startsWith("mailto:");
+                  const content = (
+                    <>
+                      <DirectContactIcon type={card.type} />
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">
+                          {card.title}
+                        </h3>
+                        <p className="mt-0.5 text-[13.5px] leading-snug text-[#F5F2ED]/65">
+                          {card.subtitle}
+                        </p>
+                      </div>
+                      <svg
+                        aria-hidden="true"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        className="shrink-0 text-white/40 transition-all group-hover:translate-x-1 group-hover:text-[#E7A16D]"
+                      >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </>
+                  );
+
+                  const cardClass =
+                    "group flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-4 transition-all duration-200 hover:border-[#E7A16D]/60 hover:bg-white/10";
+
+                  return isExternal ? (
+                    <a key={card.id} href={card.href} className={cardClass}>
+                      {content}
+                    </a>
+                  ) : (
+                    <Link key={card.id} href={card.href} className={cardClass}>
+                      {content}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom Head Office Coordinates */}
+            <div className="mt-8 border-t border-white/12 pt-6">
+              <div className="font-mono text-[10.5px] font-bold tracking-[0.16em] text-[#E7A16D] uppercase">
+                Head Office — Lahore
+              </div>
+              <p className="mt-2 text-[14px] leading-[1.6] text-[#F5F2ED]/80">
+                50-52, E - III, Commercial Zone, Gulberg III, Lahore, Punjab
+                54660, Pakistan
+              </p>
+              <a
+                href="mailto:info@blackzero.org"
+                className="mt-3 inline-flex items-center gap-2 text-[14.5px] font-semibold text-white underline decoration-[#E7A16D]/60 underline-offset-4 transition-colors hover:text-[#E7A16D]"
+              >
+                info@blackzero.org
+              </a>
+            </div>
+          </aside>
+
+          {/* RIGHT PANEL: STRUCTURED PROJECT BRIEF FORM */}
+          <section
+            id="contact-form"
+            className="bg-[#FFFFFF] p-7 sm:p-10 lg:col-span-7 lg:p-12"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F0D4BB] pb-5">
+              <div>
+                <span className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#A75D20] uppercase">
+                  PROJECT BRIEF
+                </span>
+                <h2 className="contact-hero-marker mt-1 text-[28px] text-[#0B0A08] sm:text-[32px]">
+                  Send an inquiry
+                </h2>
+              </div>
+              <span className="rounded-full border border-[#F0D4BB] bg-[#F5F2ED] px-3 py-1 font-mono text-[10.5px] font-bold tracking-wider text-[#0B0A08]/70 uppercase">
+                Reply within 24h
+              </span>
+            </div>
+
+            <form onSubmit={handleSubmit} className="mt-7 space-y-5">
               {/* Row 1: Name & Phone Number */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[14px] font-semibold text-[#151828]"
+                    className="block text-[13.5px] font-semibold text-[#0B0A08]"
                   >
-                    Full Name <span className="text-[#ff4f00]">*</span>
+                    Full Name <span className="text-[#A75D20]">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -778,29 +894,27 @@ export default function ContactClient({
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Alex Morgan"
-                    className="mt-2 w-full rounded-[6px] border border-[#D1D5DB] bg-white px-4 py-3 text-[15px] text-[#151828] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
+                    className="mt-1.5 w-full rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED]/40 px-4 py-3 text-[15px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none transition-colors focus:border-[#A75D20] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#A75D20]/15"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="block text-[14px] font-semibold text-[#151828]"
+                    className="block text-[13.5px] font-semibold text-[#0B0A08]"
                   >
                     Phone Number
                   </label>
                   <div
                     ref={pickerRef}
-                    className="relative mt-2 flex rounded-[6px] border border-[#D1D5DB] bg-white transition-colors focus-within:border-[#001845] focus-within:ring-2 focus-within:ring-[#001845]/10"
+                    className="relative mt-1.5 flex rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED]/40 transition-colors focus-within:border-[#A75D20] focus-within:bg-[#FFFFFF] focus-within:ring-2 focus-within:ring-[#A75D20]/15"
                   >
                     <button
                       type="button"
-                      onClick={() =>
-                        setCountryDropdownOpen((prev) => !prev)
-                      }
+                      onClick={() => setCountryDropdownOpen((prev) => !prev)}
                       aria-expanded={countryDropdownOpen}
                       aria-label="Choose country dialing code"
-                      className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-l-[6px] border-r border-[#E5E7EB] bg-[#F9FAFB] px-3 py-3 text-[14.5px] font-medium text-[#151828] transition-colors hover:bg-[#F3F4F6]"
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-l-[8px] border-r border-[#F0D4BB] bg-[#F5F2ED] px-3 py-3 text-[14.5px] font-medium text-[#0B0A08] transition-colors hover:bg-[#F0D4BB]/40"
                     >
                       <CountryFlagSvg country={selectedCountry} />
                       <span>{selectedCountry.dialCode}</span>
@@ -812,7 +926,7 @@ export default function ContactClient({
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2.2"
-                        className="text-[#4B5563]"
+                        className="text-[#0B0A08]/60"
                       >
                         <path d="M6 9l6 6 6-6" />
                       </svg>
@@ -825,20 +939,20 @@ export default function ContactClient({
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="324 4333267"
-                      className="w-full rounded-r-[6px] bg-white px-3.5 py-3 text-[15px] text-[#151828] placeholder-[#9CA3AF] outline-none"
+                      className="w-full rounded-r-[8px] bg-transparent px-3.5 py-3 text-[15px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none"
                     />
 
-                    {/* COMPACT NORMAL COUNTRY DROPDOWN (NO VERTICAL SCROLLER) */}
+                    {/* COMPACT COUNTRY DROPDOWN */}
                     {countryDropdownOpen && (
-                      <div className="absolute top-full left-0 z-30 mt-1.5 w-64 overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-white shadow-[0_12px_30px_rgba(15,23,42,0.12)]">
-                        <div className="border-b border-[#E5E7EB] p-2">
+                      <div className="absolute top-full left-0 z-30 mt-1.5 w-64 overflow-hidden rounded-[8px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_12px_30px_rgba(42,26,16,0.14)]">
+                        <div className="border-b border-[#F0D4BB] p-2">
                           <input
                             ref={searchInputRef}
                             type="text"
                             value={countrySearch}
                             onChange={(e) => setCountrySearch(e.target.value)}
                             placeholder="Filter by country or code..."
-                            className="w-full rounded-[6px] border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-[13.5px] text-[#151828] placeholder-[#9CA3AF] outline-none focus:border-[#001845] focus:bg-white"
+                            className="w-full rounded-[6px] border border-[#F0D4BB] bg-[#F5F2ED] px-3 py-1.5 text-[13.5px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none focus:border-[#A75D20] focus:bg-[#FFFFFF]"
                           />
                         </div>
 
@@ -848,13 +962,11 @@ export default function ContactClient({
                               <button
                                 key={country.id}
                                 type="button"
-                                onClick={() =>
-                                  handleCountrySelect(country.id)
-                                }
-                                className={`flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2 text-left text-[14px] transition-colors hover:bg-[#F3F4F6] ${
+                                onClick={() => handleCountrySelect(country.id)}
+                                className={`flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2 text-left text-[14px] transition-colors hover:bg-[#F5F2ED] ${
                                   country.id === selectedCountry.id
-                                    ? "bg-[#F8FAFC] font-semibold text-[#001845]"
-                                    : "text-[#151828]"
+                                    ? "bg-[#F5F2ED] font-semibold text-[#A75D20]"
+                                    : "text-[#0B0A08]"
                                 }`}
                               >
                                 <span className="flex min-w-0 items-center gap-2.5">
@@ -863,13 +975,13 @@ export default function ContactClient({
                                     {country.name}
                                   </span>
                                 </span>
-                                <span className="shrink-0 text-[13px] font-medium text-[#6B7280]">
+                                <span className="shrink-0 text-[13px] font-medium text-[#0B0A08]/60">
                                   {country.dialCode}
                                 </span>
                               </button>
                             ))
                           ) : (
-                            <div className="px-3.5 py-4 text-center text-[13px] text-[#6B7280]">
+                            <div className="px-3.5 py-4 text-center text-[13px] text-[#0B0A08]/60">
                               No matching country
                             </div>
                           )}
@@ -885,9 +997,9 @@ export default function ContactClient({
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[14px] font-semibold text-[#151828]"
+                    className="block text-[13.5px] font-semibold text-[#0B0A08]"
                   >
-                    Work Email <span className="text-[#ff4f00]">*</span>
+                    Work Email <span className="text-[#A75D20]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -897,14 +1009,14 @@ export default function ContactClient({
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="name@company.com"
-                    className="mt-2 w-full rounded-[6px] border border-[#D1D5DB] bg-white px-4 py-3 text-[15px] text-[#151828] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
+                    className="mt-1.5 w-full rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED]/40 px-4 py-3 text-[15px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none transition-colors focus:border-[#A75D20] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#A75D20]/15"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-company"
-                    className="block text-[14px] font-semibold text-[#151828]"
+                    className="block text-[13.5px] font-semibold text-[#0B0A08]"
                   >
                     Organization
                   </label>
@@ -915,79 +1027,80 @@ export default function ContactClient({
                     value={formData.company}
                     onChange={handleChange}
                     placeholder="Your company name"
-                    className="mt-2 w-full rounded-[6px] border border-[#D1D5DB] bg-white px-4 py-3 text-[15px] text-[#151828] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
+                    className="mt-1.5 w-full rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED]/40 px-4 py-3 text-[15px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none transition-colors focus:border-[#A75D20] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#A75D20]/15"
                   />
                 </div>
               </div>
 
-              {/* Row 3: Subject (Free-Text Input) */}
-              <div>
-                <label
-                  htmlFor="contact-subject"
-                  className="block text-[14px] font-semibold text-[#151828]"
-                >
-                  Topic <span className="text-[#ff4f00]">*</span>
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  required
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Enter your inquiry topic"
-                  className="mt-2 w-full rounded-[6px] border border-[#D1D5DB] bg-white px-4 py-3 text-[15px] text-[#151828] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
-                />
-              </div>
-
-              {/* Row 4: Your company size */}
-              <div>
-                <label
-                  htmlFor="contact-company-size"
-                  className="block text-[14px] font-semibold text-[#151828]"
-                >
-                  Team Size <span className="text-[#ff4f00]">*</span>
-                </label>
-                <div className="relative mt-2">
-                  <select
-                    id="contact-company-size"
-                    name="companySize"
+              {/* Row 3: Topic & Team Size */}
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-subject"
+                    className="block text-[13.5px] font-semibold text-[#0B0A08]"
+                  >
+                    Topic <span className="text-[#A75D20]">*</span>
+                  </label>
+                  <input
+                    id="contact-subject"
+                    name="subject"
+                    type="text"
                     required
-                    value={formData.companySize}
+                    value={formData.subject}
                     onChange={handleChange}
-                    className="w-full appearance-none rounded-[6px] border border-[#D1D5DB] bg-white px-4 py-3 pr-10 text-[15px] text-[#151828] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
+                    placeholder="Enter your inquiry topic"
+                    className="mt-1.5 w-full rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED]/40 px-4 py-3 text-[15px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none transition-colors focus:border-[#A75D20] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#A75D20]/15"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-company-size"
+                    className="block text-[13.5px] font-semibold text-[#0B0A08]"
                   >
-                    <option value="" disabled>
-                      Choose your team size
-                    </option>
-                    {companySizes.map((size) => (
-                      <option key={size} value={size}>
-                        {size}
+                    Team Size <span className="text-[#A75D20]">*</span>
+                  </label>
+                  <div className="relative mt-1.5">
+                    <select
+                      id="contact-company-size"
+                      name="companySize"
+                      required
+                      value={formData.companySize}
+                      onChange={handleChange}
+                      className="w-full appearance-none rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED]/40 px-4 py-3 pr-10 text-[15px] text-[#0B0A08] outline-none transition-colors focus:border-[#A75D20] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#A75D20]/15"
+                    >
+                      <option value="" disabled>
+                        Choose your team size
                       </option>
-                    ))}
-                  </select>
-                  <svg
-                    aria-hidden="true"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[#4B5563]"
-                  >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
+                      {companySizes.map((size) => (
+                        <option key={size} value={size}>
+                          {size}
+                        </option>
+                      ))}
+                    </select>
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[#0B0A08]/60"
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </div>
                 </div>
               </div>
 
-              {/* Row 5: Message */}
+              {/* Row 4: Message */}
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[14px] font-semibold text-[#151828]"
+                  className="block text-[13.5px] font-semibold text-[#0B0A08]"
                 >
-                  Project Details <span className="text-[#ff4f00]">*</span>
+                  Project Details <span className="text-[#A75D20]">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -997,7 +1110,7 @@ export default function ContactClient({
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Describe your goals, timeline, or technical requirements"
-                  className="mt-2 w-full rounded-[6px] border border-[#D1D5DB] bg-white px-4 py-3 text-[15px] text-[#151828] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
+                  className="mt-1.5 w-full rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED]/40 px-4 py-3 text-[15px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none transition-colors focus:border-[#A75D20] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#A75D20]/15"
                 />
               </div>
 
@@ -1006,9 +1119,24 @@ export default function ContactClient({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex cursor-pointer items-center justify-center rounded-[6px] bg-[#001845] px-8 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_8px_20px_rgba(0,24,69,0.2)] transition-colors hover:bg-[#ff4f00] disabled:cursor-not-allowed disabled:opacity-70"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#A75D20] px-8 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#E7A16D] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                 >
-                  {submitting ? "Sending..." : "Send Inquiry"}
+                  <span>{submitting ? "Sending..." : "Send Inquiry"}</span>
+                  {!submitting && (
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  )}
                 </button>
 
                 {submitError && (
@@ -1018,14 +1146,14 @@ export default function ContactClient({
                 )}
 
                 {submitted && (
-                  <div className="mt-4 rounded-[8px] border border-[#001845]/15 bg-[#F8FAFC] px-4 py-3.5 text-[14.5px] text-[#151828]">
+                  <div className="mt-4 rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED] px-4 py-3.5 text-[14.5px] text-[#0B0A08]">
                     Thank you,{" "}
                     <strong className="font-semibold">
                       {submittedSnapshot.name || "there"}
                     </strong>
                     . We have received your message at BlackZero Technologies
                     and one of our specialists will reply to{" "}
-                    <span className="font-medium text-[#ff4f00]">
+                    <span className="font-medium text-[#A75D20]">
                       {submittedSnapshot.email}
                     </span>{" "}
                     soon.
@@ -1034,94 +1162,6 @@ export default function ContactClient({
               </div>
             </form>
           </section>
-
-          {/* RIGHT COLUMN: DIRECT CONTACTS */}
-          <aside className="lg:col-span-5 lg:pl-4">
-            <h2 className="contact-hero-marker text-[38px] font-bold tracking-[-0.025em] text-[#151828] sm:text-[46px]">
-              Direct Channels
-            </h2>
-            <p className="mt-2.5 text-[16.5px] text-[#4B5563]">
-              Speak with us directly or book a live video session
-            </p>
-
-            {/* Phone Number Row */}
-            <a
-              href="tel:+923244333267"
-              className="mt-5 inline-flex items-center gap-2.5 text-[16px] font-semibold text-[#151828] transition-colors hover:text-[#ff4f00]"
-            >
-              <svg
-                aria-hidden="true"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="text-[#001845]"
-              >
-                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
-              </svg>
-              <span>+92 324 4333267</span>
-            </a>
-
-            {/* Top 3 Action Cards */}
-            <div className="mt-6 space-y-4">
-              {directContacts.slice(0, 3).map((card) => (
-                <Link
-                  key={card.id}
-                  href={card.href}
-                  className="group flex items-center gap-5 rounded-[10px] bg-[#F5F6F8] px-6 py-5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ECEEF2] hover:shadow-[0_10px_24px_rgba(0,24,69,0.07)]"
-                >
-                  <DirectContactIcon type={card.type} />
-                  <div>
-                    <h3 className="text-[17px] font-bold text-[#151828] transition-colors group-hover:text-[#ff4f00]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-0.5 text-[14.5px] text-[#4B5563]">
-                      {card.subtitle}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            {/* Subtle Divider */}
-            <div className="mx-auto my-7 h-px w-24 bg-[#E5E7EB]" />
-
-            {/* Support Requests Card */}
-            {directContacts.slice(3).map((card) => (
-              <a
-                key={card.id}
-                href={card.href}
-                className="group flex items-center gap-5 rounded-[10px] bg-[#F5F6F8] px-6 py-5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ECEEF2] hover:shadow-[0_10px_24px_rgba(0,24,69,0.07)]"
-              >
-                <DirectContactIcon type={card.type} />
-                <div>
-                  <h3 className="text-[17px] font-bold text-[#151828] transition-colors group-hover:text-[#ff4f00]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-0.5 text-[14.5px] text-[#4B5563]">
-                    {card.subtitle}
-                  </p>
-                </div>
-              </a>
-            ))}
-
-            {/* Office Location & Direct Email Card */}
-            <div className="mt-7 rounded-[10px] border border-[#E5E7EB] bg-white p-6">
-              <div className="text-[12px] font-bold tracking-[0.12em] text-[#ff4f00] uppercase">
-                Head Office — Lahore
-              </div>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#374151]">
-                50-52, E - III, Commercial Zone, Gulberg III, Lahore, Punjab
-                54660, Pakistan
-              </p>
-              <a
-                href="mailto:info@blackzero.org"
-                className="mt-3 inline-block text-[14.5px] font-semibold text-[#001845] underline underline-offset-4 transition-colors hover:text-[#ff4f00]"
-              >
-                info@blackzero.org
-              </a>
-            </div>
-          </aside>
         </div>
       </div>
     </main>

@@ -607,15 +607,8 @@ export default function HomeClient({
         <div className="relative z-10 mx-auto max-w-[1240px]">
           {/* Centered Hero Copy & CTAs */}
           <div className="mx-auto mt-2 flex max-w-[880px] flex-col items-center text-center sm:mt-3">
-            {/* Release Eyebrow Pill */}
-            <div className="inline-flex items-center rounded-full border border-[#F0D4BB] bg-[#E7A16D] px-4 py-1.5 shadow-[0_2px_8px_rgba(231,161,109,0.22)] backdrop-blur-sm">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white sm:text-[12px]">
-                ENTERPRISE AI + SOFTWARE PLATFORM
-              </span>
-            </div>
-
             {/* Two-Line Headline */}
-            <h1 className="erp-hero-marker mt-7 text-[40px] font-bold leading-[1.12] tracking-[-0.028em] text-[#FFFFFF] sm:text-[54px] lg:text-[62px]">
+            <h1 className="erp-hero-marker text-[40px] font-bold leading-[1.12] tracking-[-0.028em] text-[#FFFFFF] sm:text-[54px] lg:text-[62px]">
               Building{" "}
               <span className="text-[#E7A16D]">Intelligent Systems</span>
               <br />

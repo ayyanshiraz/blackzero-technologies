@@ -8,6 +8,33 @@ interface AboutClientProps {
   stats: StatItem[];
 }
 
+const DELIVERY_STEPS = [
+  {
+    number: "01",
+    title: "Discovery & Audit",
+    description:
+      "We map your existing workflows, bottlenecks, data silos, and integration needs across departments before writing a single line of code.",
+  },
+  {
+    number: "02",
+    title: "Architecture & Scope",
+    description:
+      "You get a clear technical blueprint covering database schemas, module selection, deployment specs, and milestone timelines.",
+  },
+  {
+    number: "03",
+    title: "Build & UAT",
+    description:
+      "We engineer in focused agile sprints with dedicated User Acceptance Testing (UAT) windows so your team validates every phase early.",
+  },
+  {
+    number: "04",
+    title: "Deployment & Ownership",
+    description:
+      "We launch on your dedicated cloud or on-premise infrastructure with full source-code handover, documentation, and ongoing support.",
+  },
+];
+
 function useInView(threshold = 0.18) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(false);
@@ -128,6 +155,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
   const statsBar = useInView(0.35);
   const beliefSection = useInView(0.16);
   const aiFirst = useInView(0.2);
+  const deliverySection = useInView(0.18);
 
   return (
     <main className="about-font relative min-h-screen bg-[#FFFFFF] text-[#0B0A08]">
@@ -142,6 +170,15 @@ export default function AboutClient({ stats }: AboutClientProps) {
           font-family: "Merriweather", Georgia, serif;
           font-weight: 700;
           text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
+        }
+
+        .about-hero-grid {
+          background-color: #2A1A10;
+          background-image:
+            radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+          background-size: 100% 100%, 72px 72px, 72px 72px;
         }
 
         @keyframes maskRise {
@@ -218,28 +255,14 @@ export default function AboutClient({ stats }: AboutClientProps) {
         }
       `}</style>
 
-      {/* SECTION 1: HERO SECTION (CLEAN BACKGROUND IMAGE, NO BROWN CIRCLE) */}
-      <section className="relative -mt-32 flex min-h-[460px] items-center justify-center overflow-hidden bg-[#FFFFFF] px-6 pt-36 pb-20 sm:min-h-[520px] sm:pt-44 sm:pb-24 lg:px-12">
-        {/* Hero Background Image */}
-        <img
-          src="/about-hero.webp"
-          alt="BlackZero Technologies engineering team and workspace"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
-        />
-
-        {/* Soft White Fade Overlay for High Contrast */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/65 via-[#FFFFFF]/45 to-[#FFFFFF]/90"
-        />
-
-        <div className="relative z-10 mx-auto max-w-[940px] text-center">
-          <p className="animate-mask-1 font-mono text-[13px] font-semibold uppercase tracking-[0.18em] text-[#A75D20]">
+      {/* SECTION 1: HERO SECTION (MATCHES HOMEPAGE DARK GRID BACKGROUND) */}
+      <section className="about-hero-grid relative -mt-32 flex min-h-[460px] items-center justify-center overflow-hidden border-b border-[#F0D4BB] px-6 pt-36 pb-20 sm:min-h-[520px] sm:pt-44 sm:pb-24 lg:px-12">
+        <div className="relative z-10 mx-auto max-w-[1100px] text-center">
+          <p className="animate-mask-1 font-mono text-[15px] font-semibold uppercase tracking-[0.18em] text-[#E7A16D]">
             ABOUT BLACKZERO TECHNOLOGIES
           </p>
 
-          <h1 className="about-heading mt-5 text-[38px] font-bold leading-[1.16] tracking-[-0.025em] text-[#0B0A08] sm:text-[52px] lg:text-[62px]">
+          <h1 className="about-heading mt-5 text-[46px] font-bold leading-[1.16] tracking-[-0.025em] text-white sm:text-[64px] lg:text-[78px]">
             <span className="block overflow-hidden">
               <span className="animate-mask-1 block">
                 We Build Unified Software
@@ -255,8 +278,8 @@ export default function AboutClient({ stats }: AboutClientProps) {
       </section>
 
       {/* SECTION 2: WHO WE ARE (TWO-COLUMN HEADER + LIVE 3-COLUMN STAT BAR) */}
-      <section ref={whoWeAre.ref} className="relative bg-[#FFFFFF]">
-        {/* Top White Two-Column Block */}
+      <section ref={whoWeAre.ref} className="relative bg-[#F5F2ED]">
+        {/* Top Light Two-Column Block */}
         <div
           className={`mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-6 py-20 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:py-24 lg:grid-cols-12 lg:gap-16 lg:px-12 ${
             whoWeAre.inView
@@ -281,15 +304,14 @@ export default function AboutClient({ stats }: AboutClientProps) {
           </div>
         </div>
 
-        {/* Bottom Subtle 3-Column Live Stat Bar */}
+        {/* Bottom Subtle 3-Column Live Stat Bar (Swapped to #1D1611) */}
         <div
           ref={statsBar.ref}
-          className="relative w-full overflow-hidden bg-[#F5F2ED] px-6 py-14 sm:py-16 lg:px-12"
+          className="relative w-full overflow-hidden bg-[#1D1611] px-6 py-14 sm:py-16 lg:px-12"
         >
-          {/* Ambient Horizontal Light Sweep */}
           <div
             aria-hidden="true"
-            className="animate-stat-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#E7A16D]/10 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(231,161,109,0.16),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(167,93,32,0.22),transparent_60%)]"
           />
 
           <div className="relative z-10 mx-auto grid max-w-[1200px] grid-cols-1 gap-10 text-center sm:grid-cols-3 sm:gap-8">
@@ -303,7 +325,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
                     : "translate-y-8 opacity-0"
                 }`}
               >
-                <p className="about-heading tabular-nums text-[44px] font-bold leading-none tracking-[-0.02em] text-[#E7A16D] transition-colors duration-300 group-hover:text-[#A75D20] sm:text-[54px]">
+                <p className="about-heading tabular-nums text-[44px] font-bold leading-none tracking-[-0.02em] text-[#E7A16D] transition-colors duration-300 group-hover:text-[#F0D4BB] sm:text-[54px]">
                   <AnimatedStatValue raw={stat.value} start={statsBar.inView} />
                 </p>
                 <span
@@ -315,7 +337,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
                       : "opacity-0"
                   }`}
                 />
-                <p className="mt-2.5 text-[16px] font-medium text-[#0B0A08] sm:text-[17px]">
+                <p className="mt-2.5 text-[16px] font-medium text-white/90 sm:text-[17px]">
                   {stat.label}
                 </p>
               </div>
@@ -324,14 +346,15 @@ export default function AboutClient({ stats }: AboutClientProps) {
         </div>
       </section>
 
-      {/* SECTION 3: OVERLAPPING BELIEF & MISSION CARDS */}
+      {/* SECTION 3: OVERLAPPING BELIEF & MISSION CARDS (Swapped to #F5F2ED) */}
       <section
         ref={beliefSection.ref}
-        className="relative overflow-hidden bg-[#1D1611] px-6 py-16 sm:py-20 lg:px-12 lg:py-24"
+        className="relative overflow-hidden bg-[#F5F2ED] px-6 py-16 sm:py-20 lg:px-12 lg:py-24"
       >
+        {/* Ambient Horizontal Light Sweep */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(231,161,109,0.16),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(167,93,32,0.22),transparent_60%)]"
+          className="animate-stat-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#E7A16D]/10 to-transparent"
         />
 
         <div className="relative z-10 mx-auto max-w-[1280px]">
@@ -407,33 +430,33 @@ export default function AboutClient({ stats }: AboutClientProps) {
         </div>
       </section>
 
-      {/* SECTION 4: AI-FIRST RESPONSIBILITY BANNER */}
+      {/* SECTION 4: WHAT MAKES BLACKZERO TECHNOLOGIES DIFFERENT */}
       <section
         ref={aiFirst.ref}
-        className="relative overflow-hidden bg-[#2A1A10] px-6 py-20 text-white sm:py-24 lg:px-12"
+        className="relative overflow-hidden bg-[#F5F2ED] px-6 py-20 text-[#0B0A08] sm:py-24 lg:px-12"
       >
         <div
           aria-hidden="true"
-          className="animate-aurora pointer-events-none absolute right-[-6%] top-[-20%] h-[420px] w-[420px] rounded-full bg-[#E7A16D]/22 blur-[90px]"
+          className="animate-aurora pointer-events-none absolute right-[-6%] top-[-20%] h-[420px] w-[420px] rounded-full bg-[#E7A16D]/16 blur-[90px]"
         />
         <div
           aria-hidden="true"
-          className="animate-aurora-reverse pointer-events-none absolute left-[-8%] bottom-[-25%] h-[360px] w-[360px] rounded-full bg-[#A75D20]/20 blur-[90px]"
+          className="animate-aurora-reverse pointer-events-none absolute left-[-8%] bottom-[-25%] h-[360px] w-[360px] rounded-full bg-[#A75D20]/10 blur-[90px]"
         />
 
-        <div className="relative z-10 mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* LEFT HEADLINE & CTA */}
+        <div className="relative z-10 mx-auto max-w-[920px] text-center">
+          {/* CENTERED HEADING ON TOP */}
           <div
-            className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:col-span-5 ${
+            className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               aiFirst.inView
                 ? "translate-y-0 opacity-100"
                 : "translate-y-8 opacity-0"
             }`}
           >
-            <h2 className="about-heading text-[34px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[44px]">
-              Practical{" "}
-              <span className="relative inline-block pb-0.5 text-[#F0D4BB]">
-                AI-first
+            <h2 className="about-heading text-[34px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0B0A08] sm:text-[44px]">
+              What makes{" "}
+              <span className="relative inline-block pb-0.5 text-[#A75D20]">
+                BlackZero Technologies
                 <span
                   aria-hidden="true"
                   className={`absolute right-0 bottom-0 left-0 h-[3px] origin-left bg-[#E7A16D] transition-transform duration-700 delay-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -441,36 +464,12 @@ export default function AboutClient({ stats }: AboutClientProps) {
                   }`}
                 />
               </span>{" "}
-              engineering,
-              <br />
-              built for accountability
+              different?
             </h2>
-
-            <div className="mt-8">
-              <Link
-                href="/services"
-                className="group/btn inline-flex items-center gap-2.5 bg-[#FFFFFF] px-6 py-3 text-[15px] font-semibold text-[#0B0A08] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F0D4BB]"
-              >
-                <span>Explore our 6 services</span>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transition-transform duration-300 group-hover/btn:translate-x-1"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </Link>
-            </div>
           </div>
 
-          {/* RIGHT DESCRIPTION PARAGRAPHS */}
-          <div className="space-y-6 text-[16.5px] leading-[1.7] text-white/85 sm:text-[18px] lg:col-span-7">
+          {/* CENTERED DESCRIPTION PARAGRAPHS */}
+          <div className="mx-auto mt-10 max-w-[780px] space-y-6 text-[16.5px] leading-[1.7] text-[#0B0A08]/75 sm:text-[18px]">
             <p
               style={{ transitionDelay: "120ms" }}
               className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -479,10 +478,12 @@ export default function AboutClient({ stats }: AboutClientProps) {
                   : "translate-y-6 opacity-0"
               }`}
             >
-              At BlackZero Technologies, AI is never added just for show. We
-              deploy intelligence where it catches ledger discrepancies in
-              Ledgerly AI Auditor, verifies authorship in our AI Content
-              Detector, and speeds up daily decisions across your teams.
+              A unified, easy-to-use suite built for seamless adoption across
+              every department—connecting ERP, CRM, AI Auditor, AI Content
+              Detector, Application Tracking System, Company Invoicer, SEO
+              Auditor, Lead Generation Software, Laplace Mathematics Equation
+              Solver, Future Stocks Prediction, Email Finder, and Phone Number
+              Finder.
             </p>
             <p
               style={{ transitionDelay: "240ms" }}
@@ -492,10 +493,12 @@ export default function AboutClient({ stats }: AboutClientProps) {
                   : "translate-y-6 opacity-0"
               }`}
             >
-              Paired with custom web portals, data analytics, Hybrid SEO
-              (Traditional + AI), performance marketing, and our creative design
-              studio, every system we ship is built to remain secure, auditable,
-              and ready to scale.
+              Flexibility and deep integration support even the most complex
+              operations. Start with the platform you need today and add new
+              tools as your company grows—backed by our 6 services across AI and
+              Software Hub, Data Analytics, Advanced Website and Portal Systems,
+              Hybrid SEO Services (Traditional + AI), Marketing, and Creative
+              Design Studio.
             </p>
             <p
               style={{ transitionDelay: "360ms" }}
@@ -505,8 +508,128 @@ export default function AboutClient({ stats }: AboutClientProps) {
                   : "translate-y-6 opacity-0"
               }`}
             >
-              Clear workflows. Full ownership. Measurable operational value.
+              Actively maintained and engineered in Lahore with full client
+              ownership, every system evolves with your workflows to stay
+              secure, reliable, and ready for scale.
             </p>
+          </div>
+
+          {/* CENTERED CTA BUTTON */}
+          <div
+            style={{ transitionDelay: "420ms" }}
+            className={`mt-10 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              aiFirst.inView
+                ? "translate-y-0 opacity-100"
+                : "translate-y-6 opacity-0"
+            }`}
+          >
+            <Link
+              href="/services"
+              className="group/btn inline-flex items-center gap-2.5 bg-[#A75D20] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D]"
+            >
+              <span>Explore our 6 services</span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="transition-transform duration-300 group-hover/btn:translate-x-1"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: HOW WE DELIVER (4-STEP PROCESS ON #F5F2ED) */}
+      <section
+        ref={deliverySection.ref}
+        className="relative overflow-hidden border-t border-[#F0D4BB] bg-[#F5F2ED] px-6 py-20 text-[#0B0A08] sm:py-24 lg:px-12"
+      >
+        <div className="relative z-10 mx-auto max-w-[1280px]">
+          {/* Section Header */}
+          <div
+            className={`mx-auto max-w-[720px] text-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              deliverySection.inView
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+            }`}
+          >
+            <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.18em] text-[#A75D20]">
+              OUR DELIVERY PROCESS
+            </p>
+            <h2 className="about-heading mt-3 text-[34px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0B0A08] sm:text-[44px]">
+              How We Deliver
+            </h2>
+            <p className="mt-4 text-[16.5px] leading-[1.7] text-[#0B0A08]/75 sm:text-[18px]">
+              A transparent, four-stage engineering workflow designed to take
+              your project from initial discovery to full client-hosted
+              ownership.
+            </p>
+          </div>
+
+          {/* 4-Column Step Grid */}
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {DELIVERY_STEPS.map((step, idx) => (
+              <div
+                key={step.number}
+                style={{ transitionDelay: `${idx * 110}ms` }}
+                className={`group flex flex-col justify-between rounded-[18px] border border-[#F0D4BB] border-t-[3px] border-t-[#E7A16D] bg-[#FFFFFF] p-7 shadow-[0_10px_28px_rgba(42,26,16,0.05)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#A75D20] hover:shadow-[0_16px_38px_rgba(167,93,32,0.12)] ${
+                  deliverySection.inView
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-8 opacity-0"
+                }`}
+              >
+                <div>
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2A1A10] font-mono text-sm font-bold text-[#E7A16D] transition-colors duration-300 group-hover:bg-[#A75D20] group-hover:text-white">
+                    {step.number}
+                  </span>
+                  <h3 className="about-heading mt-5 text-[21px] leading-[1.3] text-[#0B0A08]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-[1.68] text-[#0B0A08]/75">
+                    {step.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 h-[2px] w-10 rounded-full bg-[#E7A16D] transition-all duration-300 group-hover:w-16 group-hover:bg-[#A75D20]" />
+              </div>
+            ))}
+          </div>
+
+          {/* Closing CTA Link */}
+          <div
+            style={{ transitionDelay: "460ms" }}
+            className={`mt-12 text-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              deliverySection.inView
+                ? "translate-y-0 opacity-100"
+                : "translate-y-6 opacity-0"
+            }`}
+          >
+            <Link
+              href="/contact"
+              className="group/btn inline-flex items-center gap-2.5 rounded-[8px] bg-[#2A1A10] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(42,26,16,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#A75D20]"
+            >
+              <span>Schedule a demo</span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="transition-transform duration-300 group-hover/btn:translate-x-1"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
           </div>
         </div>
       </section>

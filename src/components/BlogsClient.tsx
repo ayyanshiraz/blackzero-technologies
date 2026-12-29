@@ -52,44 +52,38 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
   }, [filteredPosts, showFeaturedBanner, featuredPost]);
 
   return (
-    <main className="blogs-font relative min-h-screen bg-white text-[#161513]">
+    <main className="blogs-font relative min-h-screen bg-[#F5F2ED] text-[#0B0A08]">
       <style>{`
-        @import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap");
+        @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@200;300;400;600;700&display=swap");
 
         .blogs-font {
           font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
+
+        .blogs-heading-font {
+          font-family: "Merriweather", Georgia, serif;
+          font-weight: 700;
+          text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
+        }
+
+        .blogs-hero-grid {
+          background-color: #2A1A10;
+          background-image:
+            radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+          background-size: 100% 100%, 72px 72px, 72px 72px;
+        }
       `}</style>
 
-      {/* HERO BANNER WITH BACKGROUND IMAGE & CENTER-ALIGNED CONTENT */}
-      <section className="relative -mt-32 overflow-hidden border-b border-[#e0e0e0] bg-[#14213D] px-6 pt-40 pb-20 sm:-mt-32 sm:pt-48 sm:pb-24 lg:px-12">
-        {/* Background Image */}
-        <img
-          src="/erp.jfif"
-          alt="Enterprise Systems and AI Architecture"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
-        />
-
-        {/* Navy Gradient Overlay for Contrast */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#14213D]/85 via-[#14213D]/75 to-[#001845]/95"
-        />
-
+      {/* HERO BANNER WITH HOMEPAGE GRID & CENTER-ALIGNED CONTENT */}
+      <section className="blogs-hero-grid relative -mt-32 overflow-hidden border-b border-[#F0D4BB] px-6 pt-40 pb-20 sm:-mt-32 sm:pt-48 sm:pb-24 lg:px-12">
         <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6B5B]/60 bg-[#14213D]/85 px-4 py-1.5 shadow-sm backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#FF6B5B]" />
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FF6B5B]">
-              JOURNAL & ENGINEERING
-            </span>
-          </div>
-
-          <h1 className="mt-6 max-w-[820px] text-[38px] font-normal leading-[1.1] tracking-[-0.02em] text-white drop-shadow-[0_2px_16px_rgba(20,33,61,0.85)] sm:text-[52px] xl:text-[60px]">
+          <h1 className="blogs-heading-font max-w-[920px] text-[44px] leading-[1.1] tracking-[-0.02em] text-white sm:text-[60px] xl:text-[72px]">
             Insights on Enterprise Systems & AI Architecture
           </h1>
 
-          <p className="mt-5 max-w-[660px] text-[18px] font-normal leading-[1.65] text-[#F4EDE0] drop-shadow-[0_1px_10px_rgba(20,33,61,0.85)] sm:text-[19px]">
+          <p className="mt-5 max-w-[740px] text-[20px] font-normal leading-[1.65] text-[#F5F2ED]/85 sm:text-[22px]">
             Deep dives into ERP automation, revenue pipeline engineering,
             continuous AI compliance auditing, and calibrated optical diagnostics.
           </p>
@@ -99,7 +93,7 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
       {/* MAIN CONTENT CONTAINER */}
       <div className="mx-auto max-w-[1240px] px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
         {/* FILTER & SEARCH BAR PLACED AFTER HERO SECTION */}
-        <div className="mb-14 flex flex-col justify-between gap-4 rounded-2xl border border-white/15 bg-[#001845] p-4 shadow-[0_18px_40px_rgba(0,12,36,0.18)] lg:flex-row lg:items-center">
+        <div className="mb-14 flex flex-col justify-between gap-4 rounded-2xl border border-[#F0D4BB]/25 bg-[#2A1A10] p-4 shadow-[0_18px_40px_rgba(42,26,16,0.18)] lg:flex-row lg:items-center">
           {/* Category Pills */}
           <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((category) => {
@@ -111,7 +105,7 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
                   onClick={() => setSelectedCategory(category)}
                   className={`cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-semibold transition-all duration-200 ${
                     active
-                      ? "bg-[#FF6B5B] text-white shadow-[0_6px_16px_rgba(255,107,91,0.35)]"
+                      ? "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.35)]"
                       : "bg-white/8 text-white/85 hover:bg-white/15 hover:text-white"
                   }`}
                 >
@@ -143,67 +137,67 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search articles, modules, topics..."
-              className="w-full rounded-xl border border-white/15 bg-white/10 py-2.5 pr-4 pl-10 text-[14px] text-white placeholder-white/55 outline-none transition-colors focus:border-[#FF6B5B]"
+              className="w-full rounded-xl border border-white/15 bg-white/10 py-2.5 pr-4 pl-10 text-[14px] text-white placeholder-white/55 outline-none transition-colors focus:border-[#E7A16D]"
             />
           </div>
         </div>
 
         {/* FEATURED ARTICLE CARD */}
         {showFeaturedBanner && featuredPost && (
-          <section className="mb-16 overflow-hidden rounded-[20px] border border-[#e5e5e5] bg-[#f8f8f8] shadow-[0_12px_36px_rgba(0,0,0,0.05)]">
+          <section className="mb-16 overflow-hidden rounded-[20px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_12px_36px_rgba(11,10,8,0.05)]">
             <div className="grid grid-cols-1 items-center lg:grid-cols-12">
-              <div className="relative aspect-[1200/630] w-full overflow-hidden bg-[#001845] lg:col-span-6">
+              <div className="relative aspect-[1200/630] w-full overflow-hidden bg-[#2A1A10] lg:col-span-6">
                 <img
                   src={featuredPost.coverImage}
                   alt={featuredPost.imgAltText || featuredPost.title}
                   className="h-full w-full object-contain transition-transform duration-700 hover:scale-105"
                 />
-                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#001845]/90 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FF6B5B] backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B5B]" />
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#2A1A10]/90 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#E7A16D] backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#E7A16D]" />
                   FEATURED BRIEF
                 </span>
               </div>
 
               <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6 lg:p-14">
                 <div className="flex flex-wrap items-center gap-3 text-[13px] font-semibold">
-                  <span className="rounded-full bg-[#FF6B5B]/12 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FF6B5B]">
+                  <span className="rounded-full bg-[#E7A16D]/20 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#A75D20]">
                     {featuredPost.category}
                   </span>
-                  <span className="text-[#6f6f6f]">{featuredPost.publishedAt}</span>
-                  <span className="text-[#6f6f6f]">•</span>
-                  <span className="text-[#6f6f6f]">{featuredPost.readTime}</span>
+                  <span className="text-[#0B0A08]/60">{featuredPost.publishedAt}</span>
+                  <span className="text-[#0B0A08]/60">•</span>
+                  <span className="text-[#0B0A08]/60">{featuredPost.readTime}</span>
                 </div>
 
-                <h2 className="mt-4 text-[28px] font-light leading-[1.18] tracking-[-0.015em] text-[#161513] sm:text-[36px]">
+                <h2 className="blogs-heading-font mt-4 text-[28px] leading-[1.18] tracking-[-0.015em] text-[#0B0A08] sm:text-[36px]">
                   <Link
                     href={`/blogs/${featuredPost.slug}`}
-                    className="transition-colors hover:text-[#FF6B5B]"
+                    className="transition-colors hover:text-[#A75D20]"
                   >
                     {featuredPost.title}
                   </Link>
                 </h2>
 
-                <p className="mt-4 text-[15.5px] leading-[1.68] text-[#3a3a3a]">
+                <p className="mt-4 text-[15.5px] leading-[1.68] text-[#0B0A08]/75">
                   {featuredPost.excerpt}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#e5e5e5] pt-6">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#F0D4BB] pt-6">
                   <div>
-                    <div className="text-[14.5px] font-bold text-[#001845]">
+                    <div className="text-[14.5px] font-bold text-[#0B0A08]">
                       {featuredPost.author.name}
                     </div>
-                    <div className="text-[12.5px] text-[#6f6f6f]">
+                    <div className="text-[12.5px] text-[#0B0A08]/60">
                       {featuredPost.author.role}
                     </div>
                   </div>
 
                   <Link
                     href={`/blogs/${featuredPost.slug}`}
-                    className="group/feat relative inline-flex items-center gap-2 overflow-hidden rounded-[6px] bg-[#001845] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(0,24,69,0.2)] transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group/feat relative inline-flex items-center gap-2 overflow-hidden rounded-[6px] bg-[#A75D20] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.24)] transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 -translate-x-full bg-[#FF6B5B] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/feat:translate-x-0"
+                      className="absolute inset-0 -translate-x-full bg-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/feat:translate-x-0"
                     />
                     <span className="relative z-10">Read article</span>
                     <svg
@@ -228,19 +222,19 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-1 w-10 rounded-full bg-[#FF6858]" />
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FF6858]">
+              <span className="h-1 w-10 rounded-full bg-[#A75D20]" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#A75D20]">
                 LATEST PUBLICATIONS
               </span>
             </div>
-            <h2 className="mt-2.5 text-[30px] font-light leading-[1.16] tracking-[-0.015em] text-[#161513] sm:text-[38px]">
+            <h2 className="blogs-heading-font mt-2.5 text-[30px] leading-[1.16] tracking-[-0.015em] text-[#0B0A08] sm:text-[38px]">
               {selectedCategory === "All"
                 ? "All Engineering & Product Articles"
                 : `${selectedCategory} Insights`}
             </h2>
           </div>
 
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#6f6f6f]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0B0A08]/60">
             Showing {filteredPosts.length}{" "}
             {filteredPosts.length === 1 ? "article" : "articles"}
           </p>
@@ -252,46 +246,46 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
             {gridPosts.map((post) => (
               <article
                 key={post.id}
-                className="group flex flex-col overflow-hidden rounded-[18px] border border-[#e5e5e5] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#001845]/30 hover:shadow-[0_18px_40px_rgba(0,24,69,0.1)]"
+                className="group flex flex-col overflow-hidden rounded-[18px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_10px_30px_rgba(11,10,8,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#A75D20] hover:shadow-[0_18px_40px_rgba(167,93,32,0.12)]"
               >
                 {/* Cover Image */}
                 <Link
                   href={`/blogs/${post.slug}`}
-                  className="relative block aspect-[1200/630] w-full overflow-hidden bg-[#001845]"
+                  className="relative block aspect-[1200/630] w-full overflow-hidden bg-[#2A1A10]"
                 >
                   <img
                     src={post.coverImage}
                     alt={post.imgAltText || post.title}
                     className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute top-3.5 left-3.5 rounded-full bg-[#001845]/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                  <span className="absolute top-3.5 left-3.5 rounded-full bg-[#2A1A10]/90 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
                     {post.category}
                   </span>
                 </Link>
 
                 {/* Card Content */}
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="flex items-center gap-2.5 text-[12.5px] font-medium text-[#6f6f6f]">
+                  <div className="flex items-center gap-2.5 text-[12.5px] font-medium text-[#0B0A08]/60">
                     <span>{post.publishedAt}</span>
                     <span>•</span>
                     <span>{post.readTime}</span>
                   </div>
 
-                  <h3 className="mt-3 text-[21px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#001845] transition-colors group-hover:text-[#FF6B5B]">
+                  <h3 className="blogs-heading-font mt-3 text-[20px] leading-[1.3] tracking-[-0.01em] text-[#0B0A08] transition-colors group-hover:text-[#A75D20]">
                     <Link href={`/blogs/${post.slug}`}>{post.title}</Link>
                   </h3>
 
-                  <p className="mt-3 flex-1 text-[14.5px] leading-[1.65] text-[#3a3a3a]">
+                  <p className="mt-3 flex-1 text-[14.5px] leading-[1.65] text-[#0B0A08]/75">
                     {post.excerpt}
                   </p>
 
                   {/* Card Footer */}
-                  <div className="mt-6 flex items-center justify-between border-t border-[#eeeeee] pt-4">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#F0D4BB]/70 pt-4">
                     <div>
-                      <div className="text-[13.5px] font-bold text-[#161513]">
+                      <div className="text-[13.5px] font-bold text-[#0B0A08]">
                         {post.author.name}
                       </div>
-                      <div className="text-[11.5px] text-[#6f6f6f]">
+                      <div className="text-[11.5px] text-[#0B0A08]/60">
                         {post.author.role}
                       </div>
                     </div>
@@ -299,7 +293,7 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
                     <Link
                       href={`/blogs/${post.slug}`}
                       aria-label={`Read ${post.title}`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#001845] text-white transition-colors duration-200 group-hover:bg-[#FF6B5B]"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#A75D20] text-white transition-colors duration-200 group-hover:bg-[#E7A16D]"
                     >
                       <svg
                         width="15"
@@ -319,11 +313,11 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
           </div>
         ) : (
           !showFeaturedBanner && (
-            <div className="rounded-[18px] border border-[#e5e5e5] bg-[#f8f8f8] px-6 py-16 text-center">
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FF6B5B]">
+            <div className="rounded-[18px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-16 text-center">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#A75D20]">
                 NO MATCHING ARTICLES
               </p>
-              <h3 className="mt-2 text-[24px] font-light text-[#161513]">
+              <h3 className="blogs-heading-font mt-2 text-[24px] text-[#0B0A08]">
                 No posts matched your current filter or search term
               </h3>
               <button
@@ -332,7 +326,7 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
                   setSelectedCategory("All");
                   setSearchQuery("");
                 }}
-                className="mt-6 cursor-pointer rounded-[6px] bg-[#001845] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#FF6B5B]"
+                className="mt-6 cursor-pointer rounded-[6px] bg-[#A75D20] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#E7A16D]"
               >
                 Reset filters
               </button>

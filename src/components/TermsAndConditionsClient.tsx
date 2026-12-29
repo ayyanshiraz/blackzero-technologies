@@ -24,48 +24,44 @@ export default function TermsAndConditionsClient({
   }
 
   return (
-    <main className="policy-font relative min-h-screen bg-white text-[#161513]">
+    <main className="policy-font relative min-h-screen bg-[#F5F2ED] text-[#0B0A08]">
       <style>{`
-        @import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap");
+        @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@200;300;400;600;700&display=swap");
 
         .policy-font {
           font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
+
+        .policy-heading-font {
+          font-family: "Merriweather", Georgia, serif;
+          font-weight: 700;
+          text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
+        }
+
+        .policy-hero-grid {
+          background-color: #2A1A10;
+          background-image:
+            radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+          background-size: 100% 100%, 72px 72px, 72px 72px;
+        }
       `}</style>
 
       {/* HERO BANNER */}
-      <section className="relative -mt-32 overflow-hidden border-b border-[#e0e0e0] bg-[#14213D] px-6 pt-32 pb-16 sm:-mt-32 sm:pt-36 sm:pb-20 lg:px-12">
-        <img
-          src="/erp.jfif"
-          alt="BlackZero Technologies Terms and Conditions"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30"
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#14213D]/88 via-[#14213D]/78 to-[#001845]/95"
-        />
-
+      <section className="policy-hero-grid relative -mt-32 overflow-hidden border-b border-[#F0D4BB] px-6 pt-32 pb-16 sm:-mt-32 sm:pt-36 sm:pb-20 lg:px-12">
         <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6B5B]/60 bg-[#14213D]/85 px-4 py-1.5 shadow-sm backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#FF6B5B]" />
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FF6B5B]">
-              SERVICE AGREEMENT & COMPLIANCE
-            </span>
-          </div>
-
-          <h1 className="mt-5 max-w-[820px] text-[38px] font-normal leading-[1.1] tracking-[-0.02em] text-white drop-shadow-[0_2px_16px_rgba(20,33,61,0.85)] sm:text-[52px] xl:text-[60px]">
+          <h1 className="policy-heading-font max-w-[920px] text-[46px] leading-[1.1] tracking-[-0.02em] text-white sm:text-[62px] xl:text-[74px]">
             Terms and Conditions
           </h1>
 
-          <p className="mt-4 max-w-[680px] text-[18px] font-normal leading-[1.65] text-[#F4EDE0] drop-shadow-[0_1px_10px_rgba(20,33,61,0.85)] sm:text-[19px]">
+          <p className="mt-5 max-w-[740px] text-[20px] font-normal leading-[1.65] text-[#F5F2ED]/85 sm:text-[22px]">
             Service usage rules, intellectual property ownership, uptime
             commitments, and commercial terms governing BlackZero Technologies
             platforms and custom software engagements.
           </p>
 
-          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium text-[#F4EDE0] backdrop-blur-md">
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium text-[#F5F2ED] backdrop-blur-md">
             <span>Effective Date: {lastUpdated}</span>
             <span className="text-white/40">|</span>
             <span>Applies to: All Products & Custom Services</span>
@@ -78,10 +74,10 @@ export default function TermsAndConditionsClient({
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* LEFT STICKY NAVIGATION */}
           <aside className="lg:sticky lg:top-28 lg:col-span-4">
-            <div className="rounded-[18px] border border-[#e5e5e5] bg-[#f8f8f8] p-6 shadow-[0_10px_28px_rgba(0,0,0,0.04)]">
-              <div className="flex items-center gap-2.5 border-b border-[#e5e5e5] pb-4">
-                <span className="h-2 w-2 rounded-full bg-[#FF6B5B]" />
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#001845]">
+            <div className="rounded-[18px] border border-[#F0D4BB] bg-[#FFFFFF] p-6 shadow-[0_10px_28px_rgba(11,10,8,0.05)]">
+              <div className="flex items-center gap-2.5 border-b border-[#F0D4BB] pb-4">
+                <span className="h-2 w-2 rounded-full bg-[#A75D20]" />
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0B0A08]">
                   AGREEMENT CLAUSES
                 </span>
               </div>
@@ -99,11 +95,15 @@ export default function TermsAndConditionsClient({
                       onClick={() => handleJumpToSection(section.id)}
                       className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-[14px] transition-colors ${
                         isCurrent
-                          ? "bg-[#001845] font-semibold text-white"
-                          : "font-medium text-[#2a2a2a] hover:bg-[#e5e7eb] hover:text-[#001845]"
+                          ? "bg-[#2A1A10] font-semibold text-white"
+                          : "font-medium text-[#0B0A08]/80 hover:bg-[#F5F2ED] hover:text-[#0B0A08]"
                       }`}
                     >
-                      <span className="font-mono text-xs font-bold text-[#FF6B5B]">
+                      <span
+                        className={`font-mono text-xs font-bold ${
+                          isCurrent ? "text-[#E7A16D]" : "text-[#A75D20]"
+                        }`}
+                      >
                         {section.number}
                       </span>
                       <span className="line-clamp-1">{section.title}</span>
@@ -112,20 +112,20 @@ export default function TermsAndConditionsClient({
                 })}
               </nav>
 
-              <div className="mt-6 border-t border-[#e5e5e5] pt-5">
-                <p className="text-[13px] leading-relaxed text-[#6f6f6f]">
+              <div className="mt-6 border-t border-[#F0D4BB] pt-5">
+                <p className="text-[13px] leading-relaxed text-[#0B0A08]/65">
                   Related legal documents:
                 </p>
-                <div className="mt-2.5 flex flex-col gap-2 text-[13.5px] font-semibold text-[#001845]">
+                <div className="mt-2.5 flex flex-col gap-2 text-[13.5px] font-semibold text-[#0B0A08]">
                   <Link
                     href="/privacy-policy"
-                    className="transition-colors hover:text-[#FF6B5B]"
+                    className="transition-colors hover:text-[#A75D20]"
                   >
                     → Privacy Policy
                   </Link>
                   <Link
                     href="/return-policy"
-                    className="transition-colors hover:text-[#FF6B5B]"
+                    className="transition-colors hover:text-[#A75D20]"
                   >
                     → Return & Subscription Policy
                   </Link>
@@ -140,19 +140,19 @@ export default function TermsAndConditionsClient({
               <section
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-28 rounded-[18px] border border-[#e5e5e5] bg-white p-7 shadow-[0_10px_30px_rgba(0,0,0,0.04)] sm:p-9"
+                className="scroll-mt-28 rounded-[18px] border border-[#F0D4BB] bg-[#FFFFFF] p-7 shadow-[0_10px_30px_rgba(11,10,8,0.04)] sm:p-9"
               >
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#FF6B5B]/12 font-mono text-xs font-bold text-[#FF6B5B]">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#E7A16D]/20 font-mono text-xs font-bold text-[#A75D20]">
                     {section.number}
                   </span>
-                  <h2 className="text-[23px] font-semibold leading-[1.25] text-[#001845] sm:text-[26px]">
+                  <h2 className="policy-heading-font text-[23px] leading-[1.25] text-[#0B0A08] sm:text-[26px]">
                     {section.title}
                   </h2>
                 </div>
 
                 {/* Executive Summary Strip */}
-                <div className="mt-4 rounded-xl border-l-3 border-[#FF6B5B] bg-[#f8f8f8] px-4 py-3 text-[14px] font-medium leading-relaxed text-[#001845]">
+                <div className="mt-4 rounded-xl border-l-3 border-[#A75D20] bg-[#F5F2ED] px-4 py-3 text-[14px] font-medium leading-relaxed text-[#0B0A08]">
                   {section.summary}
                 </div>
 
@@ -160,7 +160,7 @@ export default function TermsAndConditionsClient({
                   {section.paragraphs.map((paragraph, pIdx) => (
                     <p
                       key={pIdx}
-                      className="text-[15.5px] leading-[1.75] text-[#2a2a2a]"
+                      className="text-[15.5px] leading-[1.75] text-[#0B0A08]/80"
                     >
                       {paragraph}
                     </p>
@@ -168,13 +168,13 @@ export default function TermsAndConditionsClient({
                 </div>
 
                 {section.bullets && (
-                  <ul className="mt-5 space-y-3 border-t border-[#eeeeee] pt-5">
+                  <ul className="mt-5 space-y-3 border-t border-[#F0D4BB]/70 pt-5">
                     {section.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-3 text-[15px] leading-[1.65] text-[#161513]"
+                        className="flex items-start gap-3 text-[15px] leading-[1.65] text-[#0B0A08]/85"
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B5B]" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A75D20]" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -184,15 +184,15 @@ export default function TermsAndConditionsClient({
             ))}
 
             {/* LEGAL & COMMERCIAL INQUIRIES CARD */}
-            <section className="overflow-hidden rounded-[20px] border-2 border-[#001845] bg-[#001845] p-8 text-white shadow-[0_18px_44px_rgba(0,24,69,0.22)] sm:p-10">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FF6B5B]">
-                <span className="h-2 w-2 rounded-full bg-[#FF6B5B]" />
+            <section className="overflow-hidden rounded-[20px] border-2 border-[#2A1A10] bg-[#2A1A10] p-8 text-white shadow-[0_18px_44px_rgba(42,26,16,0.22)] sm:p-10">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#E7A16D]">
+                <span className="h-2 w-2 rounded-full bg-[#E7A16D]" />
                 ENTERPRISE AGREEMENTS & LEGAL
               </span>
-              <h2 className="mt-3 text-[26px] font-light leading-[1.2] text-white sm:text-[32px]">
+              <h2 className="policy-heading-font mt-3 text-[26px] leading-[1.2] text-white sm:text-[32px]">
                 Need a Custom Master Services Agreement or NDA?
               </h2>
-              <p className="mt-3 text-[15px] leading-[1.65] text-white/80">
+              <p className="mt-3 text-[15px] leading-[1.65] text-[#F5F2ED]/80">
                 For custom software contracts, enterprise SLAs, or mutual
                 non-disclosure agreements, reach out directly to our commercial
                 and legal team.
@@ -201,13 +201,13 @@ export default function TermsAndConditionsClient({
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <a
                   href="mailto:info@blackzero.org"
-                  className="rounded-full bg-[#FF6B5B] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(255,107,91,0.35)] transition-colors hover:bg-[#ff5644]"
+                  className="rounded-full bg-[#A75D20] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.35)] transition-colors hover:bg-[#E7A16D]"
                 >
                   Email info@blackzero.org
                 </a>
                 <Link
                   href="/contact"
-                  className="rounded-full border border-white/25 bg-white/10 px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-white/20"
+                  className="rounded-full border border-[#F0D4BB]/40 bg-white/10 px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-white/20"
                 >
                   Contact our team
                 </Link>

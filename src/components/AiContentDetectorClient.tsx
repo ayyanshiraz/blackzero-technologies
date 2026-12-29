@@ -187,7 +187,7 @@ export default function AiContentDetectorClient() {
   const canAnalyze = content.trim().length > 0 && !isParsingFile;
 
   return (
-    <main className="erp-font relative min-h-screen overflow-x-hidden bg-white pt-4 pb-24 text-[#161513] sm:pt-6 sm:pb-32">
+    <main className="erp-font relative -mt-32 min-h-screen overflow-x-hidden bg-[#F5F2ED] pt-36 pb-24 text-[#0B0A08] sm:pt-36 sm:pb-32">
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@500;600;700&family=Gloria+Hallelujah&family=Inter:wght@300;400;500;600;700&family=Kalam:wght@400;700&family=Londrina+Solid:wght@400;900&family=Merriweather:wght@400;700;900&family=Modak&family=Source+Sans+3:wght@200;300;400;600;700&family=Titan+One&display=swap");
 
@@ -198,7 +198,7 @@ export default function AiContentDetectorClient() {
         .erp-hero-marker {
           font-family: "Merriweather", Georgia, serif;
           font-weight: 700;
-          text-shadow: 3px 3px 0px rgba(0, 24, 69, 0.16);
+          text-shadow: 3px 3px 0px rgba(167, 93, 32, 0.14);
         }
 
         .erp-editorial-copy {
@@ -247,7 +247,7 @@ export default function AiContentDetectorClient() {
         aria-hidden="true"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(0, 24, 69, 0.11) 1px, transparent 1px)",
+            "radial-gradient(rgba(167, 93, 32, 0.14) 1px, transparent 1px)",
           backgroundSize: "24px 24px",
         }}
         className="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-65 [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_82%)]"
@@ -257,9 +257,9 @@ export default function AiContentDetectorClient() {
         {/* TOP HERO HEADER WITH ERP SIGNATURE MARKER TYPOGRAPHY */}
         <div className="relative mx-auto max-w-[960px] text-center">
           {/* Permanent Marker Two-Tone Display Headline with Coral Brush Highlight */}
-          <h1 className="erp-hero-marker mt-0 text-[42px] leading-[1.12] tracking-[0.02em] text-[#161513] sm:text-[60px] lg:text-[70px]">
+          <h1 className="erp-hero-marker mt-0 text-[42px] leading-[1.12] tracking-[0.02em] text-[#0B0A08] sm:text-[60px] lg:text-[70px]">
             AI Content{" "}
-            <span className="relative inline-block px-2 text-[#161513]">
+            <span className="relative inline-block px-2 text-[#0B0A08]">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 320 68"
@@ -268,17 +268,17 @@ export default function AiContentDetectorClient() {
               >
                 <path
                   d="M8 20 C 90 10, 230 9, 312 17 L 306 53 C 220 59, 85 57, 12 50 Z"
-                  fill="#ff4f00"
+                  fill="#A75D20"
                 />
               </svg>
               <span>Detector</span>
             </span>
           </h1>
 
-          {/* Subheadline with Navy Brush Underline */}
-          <p className="erp-editorial-copy mt-5 text-[18px] font-medium text-[#1F2937] sm:text-[22px]">
+          {/* Subheadline with Espresso Brush Underline */}
+          <p className="erp-editorial-copy mt-5 text-[18px] font-medium text-[#0B0A08]/80 sm:text-[22px]">
             AI &amp; Plagiarism Detection with{" "}
-            <span className="relative inline-block font-bold text-[#ff4f00]">
+            <span className="relative inline-block font-bold text-[#A75D20]">
               <span>100% Genuine Analysis</span>
               <svg
                 aria-hidden="true"
@@ -289,7 +289,7 @@ export default function AiContentDetectorClient() {
                 <path
                   d="M4 10 Q 120 3, 236 11"
                   fill="none"
-                  stroke="#001845"
+                  stroke="#2A1A10"
                   strokeWidth="5.5"
                   strokeLinecap="round"
                 />
@@ -297,7 +297,7 @@ export default function AiContentDetectorClient() {
             </span>
           </p>
 
-          <p className="erp-editorial-copy mt-3.5 text-[13.5px] font-normal text-[#4B5563] sm:text-[14.5px]">
+          <p className="erp-editorial-copy mt-3.5 text-[13.5px] font-normal text-[#0B0A08]/65 sm:text-[14.5px]">
             Using 11 Advanced Detection Algorithms &bull; Professional-Grade
             Accuracy
           </p>
@@ -306,22 +306,22 @@ export default function AiContentDetectorClient() {
         {/* AVANT-GARDE ASYMMETRIC FORENSIC WORKSPACE */}
         <div className="erp-editorial-copy relative mt-12">
           <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
-            {/* LEFT STAGE (8 COLS): ARCHITECTURAL CREAM & DEEP NAVY FORENSIC CONSOLE */}
-            <div className="relative flex flex-col justify-between overflow-hidden rounded-[22px] border-2 border-[#001845] bg-[#001845] p-6 text-white shadow-[0_28px_70px_rgba(0,24,69,0.24)] sm:p-8 lg:col-span-8">
+            {/* LEFT STAGE (8 COLS): ARCHITECTURAL ESPRESSO FORENSIC CONSOLE */}
+            <div className="relative flex flex-col justify-between overflow-hidden rounded-[22px] border-2 border-[#2A1A10] bg-[#2A1A10] p-6 text-white shadow-[0_28px_70px_rgba(42,26,16,0.24)] sm:p-8 lg:col-span-8">
               {/* Top Corner Blueprint Crosshairs */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-3 h-5 w-5 border-t-2 border-r-2 border-[#ff4f00]/70"
+                className="pointer-events-none absolute top-3 right-3 h-5 w-5 border-t-2 border-r-2 border-[#E7A16D]/70"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b-2 border-l-2 border-[#ff4f00]/70"
+                className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b-2 border-l-2 border-[#E7A16D]/70"
               />
 
               <div>
                 {/* Top Navigation Rail with Floating Pill Switcher */}
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5">
-                  <div className="inline-flex rounded-full border border-white/15 bg-[#001030] p-1">
+                  <div className="inline-flex rounded-full border border-white/15 bg-[#1B100A] p-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -330,7 +330,7 @@ export default function AiContentDetectorClient() {
                       }}
                       className={`relative flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-[13.5px] font-semibold transition-all duration-200 ${
                         activeTab === "paste"
-                          ? "bg-[#ff4f00] text-white shadow-[0_6px_16px_rgba(255,79,0,0.4)]"
+                          ? "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.4)]"
                           : "text-white/75 hover:text-white"
                       }`}
                     >
@@ -358,7 +358,7 @@ export default function AiContentDetectorClient() {
                       }}
                       className={`relative flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-[13.5px] font-semibold transition-all duration-200 ${
                         activeTab === "upload"
-                          ? "bg-[#ff4f00] text-white shadow-[0_6px_16px_rgba(255,79,0,0.4)]"
+                          ? "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.4)]"
                           : "text-white/75 hover:text-white"
                       }`}
                     >
@@ -366,8 +366,8 @@ export default function AiContentDetectorClient() {
                         width="14"
                         height="14"
                         viewBox="0 0 24 24"
-                        fill="#FBBF24"
-                        stroke="#F59E0B"
+                        fill="#E7A16D"
+                        stroke="#F0D4BB"
                         strokeWidth="1.6"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -379,8 +379,8 @@ export default function AiContentDetectorClient() {
                   </div>
 
                   {/* Live Telemetry Status Indicator */}
-                  <div className="flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#F4EDE0]">
-                    <span className="forensic-orbit-pulse h-2 w-2 rounded-full bg-[#22C55E]" />
+                  <div className="flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#F5F2ED]">
+                    <span className="forensic-orbit-pulse h-2 w-2 rounded-full bg-[#E7A16D]" />
                     <span>11 ALGORITHMS READY</span>
                   </div>
                 </div>
@@ -391,12 +391,12 @@ export default function AiContentDetectorClient() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor="detector-textarea"
-                        className="block text-[14px] font-semibold text-[#F4EDE0]"
+                        className="block text-[14px] font-semibold text-[#F5F2ED]"
                       >
                         Paste your content below
                       </label>
                       {uploadedFile && (
-                        <span className="text-[12px] font-medium text-[#ff4f00]">
+                        <span className="text-[12px] font-medium text-[#E7A16D]">
                           Loaded: {uploadedFile.name}
                         </span>
                       )}
@@ -406,7 +406,7 @@ export default function AiContentDetectorClient() {
                       {isAnalyzing && (
                         <div
                           aria-hidden="true"
-                          className="forensic-laser-scan pointer-events-none absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-transparent via-[#ff4f00] to-transparent shadow-[0_0_20px_4px_rgba(255,79,0,0.85)]"
+                          className="forensic-laser-scan pointer-events-none absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-transparent via-[#E7A16D] to-transparent shadow-[0_0_20px_4px_rgba(231,161,109,0.85)]"
                         />
                       )}
 
@@ -419,13 +419,13 @@ export default function AiContentDetectorClient() {
                         }}
                         placeholder="Paste your essay, article, or document content here... (Max 5MB recommended)"
                         rows={13}
-                        className="block w-full resize-none rounded-[14px] border-2 border-white/15 bg-[#001030] p-4.5 text-[14.5px] leading-[1.68] text-white placeholder-white/40 transition-colors focus:border-[#ff4f00] focus:outline-none"
+                        className="block w-full resize-none rounded-[14px] border-2 border-white/15 bg-[#1B100A] p-4.5 text-[14.5px] leading-[1.68] text-white placeholder-white/40 transition-colors focus:border-[#E7A16D] focus:outline-none"
                       />
                     </div>
                   </div>
                 ) : (
                   <div className="mt-6">
-                    <label className="block text-[14px] font-semibold text-[#F4EDE0]">
+                    <label className="block text-[14px] font-semibold text-[#F5F2ED]">
                       Upload document for analysis
                     </label>
 
@@ -439,12 +439,12 @@ export default function AiContentDetectorClient() {
                           fileInputRef.current?.click();
                         }
                       }}
-                      className="relative mt-3 flex min-h-[304px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[14px] border-2 border-dashed border-[#ff4f00]/65 bg-[#001030] px-6 py-10 text-center transition-all hover:border-[#ff4f00] hover:bg-[#00143D]"
+                      className="relative mt-3 flex min-h-[304px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[14px] border-2 border-dashed border-[#E7A16D]/65 bg-[#1B100A] px-6 py-10 text-center transition-all hover:border-[#E7A16D] hover:bg-[#22140C]"
                     >
                       {(isAnalyzing || isParsingFile) && (
                         <div
                           aria-hidden="true"
-                          className="forensic-laser-scan pointer-events-none absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-transparent via-[#ff4f00] to-transparent shadow-[0_0_20px_4px_rgba(255,79,0,0.85)]"
+                          className="forensic-laser-scan pointer-events-none absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-transparent via-[#E7A16D] to-transparent shadow-[0_0_20px_4px_rgba(231,161,109,0.85)]"
                         />
                       )}
 
@@ -456,7 +456,7 @@ export default function AiContentDetectorClient() {
                         className="hidden"
                       />
 
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#ff4f00]/40 bg-[#ff4f00]/15 text-[#ff4f00]">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E7A16D]/40 bg-[#A75D20]/20 text-[#E7A16D]">
                         <svg
                           width="26"
                           height="26"
@@ -504,7 +504,7 @@ export default function AiContentDetectorClient() {
                       )}
 
                       {uploadError && (
-                        <p className="mt-3 text-[12.5px] font-semibold text-[#ff4f00]">
+                        <p className="mt-3 text-[12.5px] font-semibold text-[#E7A16D]">
                           {uploadError}
                         </p>
                       )}
@@ -521,9 +521,9 @@ export default function AiContentDetectorClient() {
                       aria-hidden="true"
                       className="inline-flex items-end gap-[2px]"
                     >
-                      <span className="h-2.5 w-1 rounded-[1px] bg-[#22C55E]" />
-                      <span className="h-3.5 w-1 rounded-[1px] bg-[#ff4f00]" />
-                      <span className="h-2 w-1 rounded-[1px] bg-[#38BDF8]" />
+                      <span className="h-2.5 w-1 rounded-[1px] bg-[#F0D4BB]" />
+                      <span className="h-3.5 w-1 rounded-[1px] bg-[#E7A16D]" />
+                      <span className="h-2 w-1 rounded-[1px] bg-[#A75D20]" />
                     </span>
                     <span>
                       <strong className="font-bold text-white">
@@ -537,7 +537,7 @@ export default function AiContentDetectorClient() {
                     </span>
                   </div>
 
-                  <span className="rounded-md bg-white/10 px-2.5 py-0.5 font-mono text-[11.5px] font-semibold text-[#F4EDE0]">
+                  <span className="rounded-md bg-white/10 px-2.5 py-0.5 font-mono text-[11.5px] font-semibold text-[#F5F2ED]">
                     Max: 50MB
                   </span>
                 </div>
@@ -550,7 +550,7 @@ export default function AiContentDetectorClient() {
                     disabled={!canAnalyze || isAnalyzing}
                     className={`flex flex-1 items-center justify-center gap-2.5 rounded-[12px] py-3.5 text-[14.5px] font-bold tracking-wide transition-all duration-200 ${
                       canAnalyze
-                        ? "cursor-pointer bg-[#ff4f00] text-white shadow-[0_12px_28px_rgba(255,79,0,0.38)] hover:-translate-y-0.5 hover:bg-[#ff621c]"
+                        ? "cursor-pointer bg-[#A75D20] text-white shadow-[0_12px_28px_rgba(167,93,32,0.38)] hover:-translate-y-0.5 hover:bg-[#E7A16D]"
                         : "cursor-not-allowed bg-white/10 text-white/45"
                     }`}
                   >
@@ -579,7 +579,7 @@ export default function AiContentDetectorClient() {
                     onClick={handleClear}
                     aria-label="Clear content"
                     title="Clear content"
-                    className="flex h-[50px] w-[54px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] border border-white/15 bg-[#001030] text-white/70 transition-colors hover:border-[#ff4f00] hover:text-[#ff4f00]"
+                    className="flex h-[50px] w-[54px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] border border-white/15 bg-[#1B100A] text-white/70 transition-colors hover:border-[#E7A16D] hover:text-[#E7A16D]"
                   >
                     <svg
                       width="17"
@@ -601,10 +601,10 @@ export default function AiContentDetectorClient() {
 
                 {/* Interactive Forensic Verification Report */}
                 {result && (
-                  <div className="mt-6 rounded-[14px] border border-[#ff4f00]/55 bg-[#001030] p-5">
+                  <div className="mt-6 rounded-[14px] border border-[#E7A16D]/55 bg-[#1B100A] p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-3">
                       <div>
-                        <div className="font-mono text-[11px] font-bold tracking-wider text-[#ff4f00] uppercase">
+                        <div className="font-mono text-[11px] font-bold tracking-wider text-[#E7A16D] uppercase">
                           11-Algorithm Verification Report
                         </div>
                         <div className="mt-0.5 text-[15.5px] font-bold text-white">
@@ -617,7 +617,7 @@ export default function AiContentDetectorClient() {
                         type="button"
                         onClick={handleDownloadPdf}
                         disabled={isDownloadingPdf}
-                        className="cursor-pointer rounded-full bg-[#ff4f00] px-3.5 py-1.5 text-[12px] font-bold text-white transition-colors hover:bg-[#ff621c] disabled:opacity-50"
+                        className="cursor-pointer rounded-full bg-[#A75D20] px-3.5 py-1.5 text-[12px] font-bold text-white transition-colors hover:bg-[#E7A16D] disabled:opacity-50"
                       >
                         {isDownloadingPdf
                           ? "Generating PDF..."
@@ -626,7 +626,7 @@ export default function AiContentDetectorClient() {
                     </div>
 
                     <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                      <div className="rounded-[10px] border border-white/10 bg-[#001845] p-3.5">
+                      <div className="rounded-[10px] border border-white/10 bg-[#2A1A10] p-3.5">
                         <div className="flex items-center justify-between text-[12.5px]">
                           <span className="flex items-center gap-2 font-semibold text-[#F87171]">
                             <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]" />
@@ -644,10 +644,10 @@ export default function AiContentDetectorClient() {
                         </div>
                       </div>
 
-                      <div className="rounded-[10px] border border-white/10 bg-[#001845] p-3.5">
+                      <div className="rounded-[10px] border border-white/10 bg-[#2A1A10] p-3.5">
                         <div className="flex items-center justify-between text-[12.5px]">
-                          <span className="flex items-center gap-2 font-semibold text-[#60A5FA]">
-                            <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
+                          <span className="flex items-center gap-2 font-semibold text-[#E7A16D]">
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#A75D20]" />
                             Plagiarism Risk Score
                           </span>
                           <span className="font-bold text-white">
@@ -657,7 +657,7 @@ export default function AiContentDetectorClient() {
                         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
                           <div
                             style={{ width: `${result.plagiarismPercentage}%` }}
-                            className="h-full rounded-full bg-[#3B82F6]"
+                            className="h-full rounded-full bg-[#A75D20]"
                           />
                         </div>
                       </div>
@@ -665,7 +665,7 @@ export default function AiContentDetectorClient() {
 
                     {/* Sentence-by-Sentence Color-Coded Breakdown */}
                     {result.sentences.length > 0 && (
-                      <div className="mt-4 rounded-[10px] border border-white/10 bg-[#001845] p-4">
+                      <div className="mt-4 rounded-[10px] border border-white/10 bg-[#2A1A10] p-4">
                         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-white/75">
                           <span className="font-semibold text-white">
                             Highlighted Sentence Breakdown
@@ -676,7 +676,7 @@ export default function AiContentDetectorClient() {
                               AI-Generated
                             </span>
                             <span className="flex items-center gap-1.5">
-                              <span className="h-2 w-2 rounded-full bg-[#3B82F6]" />
+                              <span className="h-2 w-2 rounded-full bg-[#A75D20]" />
                               Copy-Pasted
                             </span>
                           </div>
@@ -695,7 +695,7 @@ export default function AiContentDetectorClient() {
                                 s.type === "ai-generated"
                                   ? "mr-1 rounded bg-[#DC2626] px-1.5 py-0.5 text-white"
                                   : s.type === "plagiarized"
-                                    ? "mr-1 rounded bg-[#2563EB] px-1.5 py-0.5 text-white"
+                                    ? "mr-1 rounded bg-[#A75D20] px-1.5 py-0.5 text-white"
                                     : "mr-1"
                               }
                             >
@@ -710,16 +710,16 @@ export default function AiContentDetectorClient() {
               </div>
             </div>
 
-            {/* RIGHT STAGE (4 COLS): DEEP NAVY ARCHITECTURAL ALGORITHM MATRIX */}
-            <aside className="flex flex-col justify-between rounded-[22px] border-2 border-[#001845] bg-[#001845] p-6 text-white shadow-[0_28px_70px_rgba(0,24,69,0.24)] sm:p-7 lg:col-span-4">
+            {/* RIGHT STAGE (4 COLS): ESPRESSO ARCHITECTURAL ALGORITHM MATRIX */}
+            <aside className="flex flex-col justify-between rounded-[22px] border-2 border-[#2A1A10] bg-[#2A1A10] p-6 text-white shadow-[0_28px_70px_rgba(42,26,16,0.24)] sm:p-7 lg:col-span-4">
               <div>
                 <div className="flex items-center gap-2.5">
                   <svg
                     width="17"
                     height="17"
                     viewBox="0 0 24 24"
-                    fill="#3B82F6"
-                    stroke="#60A5FA"
+                    fill="#E7A16D"
+                    stroke="#F0D4BB"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -732,7 +732,7 @@ export default function AiContentDetectorClient() {
                 </div>
 
                 {/* 11 Algorithms Clean List */}
-                <ul className="mt-5 space-y-2.5 border-b border-white/12 pb-6 text-[13.5px] text-[#E5E7EB]">
+                <ul className="mt-5 space-y-2.5 border-b border-white/12 pb-6 text-[13.5px] text-[#F5F2ED]/90">
                   {DETECTION_METHODS.map((method) => (
                     <li key={method} className="flex items-center gap-2.5">
                       <svg
@@ -740,7 +740,7 @@ export default function AiContentDetectorClient() {
                         height="13"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#ff4f00"
+                        stroke="#E7A16D"
                         strokeWidth="2.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -756,7 +756,7 @@ export default function AiContentDetectorClient() {
 
               {/* Bottom Two Explanation Cards */}
               <div className="mt-6 space-y-3.5">
-                <div className="rounded-[14px] border border-white/12 bg-[#001030] p-4 shadow-[0_6px_18px_rgba(0,0,0,0.2)]">
+                <div className="rounded-[14px] border border-white/12 bg-[#1B100A] p-4 shadow-[0_6px_18px_rgba(0,0,0,0.2)]">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]" />
                     <h3 className="text-[13.5px] font-bold text-[#F87171]">
@@ -769,10 +769,10 @@ export default function AiContentDetectorClient() {
                   </p>
                 </div>
 
-                <div className="rounded-[14px] border border-white/12 bg-[#001030] p-4 shadow-[0_6px_18px_rgba(0,0,0,0.2)]">
+                <div className="rounded-[14px] border border-white/12 bg-[#1B100A] p-4 shadow-[0_6px_18px_rgba(0,0,0,0.2)]">
                   <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
-                    <h3 className="text-[13.5px] font-bold text-[#60A5FA]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#A75D20]" />
+                    <h3 className="text-[13.5px] font-bold text-[#E7A16D]">
                       Plagiarism Risk
                     </h3>
                   </div>
@@ -789,10 +789,10 @@ export default function AiContentDetectorClient() {
         <section className="erp-editorial-copy mt-20">
           <div className="mx-auto max-w-[680px]">
             <div className="text-center">
-              <h2 className="text-[32px] leading-[1.18] font-bold tracking-[-0.02em] text-[#111827] sm:text-[38px]">
+              <h2 className="text-[32px] leading-[1.18] font-bold tracking-[-0.02em] text-[#0B0A08] sm:text-[38px]">
                 Send us your Feedback
               </h2>
-              <p className="mt-2.5 text-[15.5px] font-normal text-[#4B5563] sm:text-[16.5px]">
+              <p className="mt-2.5 text-[15.5px] font-normal text-[#0B0A08]/65 sm:text-[16.5px]">
                 We&apos;d love to hear your thoughts on our AI Content Detector
                 service
               </p>
@@ -800,14 +800,14 @@ export default function AiContentDetectorClient() {
 
             <form
               onSubmit={handleFeedbackSubmit}
-              className="mt-9 space-y-5 rounded-[18px] border border-[#E5E7EB] bg-[#F8FAFC] p-6 shadow-[0_14px_36px_rgba(15,23,42,0.06)] sm:p-9"
+              className="mt-9 space-y-5 rounded-[18px] border border-[#F0D4BB] bg-[#FFFFFF] p-6 shadow-[0_14px_36px_rgba(11,10,8,0.06)] sm:p-9"
             >
               <div>
                 <label
                   htmlFor="fb-name"
-                  className="block text-[14px] font-semibold text-[#111827]"
+                  className="block text-[14px] font-semibold text-[#0B0A08]"
                 >
-                  Name <span className="text-[#EF4444]">*</span>
+                  Name <span className="text-[#A75D20]">*</span>
                 </label>
                 <input
                   id="fb-name"
@@ -816,16 +816,16 @@ export default function AiContentDetectorClient() {
                   onChange={(e) => setFbName(e.target.value)}
                   placeholder="Enter your name"
                   required
-                  className="mt-2 w-full rounded-[10px] border border-[#D1D5DB] bg-white px-4 py-3 text-[14.5px] text-[#111827] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
+                  className="mt-2 w-full rounded-[10px] border border-[#F0D4BB] bg-[#F5F2ED]/50 px-4 py-3 text-[14.5px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none transition-colors focus:border-[#A75D20] focus:ring-2 focus:ring-[#A75D20]/15"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="fb-email"
-                  className="block text-[14px] font-semibold text-[#111827]"
+                  className="block text-[14px] font-semibold text-[#0B0A08]"
                 >
-                  Email <span className="text-[#EF4444]">*</span>
+                  Email <span className="text-[#A75D20]">*</span>
                 </label>
                 <input
                   id="fb-email"
@@ -834,16 +834,16 @@ export default function AiContentDetectorClient() {
                   onChange={(e) => setFbEmail(e.target.value)}
                   placeholder="Enter your email address"
                   required
-                  className="mt-2 w-full rounded-[10px] border border-[#D1D5DB] bg-white px-4 py-3 text-[14.5px] text-[#111827] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
+                  className="mt-2 w-full rounded-[10px] border border-[#F0D4BB] bg-[#F5F2ED]/50 px-4 py-3 text-[14.5px] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none transition-colors focus:border-[#A75D20] focus:ring-2 focus:ring-[#A75D20]/15"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="fb-message"
-                  className="block text-[14px] font-semibold text-[#111827]"
+                  className="block text-[14px] font-semibold text-[#0B0A08]"
                 >
-                  Feedback <span className="text-[#EF4444]">*</span>
+                  Feedback <span className="text-[#A75D20]">*</span>
                 </label>
                 <textarea
                   id="fb-message"
@@ -852,7 +852,7 @@ export default function AiContentDetectorClient() {
                   onChange={(e) => setFbMessage(e.target.value)}
                   placeholder="Share your feedback or suggestions..."
                   required
-                  className="mt-2 w-full resize-none rounded-[10px] border border-[#D1D5DB] bg-white p-4 text-[14.5px] leading-[1.6] text-[#111827] placeholder-[#9CA3AF] outline-none transition-colors focus:border-[#001845] focus:ring-2 focus:ring-[#001845]/10"
+                  className="mt-2 w-full resize-none rounded-[10px] border border-[#F0D4BB] bg-[#F5F2ED]/50 p-4 text-[14.5px] leading-[1.6] text-[#0B0A08] placeholder-[#0B0A08]/40 outline-none transition-colors focus:border-[#A75D20] focus:ring-2 focus:ring-[#A75D20]/15"
                 />
               </div>
 
@@ -871,7 +871,7 @@ export default function AiContentDetectorClient() {
               <button
                 type="submit"
                 disabled={fbSubmitting}
-                className="w-full cursor-pointer rounded-[10px] bg-[#001845] py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(0,24,69,0.18)] transition-colors duration-200 hover:bg-[#ff4f00] disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full cursor-pointer rounded-[10px] bg-[#A75D20] py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.24)] transition-colors duration-200 hover:bg-[#E7A16D] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {fbSubmitting ? "Sending Feedback..." : "Send Feedback"}
               </button>

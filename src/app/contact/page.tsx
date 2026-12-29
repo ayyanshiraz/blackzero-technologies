@@ -42,13 +42,6 @@ const DIRECT_CONTACTS: DirectContactCard[] = [
     type: "calendar",
   },
   {
-    id: "become-partner",
-    title: "Become a partner",
-    subtitle: "Appointment with a partner manager",
-    href: "/try-free",
-    type: "calendar",
-  },
-  {
     id: "custom-dev",
     title: "Request Custom Developments",
     subtitle: "Need to get in touch with developers?",
