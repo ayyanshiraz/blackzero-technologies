@@ -454,7 +454,7 @@ export default function Navbar() {
           {/* Logo Image Housing */}
           <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full sm:h-11 sm:w-11">
             <Image
-              src="/"
+              src="/logo.webp"
               alt=""
               width={64}
               height={64}
