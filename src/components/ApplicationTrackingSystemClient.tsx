@@ -42,7 +42,7 @@ export default function ApplicationTrackingSystemClient({
       `}</style>
 
       {/* HERO SECTION */}
-      <section className="ats-hero-grid relative -mt-32 overflow-hidden px-6 pt-36 pb-20 sm:-mt-32 sm:pt-44 sm:pb-24 lg:px-12">
+      <section className="ats-hero-grid relative -mt-32 overflow-hidden px-4 pt-36 pb-16 sm:-mt-32 sm:px-6 sm:pt-44 sm:pb-24 lg:px-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E7A16D]/18 blur-[120px]"
@@ -64,12 +64,12 @@ export default function ApplicationTrackingSystemClient({
               </span>
             </div>
 
-            <h1 className="ats-heading-font mt-5 text-[44px] leading-[1.08] tracking-[-0.02em] text-white sm:text-[58px] xl:text-[68px]">
+            <h1 className="ats-heading-font mt-5 text-[34px] leading-[1.1] tracking-[-0.02em] text-white sm:text-[58px] xl:text-[68px]">
               Application Tracking{" "}
               <span className="text-[#E7A16D]">System</span>
             </h1>
 
-            <p className="mt-5 max-w-[680px] text-[18.5px] leading-[1.68] text-[#F5F2ED]/85 sm:text-[21px]">
+            <p className="mt-5 max-w-[680px] text-[16.5px] leading-[1.65] text-[#F5F2ED]/85 sm:text-[21px] sm:leading-[1.68]">
               Streamline job postings, resume screening, interview scheduling,
               and hiring approvals across HR and department leads from one
               centralized dashboard.
@@ -78,13 +78,13 @@ export default function ApplicationTrackingSystemClient({
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/try-free?product=ats"
-                className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_26px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D]"
+                className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-bold text-white shadow-[0_10px_26px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D] active:scale-[1.02] active:bg-[#E7A16D]"
               >
                 Get a Quote
               </Link>
               <Link
                 href="/contact"
-                className="rounded-full border border-[#F0D4BB]/40 bg-white/10 px-7 py-3.5 text-[14.5px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                className="rounded-full border border-[#F0D4BB]/40 bg-white/10 px-7 py-3.5 text-[14.5px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 active:bg-white/20"
               >
                 Schedule a Demo
               </Link>
@@ -98,12 +98,12 @@ export default function ApplicationTrackingSystemClient({
         aria-label="Breadcrumb"
         className="border-b border-[#F0D4BB] bg-[#FFFFFF]"
       >
-        <div className="mx-auto max-w-[1240px] px-6 py-3.5 lg:px-12">
+        <div className="mx-auto max-w-[1240px] px-4 py-3.5 sm:px-6 lg:px-12">
           <ol className="flex flex-wrap items-center gap-2 text-[13.5px] text-[#0B0A08]/65">
             <li>
               <Link
                 href="/"
-                className="transition-colors hover:text-[#A75D20]"
+                className="transition-colors hover:text-[#A75D20] active:text-[#A75D20]"
               >
                 Home
               </Link>
@@ -114,7 +114,7 @@ export default function ApplicationTrackingSystemClient({
             <li>
               <Link
                 href="/products"
-                className="transition-colors hover:text-[#A75D20]"
+                className="transition-colors hover:text-[#A75D20] active:text-[#A75D20]"
               >
                 Products
               </Link>
@@ -130,12 +130,12 @@ export default function ApplicationTrackingSystemClient({
       </nav>
 
       {/* METRICS STRIP */}
-      <section className="relative z-20 mx-auto mt-10 max-w-[1240px] px-6 lg:px-12">
+      <section className="relative z-20 mx-auto mt-10 max-w-[1240px] px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {metrics.map((metric) => (
             <div
               key={metric.label}
-              className="rounded-2xl border border-[#F0D4BB] bg-[#FFFFFF] p-5 shadow-[0_14px_34px_rgba(11,10,8,0.06)]"
+              className="rounded-2xl border border-[#F0D4BB] bg-[#FFFFFF] p-5 shadow-[0_14px_34px_rgba(11,10,8,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A75D20] active:-translate-y-0.5 active:border-[#A75D20]"
             >
               <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#A75D20]">
                 {metric.label}
@@ -152,7 +152,7 @@ export default function ApplicationTrackingSystemClient({
       </section>
 
       {/* CORE MODULES */}
-      <section className="mx-auto max-w-[1240px] px-6 py-16 sm:py-20 lg:px-12">
+      <section className="mx-auto max-w-[1240px] px-4 py-14 sm:px-6 sm:py-20 lg:px-12">
         <div className="mb-10 max-w-[680px]">
           <div className="flex items-center gap-2.5">
             <span className="h-[2px] w-7 bg-[#A75D20]" />
@@ -160,10 +160,10 @@ export default function ApplicationTrackingSystemClient({
               Core Capabilities
             </span>
           </div>
-          <h2 className="ats-heading-font mt-2.5 text-[30px] text-[#0B0A08] sm:text-[38px]">
+          <h2 className="ats-heading-font mt-2.5 text-[28px] text-[#0B0A08] sm:text-[38px]">
             Built for Fast, Structured Hiring
           </h2>
-          <p className="mt-3 text-[16px] leading-[1.65] text-[#0B0A08]/70">
+          <p className="mt-3 text-[15.5px] leading-[1.65] text-[#0B0A08]/70 sm:text-[16px]">
             Every step from job requisition to final approval runs inside one
             organized workspace with clear accountability.
           </p>
@@ -173,16 +173,16 @@ export default function ApplicationTrackingSystemClient({
           {features.map((feat) => (
             <article
               key={feat.id}
-              className="group relative overflow-hidden rounded-2xl border border-[#F0D4BB] bg-[#FFFFFF] p-7 shadow-[0_10px_28px_rgba(11,10,8,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#A75D20]"
+              className="group relative overflow-hidden rounded-2xl border border-[#F0D4BB] bg-[#FFFFFF] p-6 shadow-[0_10px_28px_rgba(11,10,8,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#A75D20] active:-translate-y-1 active:border-[#A75D20] sm:p-7"
             >
               <span
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 left-0 w-1 origin-top scale-y-0 bg-[#A75D20] transition-transform duration-300 group-hover:scale-y-100"
+                className="absolute top-0 bottom-0 left-0 w-1 origin-top scale-y-0 bg-[#A75D20] transition-transform duration-300 group-hover:scale-y-100 group-active:scale-y-100"
               />
               <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#E7A16D]">
                 {feat.code}
               </span>
-              <h3 className="ats-heading-font mt-2 text-[22px] text-[#0B0A08]">
+              <h3 className="ats-heading-font mt-2 text-[21px] text-[#0B0A08] sm:text-[22px]">
                 {feat.title}
               </h3>
               <p className="mt-2.5 text-[15px] leading-[1.65] text-[#0B0A08]/75">
@@ -202,8 +202,8 @@ export default function ApplicationTrackingSystemClient({
       </section>
 
       {/* BOTTOM CTA */}
-      <section className="mx-auto max-w-[1240px] px-6 pb-20 lg:px-12">
-        <div className="relative overflow-hidden rounded-3xl bg-[#2A1A10] p-8 text-white shadow-[0_24px_60px_rgba(42,26,16,0.22)] sm:p-12 lg:p-14">
+      <section className="mx-auto max-w-[1240px] px-4 pb-20 sm:px-6 lg:px-12">
+        <div className="relative overflow-hidden rounded-3xl bg-[#2A1A10] p-6 text-white shadow-[0_24px_60px_rgba(42,26,16,0.22)] sm:p-12 lg:p-14">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 -right-24 h-[320px] w-[320px] rounded-full bg-[#E7A16D]/20 blur-[100px]"
@@ -215,10 +215,10 @@ export default function ApplicationTrackingSystemClient({
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E7A16D]" />
                 Deploy BlackZero ATS
               </span>
-              <h2 className="ats-heading-font mt-3 text-[28px] leading-[1.2] text-white sm:text-[36px]">
+              <h2 className="ats-heading-font mt-3 text-[26px] leading-[1.2] text-white sm:text-[36px]">
                 Ready to modernize your hiring pipeline?
               </h2>
-              <p className="mt-3 text-[15.5px] leading-[1.68] text-[#F5F2ED]/80">
+              <p className="mt-3 text-[15px] leading-[1.68] text-[#F5F2ED]/80 sm:text-[15.5px]">
                 Get a tailored walkthrough of BlackZero ATS and see how it
                 connects seamlessly with your HR workflows.
               </p>
@@ -227,13 +227,13 @@ export default function ApplicationTrackingSystemClient({
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/contact"
-                className="rounded-full border border-[#F0D4BB]/40 bg-white/10 px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/20"
+                className="w-full rounded-full border border-[#F0D4BB]/40 bg-white/10 px-7 py-3.5 text-center text-[14.5px] font-semibold text-white transition-colors hover:bg-white/20 active:bg-white/20 sm:w-auto"
               >
                 Contact us
               </Link>
               <Link
                 href="/try-free?product=ats"
-                className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D]"
+                className="w-full rounded-full bg-[#A75D20] px-7 py-3.5 text-center text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D] active:scale-[1.02] active:bg-[#E7A16D] sm:w-auto"
               >
                 Schedule a demo
               </Link>

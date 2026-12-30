@@ -211,7 +211,7 @@ function MatrixCellContent({
     return (
       <Link
         href="/try-free?inquiry=custom-module"
-        className="inline-flex items-center gap-1 rounded-full border border-[#E7A16D]/45 bg-[#E7A16D]/12 px-3 py-1 text-[12px] font-semibold text-[#A75D20] transition-colors hover:bg-[#A75D20] hover:text-white"
+        className="inline-flex items-center gap-1 rounded-full border border-[#E7A16D]/45 bg-[#E7A16D]/12 px-3 py-1 text-[12px] font-semibold text-[#A75D20] transition-colors hover:bg-[#A75D20] hover:text-white active:bg-[#A75D20] active:text-white"
       >
         <span>Request details</span>
       </Link>
@@ -257,7 +257,7 @@ export default function ErpClient({}: ErpClientProps) {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -279,22 +279,34 @@ export default function ErpClient({}: ErpClientProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          setIsVideoSectionVisible(entry.isIntersecting);
+          if (entry.isIntersecting) {
+            setIsVideoSectionVisible(true);
+          }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  function handleGrowthPointerMove(e: React.MouseEvent<HTMLDivElement>) {
+  function updateGrowthPointer(clientX: number, clientY: number) {
     const el = growthStageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    const nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
     setCtaPointer({ x: nx, y: ny });
+  }
+
+  function handleGrowthPointerMove(e: React.MouseEvent<HTMLDivElement>) {
+    updateGrowthPointer(e.clientX, e.clientY);
+  }
+
+  function handleGrowthTouchMove(e: React.TouchEvent<HTMLDivElement>) {
+    if (e.touches.length > 0) {
+      updateGrowthPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }
   }
 
   const pipelineItems = [
@@ -548,7 +560,7 @@ export default function ErpClient({}: ErpClientProps) {
         }
       `}</style>
 
-      <section className="relative flex min-h-screen flex-col items-center justify-start overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F5F2ED] to-[#FFFFFF] pt-4 pb-24 sm:pt-6 sm:pb-32">
+      <section className="relative flex flex-col items-center justify-start overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F5F2ED] to-[#FFFFFF] pt-4 pb-12 sm:min-h-screen sm:pt-6 sm:pb-32">
         {/* Left Architectural Grid Overlay */}
         <div
           aria-hidden="true"
@@ -591,13 +603,13 @@ export default function ErpClient({}: ErpClientProps) {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/try-free"
-              className="rounded-[7px] bg-[#A75D20] px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_rgba(167,93,32,0.3)] transition-all hover:bg-[#E7A16D]"
+              className="rounded-[7px] bg-[#A75D20] px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_rgba(167,93,32,0.3)] transition-all hover:bg-[#E7A16D] active:bg-[#E7A16D]"
             >
               Book a Live Demo
             </Link>
             <Link
               href="/erp/modules"
-              className="rounded-[7px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[13.5px] font-semibold text-[#0B0A08] shadow-sm transition-all hover:border-[#A75D20] hover:bg-[#F5F2ED]"
+              className="rounded-[7px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[13.5px] font-semibold text-[#0B0A08] shadow-sm transition-all hover:border-[#A75D20] hover:bg-[#F5F2ED] active:border-[#A75D20] active:bg-[#F5F2ED]"
             >
               Explore All 15 Suites
             </Link>
@@ -605,7 +617,8 @@ export default function ErpClient({}: ErpClientProps) {
         </div>
 
         {/* 3D Tilted Isometric Enterprise Dashboard Stage (Static Fixed Position, No Hover Animation) */}
-        <div className="relative z-10 mx-auto mt-14 w-full max-w-[1280px] px-4 sm:mt-16 sm:px-8">
+       {/* 3D Tilted Isometric Enterprise Dashboard Stage (Static Fixed Position, No Hover Animation) */}
+        <div className="relative z-10 mx-auto mt-14 w-full max-w-[1280px] px-10 sm:mt-16 sm:px-8">
           {/* Ambient Peach & Burnt Orange Glow Spots Behind Dashboard Image */}
           <div
             aria-hidden="true"
@@ -624,18 +637,20 @@ export default function ErpClient({}: ErpClientProps) {
             className="pointer-events-none absolute -bottom-8 right-[12%] z-0 h-[300px] w-[420px] rounded-full bg-[#E7A16D]/[0.22] blur-[95px]"
           />
 
-          {/* Left & Right Glowing Circuit Board Trace Lines Centered Vertically on Dashboard */}
+          {/* Left & Right Glowing Circuit Board Trace Lines Centered Vertically on Dashboard (Desktop & Mobile) */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 520"
+            preserveAspectRatio="none"
             fill="none"
-            className="pointer-events-none absolute top-1/2 left-1/2 z-0 w-screen max-w-none -translate-x-1/2 -translate-y-1/2 opacity-90"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[110%] w-screen max-w-none -translate-x-1/2 -translate-y-1/2 opacity-90 sm:h-auto"
           >
             {/* Left Circuit Traces */}
             <path
               d="M0 190 H 115 L 160 155 H 275"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="115" cy="190" r="3" fill="#E7A16D" />
             <circle cx="275" cy="155" r="4" fill="#FFFFFF" stroke="#E7A16D" strokeWidth="1.8" />
@@ -644,6 +659,7 @@ export default function ErpClient({}: ErpClientProps) {
               d="M0 245 H 130 L 180 205 H 295"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="130" cy="245" r="3" fill="#E7A16D" />
             <circle cx="295" cy="205" r="4" fill="#FFFFFF" stroke="#E7A16D" strokeWidth="1.8" />
@@ -652,6 +668,7 @@ export default function ErpClient({}: ErpClientProps) {
               d="M0 305 H 95 L 145 265 H 265"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="265" cy="265" r="3.5" fill="#A75D20" />
 
@@ -659,6 +676,7 @@ export default function ErpClient({}: ErpClientProps) {
               d="M0 355 H 120 L 165 320 H 250"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="120" cy="355" r="3" fill="#A75D20" />
 
@@ -667,6 +685,7 @@ export default function ErpClient({}: ErpClientProps) {
               d="M1440 165 H 1320 L 1275 200 H 1155"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="1320" cy="165" r="3" fill="#E7A16D" />
             <circle cx="1155" cy="200" r="4" fill="#FFFFFF" stroke="#E7A16D" strokeWidth="1.8" />
@@ -675,6 +694,7 @@ export default function ErpClient({}: ErpClientProps) {
               d="M1440 220 H 1300 L 1250 260 H 1135"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="1300" cy="220" r="3" fill="#E7A16D" />
             <circle cx="1135" cy="260" r="4" fill="#FFFFFF" stroke="#E7A16D" strokeWidth="1.8" />
@@ -683,6 +703,7 @@ export default function ErpClient({}: ErpClientProps) {
               d="M1440 280 H 1335 L 1285 320 H 1175"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="1175" cy="320" r="3.5" fill="#A75D20" />
 
@@ -690,6 +711,7 @@ export default function ErpClient({}: ErpClientProps) {
               d="M1440 330 H 1315 L 1270 365 H 1190"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="1315" cy="330" r="3" fill="#A75D20" />
           </svg>
@@ -710,7 +732,7 @@ export default function ErpClient({}: ErpClientProps) {
       <section
         id="erp-suites"
         ref={suitesSectionRef}
-        className="relative -mt-12 overflow-hidden bg-[#FFFFFF] pt-0 pb-16 text-[#0B0A08] sm:-mt-16 sm:pt-0 sm:pb-24"
+        className="relative mt-0 overflow-hidden bg-[#FFFFFF] pt-10 pb-16 text-[#0B0A08] sm:-mt-16 sm:pt-0 sm:pb-24"
       >
         <div className="mx-auto max-w-[1320px] px-3 sm:px-5">
           {/* Section Heading */}
@@ -737,9 +759,9 @@ export default function ErpClient({}: ErpClientProps) {
             }`}
           >
             {/* 1. Accounts */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="19" y1="5" x2="5" y2="19" />
                     <circle cx="6.5" cy="6.5" r="2.5" />
@@ -750,14 +772,14 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div className="pb-5">
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Accounts</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Accounts</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Double-Entry Ledger
                     <br />
                     Balance Sheets
                   </p>
                 </div>
-                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px]">
+                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px] group-active:translate-y-[-2px]">
                   <path
                     d="M4 92V10C4 6.68629 6.68629 4 10 4H122C125.314 4 128 6.68629 128 10V92"
                     fill="#3a2417"
@@ -788,9 +810,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 2. Selling */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                     <line x1="18" y1="20" x2="18" y2="10" />
                     <line x1="12" y1="20" x2="12" y2="4" />
@@ -801,14 +823,14 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div className="pb-5">
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Selling</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Selling</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     CRM, Pipeline
                     <br />
                     Quotations
                   </p>
                 </div>
-                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px]">
+                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px] group-active:translate-y-[-2px]">
                   <path
                     d="M4 92V10C4 6.68629 6.68629 4 10 4H122C125.314 4 128 6.68629 128 10V92"
                     fill="#3a2417"
@@ -834,9 +856,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 3. Buying */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="4" width="18" height="16" rx="2" />
                     <line x1="3" y1="10" x2="21" y2="10" />
@@ -846,14 +868,14 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div className="pb-5">
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Buying</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Buying</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Procurement
                     <br />
                     Purchase Orders
                   </p>
                 </div>
-                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px]">
+                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px] group-active:translate-y-[-2px]">
                   <path
                     d="M4 92V10C4 6.68629 6.68629 4 10 4H122C125.314 4 128 6.68629 128 10V92"
                     fill="#3a2417"
@@ -881,9 +903,9 @@ export default function ErpClient({}: ErpClientProps) {
             }`}
           >
             {/* 4. Stock */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                     <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
@@ -894,7 +916,7 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Stock</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Stock</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Multi-Warehouse Inventory
                     <br />
@@ -928,9 +950,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 5. Manufacturing (Wide 2-Column Featured Bento Card) */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] md:col-span-2">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)] md:col-span-2">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
                   </svg>
@@ -939,7 +961,7 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="shrink-0">
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Manufacturing</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Manufacturing</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     BOM, Work Orders
                     <br />
@@ -1018,9 +1040,9 @@ export default function ErpClient({}: ErpClientProps) {
             }`}
           >
             {/* 6. Projects */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                   </svg>
@@ -1029,7 +1051,7 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Projects</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Projects</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Gantt Charts
                     <br />
@@ -1038,17 +1060,17 @@ export default function ErpClient({}: ErpClientProps) {
                 </div>
                 <svg width="108" height="68" viewBox="0 0 108 68" fill="none" className="shrink-0">
                   <line x1="16" y1="6" x2="16" y2="62" stroke="#D6B69C" strokeWidth="1.5" />
-                  <rect x="16" y="10" width="48" height="10" rx="5" fill="#F0D4BB" className="transition-transform duration-300 group-hover:translate-x-1" />
-                  <rect x="30" y="29" width="56" height="10" rx="5" fill="#E7A16D" className="transition-transform duration-300 group-hover:translate-x-1.5" />
-                  <rect x="48" y="48" width="46" height="10" rx="5" fill="#A75D20" className="transition-transform duration-300 group-hover:translate-x-1" />
+                  <rect x="16" y="10" width="48" height="10" rx="5" fill="#F0D4BB" className="transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1" />
+                  <rect x="30" y="29" width="56" height="10" rx="5" fill="#E7A16D" className="transition-transform duration-300 group-hover:translate-x-1.5 group-active:translate-x-1.5" />
+                  <rect x="48" y="48" width="46" height="10" rx="5" fill="#A75D20" className="transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1" />
                 </svg>
               </div>
             </div>
 
             {/* 7. Assets */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="3" width="7" height="7" rx="1" />
                     <rect x="14" y="3" width="7" height="7" rx="1" />
@@ -1060,7 +1082,7 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Assets</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Assets</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Depreciation
                     <br />
@@ -1099,9 +1121,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 8. Quality */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="12" cy="8" r="6" />
                     <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
@@ -1111,14 +1133,14 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Quality</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Quality</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     QA Inspections
                     <br />
                     Certifications
                   </p>
                 </div>
-                <svg width="96" height="68" viewBox="0 0 96 68" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg width="96" height="68" viewBox="0 0 96 68" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-105">
                   <rect x="6" y="8" width="76" height="48" rx="5" fill="#3a2417" stroke="#8E6C56" strokeWidth="1.5" />
                   <rect x="11" y="13" width="66" height="38" rx="2.5" stroke="#6E4730" strokeWidth="1" />
                   <rect x="28" y="21" width="32" height="3" rx="1.5" fill="#F0D4BB" />
@@ -1141,9 +1163,9 @@ export default function ErpClient({}: ErpClientProps) {
             }`}
           >
             {/* 9. HR */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                     <circle cx="9" cy="7" r="4" />
@@ -1155,14 +1177,14 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">HR</h3>
+                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">HR</h3>
                   <p className="mt-1 text-[11.5px] leading-[1.45] text-[#F5F2ED]/75">
                     Employee Directory
                     <br />
                     Attendance
                   </p>
                 </div>
-                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-105">
                   <rect x="8" y="12" width="48" height="44" rx="7" fill="#3a2417" stroke="#8E6C56" strokeWidth="1.4" />
                   <path d="M8 19C8 15.134 11.134 12 15 12H49C52.866 12 56 15.134 56 19V25H8V19Z" fill="#6E4730" />
                   <rect x="19" y="7" width="4" height="9" rx="2" fill="#F0D4BB" />
@@ -1178,9 +1200,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 10. PayRoll */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="2" y="6" width="20" height="12" rx="2" />
                     <circle cx="12" cy="12" r="2" />
@@ -1191,14 +1213,14 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">PayRoll</h3>
+                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">PayRoll</h3>
                   <p className="mt-1 text-[11.5px] leading-[1.45] text-[#F5F2ED]/75">
                     Salary Slips
                     <br />
                     Tax Deductions
                   </p>
                 </div>
-                <svg width="86" height="58" viewBox="0 0 86 58" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg width="86" height="58" viewBox="0 0 86 58" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-105">
                   <g transform="rotate(-10 44 26)">
                     <rect x="18" y="6" width="60" height="36" rx="6" fill="#4A2F1F" stroke="#8E6C56" strokeWidth="1.2" />
                     <rect x="18" y="14" width="60" height="6" fill="#6E4730" />
@@ -1213,9 +1235,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 11. Performance */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                     <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
                     <polyline points="16 7 22 7 22 13" />
@@ -1225,7 +1247,7 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Performance</h3>
+                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Performance</h3>
                   <p className="mt-1 text-[11.5px] leading-[1.45] text-[#F5F2ED]/75">
                     Appraisals
                     <br />
@@ -1237,7 +1259,7 @@ export default function ErpClient({}: ErpClientProps) {
                   <rect x="21" y="31" width="8" height="22" rx="2" fill="#6E4730" />
                   <rect x="34" y="24" width="8" height="29" rx="2" fill="#8E6C56" />
                   <rect x="47" y="18" width="8" height="35" rx="2" fill="#D6B69C" />
-                  <g className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <g className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5">
                     <path
                       d="M8 38 L 26 24 L 38 28 L 62 10"
                       stroke="#E7A16D"
@@ -1258,9 +1280,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 12. Tenure */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
@@ -1270,7 +1292,7 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Tenure</h3>
+                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Tenure</h3>
                   <p className="mt-1 text-[11.5px] leading-[1.45] text-[#F5F2ED]/75">
                     Seniority
                     <br />
@@ -1316,9 +1338,9 @@ export default function ErpClient({}: ErpClientProps) {
             }`}
           >
             {/* 13. Recruitment */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                     <circle cx="9" cy="7" r="4" />
@@ -1330,7 +1352,7 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Recruitment</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Recruitment</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     ATS
                     <br />
@@ -1348,7 +1370,7 @@ export default function ErpClient({}: ErpClientProps) {
                   <path d="M10 49C10 40.5 16 36 24 36C32 36 38 40.5 38 49" fill="#3a2417" stroke="#F0D4BB" strokeWidth="1.2" />
                   <circle cx="82" cy="24" r="6.5" fill="#3a2417" stroke="#8E6C56" strokeWidth="1.4" />
                   <path d="M68 49C68 40.5 74 36 82 36C90 36 96 40.5 96 49" fill="#3a2417" stroke="#8E6C56" strokeWidth="1.2" />
-                  <g className="transition-transform duration-300 group-hover:-translate-y-0.5">
+                  <g className="transition-transform duration-300 group-hover:-translate-y-0.5 group-active:-translate-y-0.5">
                     <circle cx="53" cy="21" r="8" fill="#A75D20" stroke="#F0D4BB" strokeWidth="1.5" />
                     <path d="M35 52C35 42 42.5 36.5 53 36.5C63.5 36.5 71 42 71 52" fill="url(#recCoralBody)" stroke="#F0D4BB" strokeWidth="1.2" />
                   </g>
@@ -1357,9 +1379,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 14. Tax & Benefits */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="19" y1="5" x2="5" y2="19" />
                     <circle cx="6.5" cy="6.5" r="2.5" />
@@ -1370,7 +1392,7 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Tax &amp; Benefits</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Tax &amp; Benefits</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Compliance
                     <br />
@@ -1409,9 +1431,9 @@ export default function ErpClient({}: ErpClientProps) {
             </div>
 
             {/* 15. Expenses */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="2" y="5" width="20" height="14" rx="2" />
                     <line x1="2" y1="10" x2="22" y2="10" />
@@ -1421,14 +1443,14 @@ export default function ErpClient({}: ErpClientProps) {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Expenses</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Expenses</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Claims
                     <br />
                     Reimbursements
                   </p>
                 </div>
-                <svg width="96" height="62" viewBox="0 0 96 62" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg width="96" height="62" viewBox="0 0 96 62" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-105">
                   <g transform="rotate(-11 52 28)">
                     <rect x="22" y="6" width="66" height="38" rx="6" fill="#4A2F1F" stroke="#8E6C56" strokeWidth="1.2" />
                     <rect x="22" y="15" width="66" height="7" fill="#6E4730" />
@@ -1589,7 +1611,7 @@ export default function ErpClient({}: ErpClientProps) {
                       ? "border-2 border-[#E7A16D] bg-[#2A1A10] text-white shadow-[0_24px_56px_rgba(42,26,16,0.28)]"
                       : isSelected
                         ? "border-2 border-[#2A1A10] bg-[#FFFFFF] text-[#0B0A08] shadow-[0_20px_46px_rgba(42,26,16,0.14)]"
-                        : "border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-[0_12px_32px_rgba(11,10,8,0.06)] hover:border-[#E7A16D]"
+                        : "border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-[0_12px_32px_rgba(11,10,8,0.06)] hover:border-[#E7A16D] active:border-[#E7A16D]"
                   }`}
                 >
                   {isHeroDark && (
@@ -1649,8 +1671,8 @@ export default function ErpClient({}: ErpClientProps) {
                           href={tier.href}
                           className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[12px] font-bold tracking-[0.05em] uppercase ${
                             isHeroDark
-                              ? "bg-[#A75D20] text-white shadow-[0_8px_20px_rgba(167,93,32,0.38)] hover:bg-[#E7A16D]"
-                              : "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.28)] hover:bg-[#2A1A10]"
+                              ? "bg-[#A75D20] text-white shadow-[0_8px_20px_rgba(167,93,32,0.38)] hover:bg-[#E7A16D] active:bg-[#E7A16D]"
+                              : "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.28)] hover:bg-[#2A1A10] active:bg-[#2A1A10]"
                           }`}
                         >
                           <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-[#A75D20]">
@@ -1801,7 +1823,7 @@ export default function ErpClient({}: ErpClientProps) {
                   {ERP_FEATURE_MATRIX.map((row, idx) => (
                     <tr
                       key={row.feature}
-                      className={`transition-colors hover:bg-[#E7A16D]/[0.06] ${
+                      className={`transition-colors hover:bg-[#E7A16D]/[0.06] active:bg-[#E7A16D]/[0.06] ${
                         idx % 2 === 0 ? "bg-[#F5F2ED]/60" : "bg-[#FFFFFF]"
                       }`}
                     >
@@ -1814,7 +1836,7 @@ export default function ErpClient({}: ErpClientProps) {
                               className="group/tip relative inline-flex h-4 w-4 shrink-0 cursor-help items-center justify-center rounded-full bg-[#A75D20] text-[10px] font-bold text-white"
                             >
                               ?
-                              <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 hidden w-56 -translate-x-1/2 rounded-[8px] bg-[#2A1A10] px-3 py-2 text-center text-[11.5px] leading-[1.4] font-normal text-white shadow-[0_8px_20px_rgba(42,26,16,0.28)] group-hover/tip:block">
+                              <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 hidden w-56 -translate-x-1/2 rounded-[8px] bg-[#2A1A10] px-3 py-2 text-center text-[11.5px] leading-[1.4] font-normal text-white shadow-[0_8px_20px_rgba(42,26,16,0.28)] group-hover/tip:block group-active/tip:block">
                                 {row.infoTooltip}
                               </span>
                             </span>
@@ -1850,8 +1872,8 @@ export default function ErpClient({}: ErpClientProps) {
         ref={videoSectionRef}
         className={`relative -mt-6 overflow-hidden bg-[#FFFFFF] pt-4 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] sm:-mt-10 sm:pt-6 ${
           isVideoSectionVisible
-            ? "translate-x-0 opacity-100"
-            : "translate-x-24 opacity-0"
+            ? "translate-x-0 translate-y-0 opacity-100"
+            : "translate-y-8 opacity-0 sm:translate-x-24 sm:translate-y-0"
         }`}
       >
         {/* Bottom Full-Width Solid Accent Band Behind Lower Half of Video */}
@@ -1876,14 +1898,14 @@ export default function ErpClient({}: ErpClientProps) {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-6">
               <Link
                 href="/try-free"
-                className="inline-flex items-center justify-center rounded-full bg-[#A75D20] px-7 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.28)] transition-colors hover:bg-[#E7A16D]"
+                className="inline-flex items-center justify-center rounded-full bg-[#A75D20] px-7 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.28)] transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D]"
               >
                 Connect us
               </Link>
 
               <Link
                 href="/erp/modules"
-                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0B0A08] transition-colors hover:text-[#A75D20]"
+                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0B0A08] transition-colors hover:text-[#A75D20] active:text-[#A75D20]"
               >
                 <span>View more</span>
                 <svg
@@ -1895,7 +1917,7 @@ export default function ErpClient({}: ErpClientProps) {
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-active:translate-x-0.5"
                 >
                   <path d="M9 18l6-6-6-6" />
                 </svg>
@@ -1934,11 +1956,11 @@ export default function ErpClient({}: ErpClientProps) {
               <div
                 className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
                   isVideoPlaying
-                    ? "opacity-85 group-hover:opacity-100"
+                    ? "opacity-85 group-hover:opacity-100 group-active:opacity-100"
                     : "opacity-100"
                 }`}
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white shadow-[0_8px_28px_rgba(0,0,0,0.3)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-110">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white shadow-[0_8px_28px_rgba(0,0,0,0.3)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 group-active:scale-110">
                   {isVideoPlaying ? (
                     <svg
                       width="20"
@@ -1994,7 +2016,7 @@ export default function ErpClient({}: ErpClientProps) {
                     className={`cursor-pointer border-b-2 pb-2.5 transition-colors ${
                       activePipelineTab === idx
                         ? "border-[#A75D20] text-[#0B0A08]"
-                        : "border-transparent text-[#0B0A08]/55 hover:text-[#0B0A08]"
+                        : "border-transparent text-[#0B0A08]/55 hover:text-[#0B0A08] active:text-[#0B0A08]"
                     }`}
                   >
                     {item.tab}
@@ -2013,7 +2035,7 @@ export default function ErpClient({}: ErpClientProps) {
                       className={`cursor-pointer rounded-[10px] border px-4 py-3.5 transition-all ${
                         isActive
                           ? "border-[#E7A16D] bg-[#F5F2ED] shadow-[0_2px_8px_rgba(167,93,32,0.08)]"
-                          : "border-transparent bg-transparent hover:bg-[#F5F2ED]/60"
+                          : "border-transparent bg-transparent hover:bg-[#F5F2ED]/60 active:bg-[#F5F2ED]/60"
                       }`}
                     >
                       <div className="text-[13.5px] font-bold text-[#0B0A08]">
@@ -2041,6 +2063,12 @@ export default function ErpClient({}: ErpClientProps) {
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(255,255,255,0.8)_100%)]"
+              />
+
+              {/* Mobile Vertical Connecting Line Between Stacked Cards */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-14 bottom-14 left-1/2 w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#A75D20] via-[#E7A16D] to-[#D6B69C] md:hidden"
               />
 
               {/* Desktop Connected SVG Orthographic Paths & Truck Badges */}
@@ -2274,6 +2302,12 @@ export default function ErpClient({}: ErpClientProps) {
           setCtaHovering(false);
           setCtaPointer({ x: 0, y: 0 });
         }}
+        onTouchStart={() => setCtaHovering(true)}
+        onTouchMove={handleGrowthTouchMove}
+        onTouchEnd={() => {
+          setCtaHovering(false);
+          setCtaPointer({ x: 0, y: 0 });
+        }}
         className="relative -mt-6 overflow-hidden bg-[#FFFFFF] pt-0 pb-24 text-center sm:-mt-10 sm:pt-0 sm:pb-32"
       >
         {/* Kinetic Coordinate Crosshairs & Signal Ripples */}
@@ -2327,10 +2361,10 @@ export default function ErpClient({}: ErpClientProps) {
               style={{
                 transform: `translate3d(${(ctaPointer.x * -8).toFixed(1)}px, ${(ctaPointer.y * -5).toFixed(1)}px, 0)`,
               }}
-              className="mb-4 inline-flex items-center gap-2.5 rounded-[8px] bg-[#2A1A10] px-9 py-4 text-[18px] font-semibold text-white shadow-[0_10px_26px_rgba(42,26,16,0.22)] transition-all duration-200 hover:bg-[#A75D20]"
+              className="mb-4 inline-flex items-center gap-2.5 rounded-[8px] bg-[#2A1A10] px-9 py-4 text-[18px] font-semibold text-white shadow-[0_10px_26px_rgba(42,26,16,0.22)] transition-all duration-200 hover:bg-[#A75D20] active:bg-[#A75D20]"
             >
               <span>Start with BlackZero</span>
-              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1 group-active:translate-x-1">
                 →
               </span>
             </Link>

@@ -33,7 +33,7 @@ function CreativeDesignRow({
           observer.disconnect();
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.05 }
     );
 
     observer.observe(el);
@@ -44,9 +44,9 @@ function CreativeDesignRow({
     <div
       id={service.id}
       ref={sectionRef}
-      className="group scroll-mt-28 rounded-[24px] bg-gradient-to-r from-[#E7A16D] to-[#A75D20] p-[3px] shadow-[0_16px_48px_rgba(11,10,8,0.06)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_24px_56px_rgba(167,93,32,0.14)]"
+      className="group scroll-mt-28 rounded-[24px] bg-gradient-to-r from-[#E7A16D] to-[#A75D20] p-[3px] shadow-[0_16px_48px_rgba(11,10,8,0.06)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_24px_56px_rgba(167,93,32,0.14)] active:shadow-[0_24px_56px_rgba(167,93,32,0.14)]"
     >
-      <section className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[21px] bg-[#FFFFFF] px-6 py-7 text-[#0B0A08] sm:px-10 sm:py-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-9">
+      <section className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[21px] bg-[#FFFFFF] px-5 py-6 text-[#0B0A08] sm:px-10 sm:py-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-9">
         {/* Text Column */}
         <div
           className={`flex flex-col justify-center lg:col-span-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -59,7 +59,7 @@ function CreativeDesignRow({
             </span>
           </div>
 
-          <h2 className="cds-hero-marker mt-2 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0B0A08] sm:text-[36px]">
+          <h2 className="cds-hero-marker mt-2 text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0B0A08] sm:text-[36px]">
             {service.title}
           </h2>
 
@@ -67,12 +67,12 @@ function CreativeDesignRow({
             {service.description}
           </p>
 
-          {/* Capability Pills */}
+          {/* Capability Pills (Matched to Homepage Colors) */}
           <div className="mt-4 flex flex-wrap gap-2">
             {service.capabilities.map((cap) => (
               <span
                 key={cap}
-                className="inline-flex items-center rounded-full bg-[#E7A16D] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(231,161,109,0.24)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#A75D20]"
+                className="inline-flex items-center rounded-full bg-[#A75D20] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(167,93,32,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D] active:-translate-y-0.5 active:bg-[#E7A16D]"
               >
                 {cap}
               </span>
@@ -90,7 +90,7 @@ function CreativeDesignRow({
             <img
               src={service.imageSrc}
               alt={service.imageAlt}
-              className="block aspect-[16/9] max-h-[380px] w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              className="block aspect-[16/9] max-h-[380px] w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-active:scale-[1.03]"
             />
           </div>
         </div>
@@ -118,35 +118,23 @@ export default function CreativeDesignStudioClient({
         }
 
         .cds-grid-surface {
-          background-color: #F5F2ED;
+          background-color: #2A1A10;
           background-image:
-            radial-gradient(circle at 90% 80%, rgba(231, 161, 109, 0.22) 0%, rgba(240, 212, 187, 0.14) 28%, rgba(245, 242, 237, 0) 58%),
-            linear-gradient(to right, rgba(11, 10, 8, 0.04) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(11, 10, 8, 0.04) 1px, transparent 1px);
+            radial-gradient(circle at 92% 78%, rgba(231, 161, 109, 0.22) 0%, rgba(167, 93, 32, 0.14) 28%, rgba(42, 26, 16, 0) 58%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
           background-size: 100% 100%, 72px 72px, 72px 72px;
         }
       `}</style>
 
-      {/* HERO SECTION */}
-      <section className="cds-grid-surface relative -mt-32 overflow-hidden border-b border-[#F0D4BB] px-6 pt-36 pb-14 sm:pt-40 sm:pb-16 lg:px-12">
-        {/* Hero Background Image — put your image in public/services/creative-design-studio-hero.webp or change the src path */}
-        <img
-          src="/services/creative-design-studio-hero.webp"
-          alt="Creative Design Studio hero background"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-100"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F5F2ED]/60 via-[#F5F2ED]/40 to-[#F5F2ED]/75"
-        />
-
+      {/* HERO SECTION (Matched to Homepage Surface & Colors) */}
+      <section className="cds-grid-surface relative -mt-32 overflow-hidden border-b border-[#F0D4BB] px-4 pt-36 pb-14 sm:px-6 sm:pt-40 sm:pb-16 lg:px-12">
         <div className="relative z-10 mx-auto max-w-[960px] text-center">
-          <h1 className="cds-hero-marker text-[44px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0B0A08] sm:text-[58px] lg:text-[68px]">
+          <h1 className="cds-hero-marker text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#FFFFFF] sm:text-[58px] lg:text-[68px]">
             Creative <span className="text-[#E7A16D]">Design Studio</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-[700px] text-[20px] leading-[1.6] text-[#0B0A08]/80 sm:text-[23px]">
+          <p className="mx-auto mt-5 max-w-[700px] text-[16.5px] leading-[1.6] text-[#F5F2ED]/85 sm:text-[23px]">
             Bringing ideas to life in 2D and 3D with creative designs, stunning
             animations, scroll stoppers, explanatory videos, and visual stories.
           </p>
@@ -160,7 +148,10 @@ export default function CreativeDesignStudioClient({
       >
         <ol className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-[#0B0A08]/70">
           <li>
-            <Link href="/" className="transition-colors hover:text-[#A75D20]">
+            <Link
+              href="/"
+              className="transition-colors hover:text-[#A75D20] active:text-[#A75D20]"
+            >
               Home
             </Link>
           </li>
@@ -170,7 +161,7 @@ export default function CreativeDesignStudioClient({
           <li>
             <Link
               href="/services"
-              className="transition-colors hover:text-[#A75D20]"
+              className="transition-colors hover:text-[#A75D20] active:text-[#A75D20]"
             >
               Services
             </Link>

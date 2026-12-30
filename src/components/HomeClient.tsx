@@ -346,15 +346,32 @@ function ServiceCardGraphic({ type }: { type: HomeServiceCard["graphic"] }) {
 function ServicesShowcaseSection() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [slideIndex, setSlideIndex] = useState<number>(0);
+  const [visibleCount, setVisibleCount] = useState<number>(4);
 
-  const visibleCount = 4;
-  const slideStep = 2;
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      if (window.innerWidth < 640) {
+        setVisibleCount(1);
+      } else if (window.innerWidth < 1024) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(4);
+      }
+    };
+
+    updateVisibleCount();
+    window.addEventListener("resize", updateVisibleCount);
+    return () => window.removeEventListener("resize", updateVisibleCount);
+  }, []);
+
+  const slideStep = visibleCount === 1 ? 1 : 2;
   const maxOffset = Math.max(0, HOME_SERVICES.length - visibleCount);
   const offsets = Array.from(
     { length: Math.floor(maxOffset / slideStep) + 1 },
     (_, i) => Math.min(i * slideStep, maxOffset)
   );
-  const currentOffset = offsets[slideIndex] ?? 0;
+  const safeSlideIndex = Math.min(slideIndex, offsets.length - 1);
+  const currentOffset = offsets[safeSlideIndex] ?? 0;
 
   const handlePrev = () => {
     setSlideIndex((prev) => (prev <= 0 ? offsets.length - 1 : prev - 1));
@@ -377,11 +394,11 @@ function ServicesShowcaseSection() {
 
         <Link
           href="/services"
-          className="group/btn relative inline-flex items-center justify-center overflow-hidden rounded-[6px] bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-transform duration-200 ease-out hover:-translate-y-0.5"
+          className="group/btn relative inline-flex items-center justify-center overflow-hidden rounded-[6px] bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-transform duration-200 ease-out hover:-translate-y-0.5 active:-translate-y-0.5"
         >
           <span
             aria-hidden="true"
-            className="absolute inset-0 -translate-x-full bg-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0"
+            className="absolute inset-0 -translate-x-full bg-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0 group-active/btn:translate-x-0"
           />
           <span className="relative z-10">View all services</span>
         </Link>
@@ -393,7 +410,7 @@ function ServicesShowcaseSection() {
           type="button"
           onClick={handlePrev}
           aria-label="Previous services"
-          className="absolute top-1/2 -left-5 z-30 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-sm transition-colors duration-200 hover:border-[#A75D20] hover:bg-[#A75D20] hover:text-white"
+          className="absolute top-1/2 left-2 z-30 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-sm transition-colors duration-200 hover:border-[#A75D20] hover:bg-[#A75D20] hover:text-white active:border-[#A75D20] active:bg-[#A75D20] active:text-white sm:-left-5"
         >
           <svg
             width="16"
@@ -413,7 +430,7 @@ function ServicesShowcaseSection() {
           type="button"
           onClick={handleNext}
           aria-label="Next services"
-          className="absolute top-1/2 -right-5 z-30 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-sm transition-colors duration-200 hover:border-[#A75D20] hover:bg-[#A75D20] hover:text-white"
+          className="absolute top-1/2 right-2 z-30 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-sm transition-colors duration-200 hover:border-[#A75D20] hover:bg-[#A75D20] hover:text-white active:border-[#A75D20] active:bg-[#A75D20] active:text-white sm:-right-5"
         >
           <svg
             width="16"
@@ -444,9 +461,13 @@ function ServicesShowcaseSection() {
                   key={service.id}
                   onMouseEnter={() => setActiveId(service.id)}
                   onMouseLeave={() => setActiveId(null)}
-                  onClick={() => setActiveId(service.id)}
+                  onClick={() =>
+                    setActiveId((prev) =>
+                      prev === service.id ? null : service.id
+                    )
+                  }
                   className={`group relative flex min-h-[340px] w-full shrink-0 cursor-pointer flex-col overflow-hidden bg-[#FFFFFF] opacity-100 transition-all duration-300 ease-out sm:w-1/2 sm:min-h-[360px] lg:w-1/4 ${
-                    index !== 0 ? "border-l border-[#F0D4BB]" : ""
+                    index !== 0 ? "sm:border-l sm:border-[#F0D4BB]" : ""
                   } ${
                     isActive
                       ? "z-20 bg-[#FFFFFF] shadow-[0_18px_48px_rgba(42,26,16,0.16)]"
@@ -482,7 +503,8 @@ function ServicesShowcaseSection() {
                           <Link
                             key={tag.label}
                             href={tag.href}
-                            className="inline-flex items-center rounded-full bg-[#A75D20] px-2.5 py-1 text-[11.5px] font-semibold text-white shadow-[0_4px_12px_rgba(167,93,32,0.22)] transition-colors duration-200 hover:bg-[#E7A16D]"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center rounded-full bg-[#A75D20] px-2.5 py-1 text-[11.5px] font-semibold text-white shadow-[0_4px_12px_rgba(167,93,32,0.22)] transition-colors duration-200 hover:bg-[#E7A16D] active:bg-[#E7A16D]"
                           >
                             {tag.label}
                           </Link>
@@ -506,9 +528,9 @@ function ServicesShowcaseSection() {
             onClick={() => setSlideIndex(idx)}
             aria-label={`Go to services slide ${idx + 1}`}
             className={`h-2.5 rounded-full transition-all duration-200 ${
-              slideIndex === idx
+              safeSlideIndex === idx
                 ? "w-7 bg-[#A75D20]"
-                : "w-2.5 bg-[#F0D4BB] hover:bg-[#E7A16D]"
+                : "w-2.5 bg-[#F0D4BB] hover:bg-[#E7A16D] active:bg-[#E7A16D]"
             }`}
           />
         ))}
@@ -581,7 +603,7 @@ function ProductShowcaseRow({
               <Link
                 key={cap}
                 href={item.href}
-                className="inline-flex items-center rounded-full bg-[#A75D20] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(167,93,32,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D]"
+                className="inline-flex items-center rounded-full bg-[#A75D20] px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(167,93,32,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D] active:-translate-y-0.5 active:bg-[#E7A16D]"
               >
                 {cap}
               </Link>
@@ -596,11 +618,11 @@ function ProductShowcaseRow({
         <div className="mt-5">
           <Link
             href={item.href}
-            className="group/btn relative inline-flex items-center gap-2.5 overflow-hidden rounded-[6px] bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-transform duration-200 ease-out hover:-translate-y-0.5"
+            className="group/btn relative inline-flex items-center gap-2.5 overflow-hidden rounded-[6px] bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-transform duration-200 ease-out hover:-translate-y-0.5 active:-translate-y-0.5"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-0 -translate-x-full bg-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0"
+              className="absolute inset-0 -translate-x-full bg-[#E7A16D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0 group-active/btn:translate-x-0"
             />
             <span className="relative z-10">Learn more</span>
             <svg
@@ -610,7 +632,7 @@ function ProductShowcaseRow({
               fill="none"
               stroke="currentColor"
               strokeWidth="2.2"
-              className="relative z-10 transition-transform duration-300 group-hover/btn:translate-x-1"
+              className="relative z-10 transition-transform duration-300 group-hover/btn:translate-x-1 group-active/btn:translate-x-1"
             >
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
@@ -1111,7 +1133,7 @@ export default function HomeClient({
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="#showcase-erp"
-                className="inline-flex items-center gap-2 rounded-[8px] bg-[#A75D20] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D]"
+                className="inline-flex items-center gap-2 rounded-[8px] bg-[#A75D20] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D] active:-translate-y-0.5 active:bg-[#E7A16D]"
               >
                 <span>Explore Enterprise Suite</span>
                 <svg
@@ -1130,7 +1152,7 @@ export default function HomeClient({
 
               <a
                 href="#showcase-crm"
-                className="inline-flex items-center gap-2 rounded-[8px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[15px] font-semibold text-[#0B0A08] shadow-[0_4px_14px_rgba(11,10,8,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A75D20]"
+                className="inline-flex items-center gap-2 rounded-[8px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[15px] font-semibold text-[#0B0A08] shadow-[0_4px_14px_rgba(11,10,8,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A75D20] active:-translate-y-0.5 active:border-[#A75D20]"
               >
                 <svg
                   width="13"
@@ -1159,11 +1181,11 @@ export default function HomeClient({
                     <Link
                       key={product.id}
                       href={product.href}
-                      className="group relative flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#F0D4BB] border-t-[3px] border-t-[#E7A16D] bg-[#FFFFFF] p-4 shadow-[0_6px_20px_rgba(11,10,8,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-[#E7A16D] hover:shadow-[0_12px_28px_rgba(167,93,32,0.2)]"
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#F0D4BB] border-t-[3px] border-t-[#E7A16D] bg-[#FFFFFF] p-4 shadow-[0_6px_20px_rgba(11,10,8,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-[#E7A16D] hover:shadow-[0_12px_28px_rgba(167,93,32,0.2)] active:-translate-y-1 active:border-[#E7A16D] active:shadow-[0_12px_28px_rgba(167,93,32,0.2)]"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <span className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#A75D20] text-white shadow-sm transition-colors duration-200 group-hover:bg-[#E7A16D]">
+                          <span className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#A75D20] text-white shadow-sm transition-colors duration-200 group-hover:bg-[#E7A16D] group-active:bg-[#E7A16D]">
                             {meta.icon}
                           </span>
                           <span className="inline-flex items-center font-mono text-[10.5px] font-bold text-[#A75D20]">
@@ -1176,7 +1198,7 @@ export default function HomeClient({
                               strokeWidth="2.2"
                               strokeLinecap="round"
                               strokeLinejoin="round"
-                              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5"
                             >
                               <path d="M7 17L17 7M9 7h8v8" />
                             </svg>

@@ -144,7 +144,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "High Retention",
       "Multi-Aspect Ratios",
     ],
-    imageSrc: "/services/creative-design-studio/scroll-stoppers.webp",
+    imageSrc: "/services/creative-design-studio/7.webp",
     imageAlt: "High-impact scroll stopper ad creative",
   },
   {
@@ -159,7 +159,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "SaaS Product Demos",
       "Workflow Visualization",
     ],
-    imageSrc: "/services/creative-design-studio/explanatory-videos.webp",
+    imageSrc: "/services/creative-design-studio/8.webp",
     imageAlt: "B2B product explanatory video production",
   },
   {
@@ -174,7 +174,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "Stylized Environments",
       "Story Sequences",
     ],
-    imageSrc: "/services/creative-design-studio/animes.webp",
+    imageSrc: "/services/creative-design-studio/9.webp",
     imageAlt: "Anime-inspired character art and animated sequence",
   },
   {
@@ -189,7 +189,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "AR/VR Ready",
       "Custom Styling",
     ],
-    imageSrc: "/services/creative-design-studio/metaverse-characters.webp",
+    imageSrc: "/services/creative-design-studio/10.webp",
     imageAlt: "Custom 3D metaverse character design",
   },
   {
@@ -204,7 +204,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "Lighting & Framing",
       "Color Grading",
     ],
-    imageSrc: "/services/creative-design-studio/photography-videography.webp",
+    imageSrc: "/services/creative-design-studio/11.webp",
     imageAlt: "Commercial photography and videography production",
   },
 ];

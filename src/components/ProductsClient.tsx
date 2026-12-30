@@ -339,7 +339,7 @@ function FlagshipBentoCard({
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       style={{ animationDelay: `${index * 80}ms` }}
-      className={`prod-card-enter group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F0D4BB]/20 bg-[#2A1A10] p-6 text-white shadow-[0_20px_50px_rgba(42,26,16,0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#E7A16D]/80 hover:shadow-[0_30px_64px_rgba(42,26,16,0.3)] sm:p-7 ${
+      className={`prod-card-enter group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F0D4BB]/20 bg-[#2A1A10] p-6 text-white shadow-[0_20px_50px_rgba(42,26,16,0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#E7A16D]/80 hover:shadow-[0_30px_64px_rgba(42,26,16,0.3)] active:-translate-y-1 active:border-[#E7A16D]/80 active:shadow-[0_30px_64px_rgba(42,26,16,0.3)] sm:p-7 ${
         isWide ? "md:col-span-2" : "md:col-span-1"
       }`}
     >
@@ -356,7 +356,7 @@ function FlagshipBentoCard({
       {/* AMBIENT INDEX WATERMARK */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-3 -bottom-6 font-mono text-[108px] font-black leading-none text-white/[0.03] transition-transform duration-500 group-hover:scale-110 group-hover:text-[#E7A16D]/[0.08]"
+        className="pointer-events-none absolute -right-3 -bottom-6 font-mono text-[108px] font-black leading-none text-white/[0.03] transition-transform duration-500 group-hover:scale-110 group-hover:text-[#E7A16D]/[0.08] group-active:scale-110 group-active:text-[#E7A16D]/[0.08]"
       >
         {String(index + 1).padStart(2, "0")}
       </span>
@@ -365,7 +365,7 @@ function FlagshipBentoCard({
         <div className="flex items-start justify-between gap-5">
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 group-active:scale-110 group-active:rotate-6">
                 <ProductIcon id={product.id} />
               </span>
               <span className="rounded-full border border-[#E7A16D]/40 bg-[#E7A16D]/15 px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#E7A16D] uppercase">
@@ -380,7 +380,7 @@ function FlagshipBentoCard({
               </span>
             </div>
 
-            <h3 className="products-heading-font mt-5 text-[24px] leading-[1.2] text-white transition-colors group-hover:text-[#E7A16D] sm:text-[26px]">
+            <h3 className="products-heading-font mt-5 text-[24px] leading-[1.2] text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D] sm:text-[26px]">
               {product.name}
             </h3>
 
@@ -407,14 +407,14 @@ function FlagshipBentoCard({
           <div className="flex items-center gap-2.5">
             <Link
               href={product.quoteHref}
-              className="rounded-full bg-[#A75D20] px-5 py-2 text-[13px] font-bold text-white shadow-[0_8px_20px_rgba(167,93,32,0.3)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D]"
+              className="rounded-full bg-[#A75D20] px-5 py-2 text-[13px] font-bold text-white shadow-[0_8px_20px_rgba(167,93,32,0.3)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D] active:scale-[1.03] active:bg-[#E7A16D]"
             >
               Get a Quote
             </Link>
             <button
               type="button"
               onClick={() => onPreview(product)}
-              className="cursor-pointer rounded-full border border-white/20 bg-white/8 px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:border-[#E7A16D]/60 hover:bg-white/15"
+              className="cursor-pointer rounded-full border border-white/20 bg-white/8 px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:border-[#E7A16D]/60 hover:bg-white/15 active:border-[#E7A16D]/60 active:bg-white/15"
             >
               Quick Preview
             </button>
@@ -422,7 +422,7 @@ function FlagshipBentoCard({
 
           <Link
             href={product.detailsHref}
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/90 transition-colors hover:text-[#E7A16D]"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/90 transition-colors hover:text-[#E7A16D] active:text-[#E7A16D]"
           >
             <span>Explore Platform</span>
             <svg
@@ -432,7 +432,7 @@ function FlagshipBentoCard({
               fill="none"
               stroke="currentColor"
               strokeWidth="2.4"
-              className="transition-transform duration-200 group-hover:translate-x-1"
+              className="transition-transform duration-200 group-hover:translate-x-1 group-active:translate-x-1"
             >
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
@@ -594,12 +594,12 @@ export default function ProductsClient({
         />
 
         <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center text-center">
-          <h1 className="products-heading-font mt-6 max-w-none text-[48px] leading-[1.08] tracking-[-0.025em] text-[#FFFFFF] sm:whitespace-nowrap sm:text-[64px] xl:text-[74px]">
+          <h1 className="products-heading-font mt-6 max-w-none text-[36px] leading-[1.1] tracking-[-0.025em] text-[#FFFFFF] sm:whitespace-nowrap sm:text-[64px] xl:text-[74px]">
             Engineered to Run{" "}
             <span className="text-[#E7A16D]">Every Layer</span>
           </h1>
 
-          <p className="mt-4 max-w-[740px] text-[19.5px] leading-[1.65] text-[#F5F2ED]/85 sm:text-[22px]">
+          <p className="mt-4 max-w-[740px] text-[17px] leading-[1.6] text-[#F5F2ED]/85 sm:text-[22px] sm:leading-[1.65]">
             Explore our flagship enterprise platforms ERP, CRM, AI Auditor, and
             AI Content Detector plus specialized tools built for HR, finance,
             marketing, sales, and education.
@@ -632,7 +632,7 @@ export default function ProductsClient({
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="mr-1 shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold text-white/80 hover:text-[#E7A16D]"
+                  className="mr-1 shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold text-white/80 hover:text-[#E7A16D] active:text-[#E7A16D]"
                 >
                   Clear
                 </button>
@@ -643,14 +643,14 @@ export default function ProductsClient({
       </section>
 
       {/* KINETIC PRODUCT TICKER */}
-     <div className="prod-marquee-wrap relative z-20 -mt-6 overflow-hidden border-y border-[#F0D4BB]/25 bg-[#A75D20] py-3 text-white shadow-[0_12px_28px_rgba(42,26,16,0.18)]">
+      <div className="prod-marquee-wrap relative z-20 -mt-6 overflow-hidden border-y border-[#F0D4BB]/25 bg-[#A75D20] py-3 text-white shadow-[0_12px_28px_rgba(42,26,16,0.18)]">
         <div className="prod-marquee-track flex w-max items-center gap-8">
           {tickerItems.map((item, i) => (
             <button
               key={`${item.id}-${i}`}
               type="button"
               onClick={() => setPreviewProduct(item)}
-              className="flex shrink-0 cursor-pointer items-center gap-2.5 text-[16px] font-semibold tracking-wide text-white/90 transition-colors hover:text-[#F0D4BB]"
+              className="flex shrink-0 cursor-pointer items-center gap-2.5 text-[16px] font-semibold tracking-wide text-white/90 transition-colors hover:text-[#F0D4BB] active:text-[#F0D4BB]"
             >
               <span className="font-mono text-[13.5px] text-[#F0D4BB]">
                 {item.code}
@@ -676,7 +676,7 @@ export default function ProductsClient({
                 className={`flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[13.5px] font-semibold transition-all duration-200 ${
                   active
                     ? "border-[#2A1A10] bg-[#2A1A10] text-white shadow-[0_8px_20px_rgba(42,26,16,0.2)]"
-                    : "border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08]/80 hover:border-[#E7A16D] hover:text-[#0B0A08]"
+                    : "border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08]/80 hover:border-[#E7A16D] hover:text-[#0B0A08] active:border-[#E7A16D] active:text-[#0B0A08]"
                 }`}
               >
                 <span>{category}</span>
@@ -783,7 +783,7 @@ export default function ProductsClient({
                   setSelectedCategory("All");
                   setSearchQuery("");
                 }}
-                className="mt-6 cursor-pointer rounded-full bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#E7A16D]"
+                className="mt-6 cursor-pointer rounded-full bg-[#A75D20] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D]"
               >
                 Reset filters
               </button>
@@ -812,13 +812,13 @@ export default function ProductsClient({
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/contact"
-                className="rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-7 py-3.5 text-[14.5px] font-semibold text-[#0B0A08] shadow-[0_4px_14px_rgba(11,10,8,0.05)] transition-all hover:-translate-y-0.5 hover:border-[#A75D20]"
+                className="rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-7 py-3.5 text-[14.5px] font-semibold text-[#0B0A08] shadow-[0_4px_14px_rgba(11,10,8,0.05)] transition-all hover:-translate-y-0.5 hover:border-[#A75D20] active:-translate-y-0.5 active:border-[#A75D20]"
               >
                 Contact us
               </Link>
               <Link
                 href="/try-free"
-                className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D]"
+                className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D] active:scale-[1.03] active:bg-[#E7A16D]"
               >
                 Schedule a demo
               </Link>
@@ -855,7 +855,7 @@ export default function ProductsClient({
                 <button
                   type="button"
                   onClick={() => setPreviewProduct(null)}
-                  className="cursor-pointer rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-white/80 hover:border-[#E7A16D] hover:text-[#E7A16D]"
+                  className="cursor-pointer rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-white/80 hover:border-[#E7A16D] hover:text-[#E7A16D] active:border-[#E7A16D] active:text-[#E7A16D]"
                 >
                   Close ✕
                 </button>
@@ -890,13 +890,13 @@ export default function ProductsClient({
             <div className="flex flex-col gap-3 border-t border-white/12 pt-5">
               <Link
                 href={previewProduct.detailsHref}
-                className="flex w-full items-center justify-center rounded-full bg-[#A75D20] px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-[#E7A16D]"
+                className="flex w-full items-center justify-center rounded-full bg-[#A75D20] px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D]"
               >
                 Open Full Product Page →
               </Link>
               <Link
                 href={previewProduct.quoteHref}
-                className="flex w-full items-center justify-center rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[14px] font-semibold text-[#0B0A08] transition-colors hover:border-[#A75D20]"
+                className="flex w-full items-center justify-center rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[14px] font-semibold text-[#0B0A08] transition-colors hover:border-[#A75D20] active:border-[#A75D20]"
               >
                 Request Custom Quote
               </Link>

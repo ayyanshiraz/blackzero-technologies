@@ -130,7 +130,7 @@ function CrmMatrixCellContent({
     return (
       <Link
         href="/try-free?inquiry=crm-addon"
-        className="inline-flex items-center gap-1 rounded-full border border-[#E7A16D]/45 bg-[#E7A16D]/12 px-3 py-1 text-[12px] font-semibold text-[#A75D20] transition-colors hover:bg-[#A75D20] hover:text-white"
+        className="inline-flex items-center gap-1 rounded-full border border-[#E7A16D]/45 bg-[#E7A16D]/12 px-3 py-1 text-[12px] font-semibold text-[#A75D20] transition-colors hover:bg-[#A75D20] hover:text-white active:bg-[#A75D20] active:text-white"
       >
         <span>Optional</span>
       </Link>
@@ -174,7 +174,7 @@ export default function CrmClient() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -196,22 +196,34 @@ export default function CrmClient() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          setIsVideoSectionVisible(entry.isIntersecting);
+          if (entry.isIntersecting) {
+            setIsVideoSectionVisible(true);
+          }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  function handleGrowthPointerMove(e: React.MouseEvent<HTMLElement>) {
+  function updateGrowthPointer(clientX: number, clientY: number) {
     const el = growthStageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    const nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
     setCtaPointer({ x: nx, y: ny });
+  }
+
+  function handleGrowthPointerMove(e: React.MouseEvent<HTMLElement>) {
+    updateGrowthPointer(e.clientX, e.clientY);
+  }
+
+  function handleGrowthTouchMove(e: React.TouchEvent<HTMLElement>) {
+    if (e.touches.length > 0) {
+      updateGrowthPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }
   }
 
   const crmPricingTiers = [
@@ -420,7 +432,7 @@ export default function CrmClient() {
       `}</style>
 
       {/* CRM HERO SECTION (MATCHING HOMEPAGE & ERP HERO LAYOUT & VISUAL STYLE) */}
-      <section className="relative flex min-h-screen flex-col items-center justify-start overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F5F2ED] to-[#FFFFFF] pt-4 pb-24 sm:pt-6 sm:pb-32">
+      <section className="relative flex flex-col items-center justify-start overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F5F2ED] to-[#FFFFFF] pt-4 pb-12 sm:min-h-screen sm:pt-6 sm:pb-32">
         {/* Left Architectural Grid Overlay */}
         <div
           aria-hidden="true"
@@ -462,13 +474,13 @@ export default function CrmClient() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/try-free"
-              className="rounded-[7px] bg-[#A75D20] px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_rgba(167,93,32,0.3)] transition-all hover:bg-[#E7A16D]"
+              className="rounded-[7px] bg-[#A75D20] px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_rgba(167,93,32,0.3)] transition-all hover:bg-[#E7A16D] active:bg-[#E7A16D]"
             >
               Launch free workspace
             </Link>
             <Link
               href="/contact"
-              className="rounded-[7px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[13.5px] font-semibold text-[#0B0A08] shadow-sm transition-all hover:border-[#A75D20] hover:bg-[#F5F2ED]"
+              className="rounded-[7px] border border-[#F0D4BB] bg-[#FFFFFF] px-6 py-3 text-[13.5px] font-semibold text-[#0B0A08] shadow-sm transition-all hover:border-[#A75D20] hover:bg-[#F5F2ED] active:border-[#A75D20] active:bg-[#F5F2ED]"
             >
               Book a consultation
             </Link>
@@ -476,7 +488,7 @@ export default function CrmClient() {
         </div>
 
         {/* CRM Dashboard Stage */}
-        <div className="relative z-10 mx-auto mt-14 w-full max-w-[1280px] px-4 sm:mt-16 sm:px-8">
+        <div className="relative z-10 mx-auto mt-14 w-full max-w-[1280px] px-10 sm:mt-16 sm:px-8">
           {/* Ambient Peach & Burnt Orange Glow Spots Behind Dashboard Image */}
           <div
             aria-hidden="true"
@@ -495,18 +507,20 @@ export default function CrmClient() {
             className="pointer-events-none absolute -bottom-8 right-[12%] z-0 h-[300px] w-[420px] rounded-full bg-[#E7A16D]/[0.22] blur-[95px]"
           />
 
-          {/* Left & Right Glowing Circuit Board Trace Lines Centered Vertically on Dashboard */}
+          {/* Left & Right Glowing Circuit Board Trace Lines Centered Vertically on Dashboard (Desktop & Mobile) */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 520"
+            preserveAspectRatio="none"
             fill="none"
-            className="pointer-events-none absolute top-1/2 left-1/2 z-0 w-screen max-w-none -translate-x-1/2 -translate-y-1/2 opacity-90"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[110%] w-screen max-w-none -translate-x-1/2 -translate-y-1/2 opacity-90 sm:h-auto"
           >
             {/* Left Circuit Traces */}
             <path
               d="M0 190 H 115 L 160 155 H 275"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="115" cy="190" r="3" fill="#E7A16D" />
             <circle cx="275" cy="155" r="4" fill="#FFFFFF" stroke="#E7A16D" strokeWidth="1.8" />
@@ -515,6 +529,7 @@ export default function CrmClient() {
               d="M0 245 H 130 L 180 205 H 295"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="130" cy="245" r="3" fill="#E7A16D" />
             <circle cx="295" cy="205" r="4" fill="#FFFFFF" stroke="#E7A16D" strokeWidth="1.8" />
@@ -523,6 +538,7 @@ export default function CrmClient() {
               d="M0 305 H 95 L 145 265 H 265"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="265" cy="265" r="3.5" fill="#A75D20" />
 
@@ -530,6 +546,7 @@ export default function CrmClient() {
               d="M0 355 H 120 L 165 320 H 250"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="120" cy="355" r="3" fill="#A75D20" />
 
@@ -538,6 +555,7 @@ export default function CrmClient() {
               d="M1440 165 H 1320 L 1275 200 H 1155"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="1320" cy="165" r="3" fill="#E7A16D" />
             <circle cx="1155" cy="200" r="4" fill="#FFFFFF" stroke="#E7A16D" strokeWidth="1.8" />
@@ -546,6 +564,7 @@ export default function CrmClient() {
               d="M1440 220 H 1300 L 1250 260 H 1135"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="1300" cy="220" r="3" fill="#E7A16D" />
             <circle cx="1135" cy="260" r="4" fill="#FFFFFF" stroke="#E7A16D" strokeWidth="1.8" />
@@ -554,6 +573,7 @@ export default function CrmClient() {
               d="M1440 280 H 1335 L 1285 320 H 1175"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="1175" cy="320" r="3.5" fill="#A75D20" />
 
@@ -561,6 +581,7 @@ export default function CrmClient() {
               d="M1440 330 H 1315 L 1270 365 H 1190"
               stroke="#D6B69C"
               strokeWidth="1.6"
+              vectorEffect="non-scaling-stroke"
             />
             <circle cx="1315" cy="330" r="3" fill="#A75D20" />
           </svg>
@@ -581,7 +602,7 @@ export default function CrmClient() {
       <section
         id="crm-suites"
         ref={suitesSectionRef}
-        className="relative -mt-12 overflow-hidden bg-[#FFFFFF] pt-0 pb-16 text-[#0B0A08] sm:-mt-16 sm:pt-0 sm:pb-24"
+        className="relative mt-0 overflow-hidden bg-[#FFFFFF] pt-10 pb-16 text-[#0B0A08] sm:-mt-16 sm:pt-0 sm:pb-24"
       >
         <div className="mx-auto max-w-[1320px] px-3 sm:px-5">
           {/* Section Heading */}
@@ -608,9 +629,9 @@ export default function CrmClient() {
             }`}
           >
             {/* 1. Lead Capture */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
                   </svg>
@@ -619,14 +640,14 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div className="pb-5">
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Lead Capture</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Lead Capture</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Web Forms &amp; Ads
                     <br />
                     Auto Routing
                   </p>
                 </div>
-                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px]">
+                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px] group-active:translate-y-[-2px]">
                   <circle cx="38" cy="14" r="4" fill="#F0D4BB" />
                   <circle cx="66" cy="10" r="4.5" fill="#E7A16D" />
                   <circle cx="94" cy="14" r="4" fill="#A75D20" />
@@ -642,9 +663,9 @@ export default function CrmClient() {
             </div>
 
             {/* 2. Deal Pipeline */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="4" width="5" height="16" rx="1" />
                     <rect x="10" y="4" width="5" height="11" rx="1" />
@@ -655,14 +676,14 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div className="pb-5">
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Deal Pipeline</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Deal Pipeline</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Visual Kanban
                     <br />
                     Stage Tracking
                   </p>
                 </div>
-                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px]">
+                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px] group-active:translate-y-[-2px]">
                   <path
                     d="M4 92V10C4 6.68629 6.68629 4 10 4H122C125.314 4 128 6.68629 128 10V92"
                     fill="#3a2417"
@@ -692,9 +713,9 @@ export default function CrmClient() {
             </div>
 
             {/* 3. Inbox */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 pb-0 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                   </svg>
@@ -703,14 +724,14 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div className="pb-5">
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Inbox</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Inbox</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Omnichannel Sync
                     <br />
                     Shared Threads
                   </p>
                 </div>
-                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px]">
+                <svg width="132" height="92" viewBox="0 0 132 92" fill="none" className="shrink-0 transition-transform duration-300 group-hover:translate-y-[-2px] group-active:translate-y-[-2px]">
                   <path
                     d="M4 92V10C4 6.68629 6.68629 4 10 4H122C125.314 4 128 6.68629 128 10V92"
                     fill="#3a2417"
@@ -740,9 +761,9 @@ export default function CrmClient() {
             }`}
           >
             {/* 4. Follow-Ups */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                   </svg>
@@ -751,7 +772,7 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Follow-Ups</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Follow-Ups</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Automated Cadences
                     <br />
@@ -773,9 +794,9 @@ export default function CrmClient() {
             </div>
 
             {/* 5. Forecasting (Wide 2-Column Featured Bento Card) */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] md:col-span-2">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)] md:col-span-2">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                   </svg>
@@ -784,7 +805,7 @@ export default function CrmClient() {
 
               <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="shrink-0">
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Forecasting</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Forecasting</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Revenue Predictions
                     <br />
@@ -872,9 +893,9 @@ export default function CrmClient() {
             }`}
           >
             {/* 6. Accounts */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M3 21h18M5 21V7l7-4 7 4v14" />
                   </svg>
@@ -883,7 +904,7 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Accounts</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Accounts</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     360° Profiles
                     <br />
@@ -910,9 +931,9 @@ export default function CrmClient() {
             </div>
 
             {/* 7. Activities */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
@@ -922,7 +943,7 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Activities</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Activities</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Call Logs &amp; Tasks
                     <br />
@@ -947,9 +968,9 @@ export default function CrmClient() {
             </div>
 
             {/* 8. Quotes */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <polyline points="14 2 14 8 20 8" />
@@ -959,14 +980,14 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Quotes</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Quotes</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     2-Click Proposals
                     <br />
                     Instant Approvals
                   </p>
                 </div>
-                <svg width="96" height="68" viewBox="0 0 96 68" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg width="96" height="68" viewBox="0 0 96 68" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-105">
                   <rect x="10" y="6" width="64" height="56" rx="5" fill="#3a2417" stroke="#8E6C56" strokeWidth="1.4" />
                   <rect x="10" y="6" width="64" height="12" rx="5" fill="#4A2F1F" />
                   <rect x="18" y="10.5" width="22" height="3" rx="1.5" fill="#F0D4BB" />
@@ -989,9 +1010,9 @@ export default function CrmClient() {
             }`}
           >
             {/* 9. Campaigns */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M3 11l18-5v12L3 14v-3z" />
                   </svg>
@@ -1000,14 +1021,14 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Campaigns</h3>
+                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Campaigns</h3>
                   <p className="mt-1 text-[11.5px] leading-[1.45] text-[#F5F2ED]/75">
                     Email Sequences
                     <br />
                     Attribution
                   </p>
                 </div>
-                <svg width="68" height="62" viewBox="0 0 68 62" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg width="68" height="62" viewBox="0 0 68 62" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-105">
                   <path d="M12 26 L 38 14 V 44 L 12 34 Z" fill="#4A2F1F" stroke="#F0D4BB" strokeWidth="1.6" strokeLinejoin="round" />
                   <rect x="6" y="26" width="6" height="8" rx="2" fill="#A75D20" />
                   <path d="M16 35 L 20 48 H 14 L 11 35" fill="#6E4730" />
@@ -1019,9 +1040,9 @@ export default function CrmClient() {
             </div>
 
             {/* 10. Renewals */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
                     <path d="M21 3v5h-5" />
@@ -1031,7 +1052,7 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Renewals</h3>
+                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Renewals</h3>
                   <p className="mt-1 text-[11.5px] leading-[1.45] text-[#F5F2ED]/75">
                     Subscriptions
                     <br />
@@ -1070,9 +1091,9 @@ export default function CrmClient() {
             </div>
 
             {/* 11. Contracts */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                     <path d="M12 20h9" />
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
@@ -1082,7 +1103,7 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Contracts</h3>
+                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Contracts</h3>
                   <p className="mt-1 text-[11.5px] leading-[1.45] text-[#F5F2ED]/75">
                     E-Signatures
                     <br />
@@ -1104,9 +1125,9 @@ export default function CrmClient() {
             </div>
 
             {/* 12. Territories */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -1116,7 +1137,7 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Territories</h3>
+                  <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Territories</h3>
                   <p className="mt-1 text-[11.5px] leading-[1.45] text-[#F5F2ED]/75">
                     Region Rules
                     <br />
@@ -1143,9 +1164,9 @@ export default function CrmClient() {
             }`}
           >
             {/* 13. AI Scoring */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                   </svg>
@@ -1154,7 +1175,7 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">AI Scoring</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">AI Scoring</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Intent Signals
                     <br />
@@ -1175,9 +1196,9 @@ export default function CrmClient() {
             </div>
 
             {/* 14. Meetings */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" />
                     <line x1="16" y1="2" x2="16" y2="6" />
@@ -1189,14 +1210,14 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Meetings</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Meetings</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Calendar Sync
                     <br />
                     Instant Booking
                   </p>
                 </div>
-                <svg width="72" height="66" viewBox="0 0 72 66" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg width="72" height="66" viewBox="0 0 72 66" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-105">
                   <rect x="10" y="12" width="52" height="46" rx="7" fill="#3a2417" stroke="#8E6C56" strokeWidth="1.4" />
                   <path d="M10 19C10 15.134 13.134 12 17 12H55C58.866 12 62 15.134 62 19V25H10V19Z" fill="#6E4730" />
                   <rect x="22" y="7" width="4" height="9" rx="2" fill="#F0D4BB" />
@@ -1212,9 +1233,9 @@ export default function CrmClient() {
             </div>
 
             {/* 15. Catalog */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#F0D4BB]/25 bg-[#2A1A10] p-5 text-white shadow-[0_14px_32px_rgba(42,26,16,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#E7A16D]/75 hover:shadow-[0_22px_44px_rgba(42,26,16,0.28)] active:-translate-y-1.5 active:border-[#E7A16D]/75 active:shadow-[0_22px_44px_rgba(42,26,16,0.28)]">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#3a2417] text-[#E7A16D] transition-transform duration-300 group-hover:scale-110 group-active:scale-110">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="3" width="7" height="7" rx="1" />
                     <rect x="14" y="3" width="7" height="7" rx="1" />
@@ -1226,14 +1247,14 @@ export default function CrmClient() {
 
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">Catalog</h3>
+                  <h3 className="text-[16.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D]">Catalog</h3>
                   <p className="mt-1 text-[12px] leading-[1.45] text-[#F5F2ED]/75">
                     Price Books
                     <br />
                     Bundles &amp; SKUs
                   </p>
                 </div>
-                <svg width="88" height="64" viewBox="0 0 88 64" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg width="88" height="64" viewBox="0 0 88 64" fill="none" className="shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-105">
                   <rect x="10" y="6" width="30" height="24" rx="5" fill="#4A2F1F" stroke="#F0D4BB" strokeWidth="1.2" />
                   <rect x="16" y="12" width="12" height="3" rx="1.5" fill="#D6B69C" />
                   <rect x="16" y="19" width="18" height="5" rx="2.5" fill="#F0D4BB" />
@@ -1329,7 +1350,7 @@ export default function CrmClient() {
                       ? "border-2 border-[#E7A16D] bg-[#2A1A10] text-white shadow-[0_24px_56px_rgba(42,26,16,0.28)]"
                       : isSelected
                         ? "border-2 border-[#2A1A10] bg-[#FFFFFF] text-[#0B0A08] shadow-[0_20px_46px_rgba(42,26,16,0.14)]"
-                        : "border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-[0_12px_32px_rgba(11,10,8,0.06)] hover:border-[#E7A16D]"
+                        : "border border-[#F0D4BB] bg-[#FFFFFF] text-[#0B0A08] shadow-[0_12px_32px_rgba(11,10,8,0.06)] hover:border-[#E7A16D] active:border-[#E7A16D]"
                   }`}
                 >
                   {isHeroDark && (
@@ -1384,8 +1405,8 @@ export default function CrmClient() {
                           href={tier.href}
                           className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[12px] font-bold tracking-[0.05em] uppercase ${
                             isHeroDark
-                              ? "bg-[#A75D20] text-white shadow-[0_8px_20px_rgba(167,93,32,0.38)] hover:bg-[#E7A16D]"
-                              : "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.28)] hover:bg-[#2A1A10]"
+                              ? "bg-[#A75D20] text-white shadow-[0_8px_20px_rgba(167,93,32,0.38)] hover:bg-[#E7A16D] active:bg-[#E7A16D]"
+                              : "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.28)] hover:bg-[#2A1A10] active:bg-[#2A1A10]"
                           }`}
                         >
                           <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-[#A75D20]">
@@ -1512,7 +1533,7 @@ export default function CrmClient() {
                   {CRM_FEATURE_MATRIX.map((row, idx) => (
                     <tr
                       key={row.feature}
-                      className={`transition-colors hover:bg-[#E7A16D]/[0.06] ${
+                      className={`transition-colors hover:bg-[#E7A16D]/[0.06] active:bg-[#E7A16D]/[0.06] ${
                         idx % 2 === 0 ? "bg-[#F5F2ED]/60" : "bg-[#FFFFFF]"
                       }`}
                     >
@@ -1525,7 +1546,7 @@ export default function CrmClient() {
                               className="group/tip relative inline-flex h-4 w-4 shrink-0 cursor-help items-center justify-center rounded-full bg-[#A75D20] text-[10px] font-bold text-white"
                             >
                               ?
-                              <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 hidden w-56 -translate-x-1/2 rounded-[8px] bg-[#2A1A10] px-3 py-2 text-center text-[11.5px] leading-[1.4] font-normal text-white shadow-[0_8px_20px_rgba(42,26,16,0.28)] group-hover/tip:block">
+                              <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 hidden w-56 -translate-x-1/2 rounded-[8px] bg-[#2A1A10] px-3 py-2 text-center text-[11.5px] leading-[1.4] font-normal text-white shadow-[0_8px_20px_rgba(42,26,16,0.28)] group-hover/tip:block group-active/tip:block">
                                 {row.infoTooltip}
                               </span>
                             </span>
@@ -1564,7 +1585,7 @@ export default function CrmClient() {
             {setupSteps.map((item) => (
               <div
                 key={item.step}
-                className="rounded-[16px] border border-[#F0D4BB] bg-[#FFFFFF] p-6 shadow-[0_12px_32px_rgba(11,10,8,0.06)] transition-all hover:border-[#E7A16D]"
+                className="rounded-[16px] border border-[#F0D4BB] bg-[#FFFFFF] p-6 shadow-[0_12px_32px_rgba(11,10,8,0.06)] transition-all hover:border-[#E7A16D] active:border-[#E7A16D]"
               >
                 <div className="font-mono text-[11px] font-bold tracking-wider text-[#A75D20]">
                   {item.step}
@@ -1587,8 +1608,8 @@ export default function CrmClient() {
         ref={videoSectionRef}
         className={`relative -mt-6 overflow-hidden bg-[#FFFFFF] pt-4 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] sm:-mt-10 sm:pt-6 ${
           isVideoSectionVisible
-            ? "translate-x-0 opacity-100"
-            : "translate-x-24 opacity-0"
+            ? "translate-x-0 translate-y-0 opacity-100"
+            : "translate-y-8 opacity-0 sm:translate-x-24 sm:translate-y-0"
         }`}
       >
         {/* Bottom Full-Width Solid Accent Band Behind Lower Half of Video */}
@@ -1613,14 +1634,14 @@ export default function CrmClient() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-6">
               <Link
                 href="/try-free"
-                className="inline-flex items-center justify-center rounded-full bg-[#A75D20] px-7 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.28)] transition-colors hover:bg-[#E7A16D]"
+                className="inline-flex items-center justify-center rounded-full bg-[#A75D20] px-7 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.28)] transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D]"
               >
                 Connect us
               </Link>
 
               <Link
                 href="/crm/modules"
-                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0B0A08] transition-colors hover:text-[#A75D20]"
+                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0B0A08] transition-colors hover:text-[#A75D20] active:text-[#A75D20]"
               >
                 <span>View more</span>
                 <svg
@@ -1632,7 +1653,7 @@ export default function CrmClient() {
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-active:translate-x-0.5"
                 >
                   <path d="M9 18l6-6-6-6" />
                 </svg>
@@ -1671,11 +1692,11 @@ export default function CrmClient() {
               <div
                 className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
                   isVideoPlaying
-                    ? "opacity-85 group-hover:opacity-100"
+                    ? "opacity-85 group-hover:opacity-100 group-active:opacity-100"
                     : "opacity-100"
                 }`}
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white shadow-[0_8px_28px_rgba(0,0,0,0.3)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-110">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white shadow-[0_8px_28px_rgba(0,0,0,0.3)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 group-active:scale-110">
                   {isVideoPlaying ? (
                     <svg
                       width="20"
@@ -1707,7 +1728,7 @@ export default function CrmClient() {
       {/* SECTION 4: AUTOMATED FOLLOW-UPS (STAY AHEAD) */}
       <section
         id="automation"
-       className="bg-[#FFFFFF] pt-10 pb-24 sm:pt-12 sm:pb-32"
+        className="bg-[#FFFFFF] pt-10 pb-24 sm:pt-12 sm:pb-32"
       >
         <style>{`
           @keyframes followUpDashFlow {
@@ -1758,7 +1779,7 @@ export default function CrmClient() {
           {/* Heading with hand-drawn peach highlight on "follow-up" */}
           <h2 className="crm-hero-marker mt-3 text-[34px] leading-[1.18] tracking-[0.02em] text-[#0B0A08] sm:text-[44px] lg:text-[50px]">
             <span>Stay Ahead Of Every </span>
-           <span className="relative isolate inline-block px-2">
+            <span className="relative isolate inline-block px-2">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 260 64"
@@ -1896,7 +1917,7 @@ export default function CrmClient() {
             {/* Day 1: Inbound Lead */}
             <div
               style={{ animationDelay: "0s" }}
-              className="fu-card-float absolute top-[12px] left-[2.5%] z-20 w-[210px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75"
+              className="fu-card-float absolute top-[12px] left-[2.5%] z-20 w-[210px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75 active:border-[#E7A16D]/75"
             >
               <div className="text-[13px] font-medium text-[#F5F2ED]/75">Day 1:</div>
               <div className="mt-1 text-[15px] font-bold text-white">
@@ -1907,7 +1928,7 @@ export default function CrmClient() {
             {/* Day 3: Call Scheduled */}
             <div
               style={{ animationDelay: "0.4s" }}
-              className="fu-card-float absolute top-[12px] left-[32%] z-20 w-[220px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75"
+              className="fu-card-float absolute top-[12px] left-[32%] z-20 w-[220px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75 active:border-[#E7A16D]/75"
             >
               <div className="text-[13px] font-medium text-[#F5F2ED]/75">Day 3:</div>
               <div className="mt-1 text-[15px] font-bold text-white">
@@ -1918,7 +1939,7 @@ export default function CrmClient() {
             {/* Day 6: Proposal Sent */}
             <div
               style={{ animationDelay: "0.8s" }}
-              className="fu-card-float absolute top-[12px] left-[60.5%] z-20 w-[220px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75"
+              className="fu-card-float absolute top-[12px] left-[60.5%] z-20 w-[220px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75 active:border-[#E7A16D]/75"
             >
               <div className="text-[13px] font-medium text-[#F5F2ED]/75">Day 6:</div>
               <div className="mt-1 text-[15px] font-bold text-white">
@@ -1930,7 +1951,7 @@ export default function CrmClient() {
             {/* Day 2: Automated Email Sequence */}
             <div
               style={{ animationDelay: "0.2s" }}
-              className="fu-card-float absolute bottom-[12px] left-[16%] z-20 w-[270px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75"
+              className="fu-card-float absolute bottom-[12px] left-[16%] z-20 w-[270px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75 active:border-[#E7A16D]/75"
             >
               <div className="text-[13px] font-medium text-[#F5F2ED]/75">Day 2:</div>
               <div className="mt-1 text-[15px] font-bold text-white">
@@ -1941,7 +1962,7 @@ export default function CrmClient() {
             {/* Day 5: Product Demo */}
             <div
               style={{ animationDelay: "0.6s" }}
-              className="fu-card-float absolute bottom-[12px] left-[45%] z-20 w-[214px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75"
+              className="fu-card-float absolute bottom-[12px] left-[45%] z-20 w-[214px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75 active:border-[#E7A16D]/75"
             >
               <div className="text-[13px] font-medium text-[#F5F2ED]/75">Day 5:</div>
               <div className="mt-1 text-[15px] font-bold text-white">
@@ -1952,7 +1973,7 @@ export default function CrmClient() {
             {/* Day 7: Contract Signed */}
             <div
               style={{ animationDelay: "1s" }}
-              className="fu-card-float absolute bottom-[12px] left-[78.5%] z-20 w-[220px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75"
+              className="fu-card-float absolute bottom-[12px] left-[78.5%] z-20 w-[220px] rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-5 py-4 text-center shadow-[0_12px_30px_rgba(42,26,16,0.18)] transition-colors duration-200 hover:border-[#E7A16D]/75 active:border-[#E7A16D]/75"
             >
               <div className="text-[13px] font-medium text-[#F5F2ED]/75">Day 7:</div>
               <div className="mt-1 text-[15px] font-bold text-white">
@@ -1974,7 +1995,7 @@ export default function CrmClient() {
               <div
                 key={item.day}
                 style={{ animationDelay: `${idx * 0.15}s` }}
-                className="fu-card-float flex items-center gap-3.5 rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-4 py-3.5 shadow-[0_8px_22px_rgba(42,26,16,0.18)]"
+                className="fu-card-float flex items-center gap-3.5 rounded-[12px] border border-[#F0D4BB]/25 bg-[#2A1A10] px-4 py-3.5 shadow-[0_8px_22px_rgba(42,26,16,0.18)] transition-colors duration-200 active:border-[#E7A16D]/75"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E7A16D]/25">
                   <span className="h-3 w-3 rounded-full bg-[#A75D20]" />
@@ -2099,6 +2120,12 @@ export default function CrmClient() {
           setCtaHovering(false);
           setCtaPointer({ x: 0, y: 0 });
         }}
+        onTouchStart={() => setCtaHovering(true)}
+        onTouchMove={handleGrowthTouchMove}
+        onTouchEnd={() => {
+          setCtaHovering(false);
+          setCtaPointer({ x: 0, y: 0 });
+        }}
         className="relative overflow-hidden bg-[#FFFFFF] pt-6 pb-24 text-center sm:pt-8 sm:pb-32"
       >
         {/* Kinetic Coordinate Crosshairs & Signal Ripples */}
@@ -2154,10 +2181,10 @@ export default function CrmClient() {
               style={{
                 transform: `translate3d(${(ctaPointer.x * -8).toFixed(1)}px, ${(ctaPointer.y * -5).toFixed(1)}px, 0)`,
               }}
-              className="group inline-flex items-center gap-2.5 rounded-[8px] bg-[#2A1A10] px-9 py-4 text-[18px] font-semibold text-white shadow-[0_10px_26px_rgba(42,26,16,0.22)] transition-all duration-200 hover:bg-[#A75D20]"
+              className="group inline-flex items-center gap-2.5 rounded-[8px] bg-[#2A1A10] px-9 py-4 text-[18px] font-semibold text-white shadow-[0_10px_26px_rgba(42,26,16,0.22)] transition-all duration-200 hover:bg-[#A75D20] active:bg-[#A75D20]"
             >
               <span>Launch free workspace</span>
-              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1 group-active:translate-x-1">
                 →
               </span>
             </Link>

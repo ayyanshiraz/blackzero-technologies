@@ -26,7 +26,7 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
       if (sentence.type === 'ai-generated') {
         return `<span style="background-color: #FEE2E2; color: #991B1B; border-bottom: 2px solid #DC2626; padding: 2px 5px; border-radius: 3px; font-weight: 500;">${escapeHtml(sentence.text)}</span>`;
       } else if (sentence.type === 'plagiarized') {
-        return `<span style="background-color: #DBEAFE; color: #1E40AF; border-bottom: 2px solid #2563EB; padding: 2px 5px; border-radius: 3px; font-weight: 500;">${escapeHtml(sentence.text)}</span>`;
+        return `<span style="background-color: #FDF3E7; color: #7C3E10; border-bottom: 2px solid #A75D20; padding: 2px 5px; border-radius: 3px; font-weight: 500;">${escapeHtml(sentence.text)}</span>`;
       } else {
         return escapeHtml(sentence.text);
       }
@@ -47,14 +47,14 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           margin: 0;
           padding: 36px 42px 44px 42px;
           background-color: #ffffff;
-          color: #161513;
+          color: #0B0A08;
         }
         .brand-banner {
-          background-color: #001845;
+          background-color: #2A1A10;
           color: #ffffff;
           padding: 28px 34px;
           border-radius: 14px;
-          border-bottom: 5px solid #ff4f00;
+          border-bottom: 5px solid #A75D20;
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -65,7 +65,7 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           font-weight: 700;
           letter-spacing: 2px;
           text-transform: uppercase;
-          color: #ff4f00;
+          color: #E7A16D;
           margin: 0 0 6px 0;
         }
         .brand-title {
@@ -77,13 +77,13 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
         }
         .brand-subtitle {
           font-size: 13px;
-          color: rgba(255, 255, 255, 0.78);
+          color: rgba(245, 242, 237, 0.82);
           margin: 0;
         }
         .meta-badge {
           text-align: right;
-          background-color: #001030;
-          border: 1px solid rgba(255, 255, 255, 0.14);
+          background-color: #1B100A;
+          border: 1px solid rgba(240, 212, 187, 0.2);
           padding: 12px 16px;
           border-radius: 10px;
         }
@@ -91,13 +91,13 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           font-size: 10px;
           text-transform: uppercase;
           letter-spacing: 1.2px;
-          color: rgba(255, 255, 255, 0.65);
+          color: rgba(245, 242, 237, 0.65);
           margin-bottom: 4px;
         }
         .meta-badge-value {
           font-size: 12.5px;
           font-weight: 700;
-          color: #F4EDE0;
+          color: #F0D4BB;
         }
         .stats-grid {
           display: grid;
@@ -107,18 +107,18 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
         }
         .stat-card {
           padding: 16px 18px;
-          background-color: #F8FAFC;
-          border: 1px solid #E2E8F0;
+          background-color: #F5F2ED;
+          border: 1px solid #F0D4BB;
           border-radius: 10px;
-          border-top: 4px solid #001845;
+          border-top: 4px solid #2A1A10;
         }
         .stat-card.ai {
           border-top-color: #DC2626;
           background-color: #FEF2F2;
         }
         .stat-card.plagiarism {
-          border-top-color: #2563EB;
-          background-color: #EFF6FF;
+          border-top-color: #A75D20;
+          background-color: #FDF3E7;
         }
         .stat-card.human {
           border-top-color: #10B981;
@@ -129,21 +129,21 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.8px;
-          color: #475569;
+          color: #5C4A3E;
           margin-bottom: 6px;
         }
         .stat-value {
           font-size: 28px;
           font-weight: 800;
-          color: #001845;
+          color: #2A1A10;
           line-height: 1.1;
         }
         .stat-card.ai .stat-value { color: #DC2626; }
-        .stat-card.plagiarism .stat-value { color: #2563EB; }
+        .stat-card.plagiarism .stat-value { color: #A75D20; }
         .stat-card.human .stat-value { color: #059669; }
         .progress-card {
-          background-color: #F8FAFC;
-          border: 1px solid #E2E8F0;
+          background-color: #F5F2ED;
+          border: 1px solid #F0D4BB;
           border-radius: 12px;
           padding: 20px 24px;
           margin-bottom: 24px;
@@ -157,7 +157,7 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
         .progress-label {
           font-size: 13px;
           font-weight: 700;
-          color: #1E293B;
+          color: #0B0A08;
           margin-bottom: 6px;
           display: flex;
           justify-content: space-between;
@@ -165,7 +165,7 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
         .progress-bar {
           width: 100%;
           height: 12px;
-          background-color: #E2E8F0;
+          background-color: #F0D4BB;
           border-radius: 999px;
           overflow: hidden;
         }
@@ -178,13 +178,13 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           justify-content: space-between;
           align-items: center;
           padding: 12px 18px;
-          background-color: #F4EDE0;
-          border: 1px solid rgba(0, 24, 69, 0.14);
+          background-color: #F5F2ED;
+          border: 1px solid #F0D4BB;
           border-radius: 10px;
           margin-bottom: 22px;
           font-size: 12.5px;
           font-weight: 600;
-          color: #001845;
+          color: #2A1A10;
         }
         .legend-items {
           display: flex;
@@ -204,7 +204,7 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           margin-bottom: 24px;
           padding: 22px 26px;
           background-color: #ffffff;
-          border: 1px solid #CBD5E1;
+          border: 1px solid #F0D4BB;
           border-radius: 12px;
         }
         .content-header {
@@ -212,23 +212,23 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           font-weight: 800;
           text-transform: uppercase;
           letter-spacing: 0.8px;
-          color: #001845;
+          color: #2A1A10;
           margin-bottom: 14px;
           padding-bottom: 10px;
-          border-bottom: 1px solid #E2E8F0;
+          border-bottom: 1px solid #F0D4BB;
         }
         .content-text {
           font-size: 13.5px;
           line-height: 1.85;
-          color: #1E293B;
+          color: #0B0A08;
           text-align: justify;
         }
         .breakdown-box {
           padding: 18px 22px;
           border-radius: 12px;
-          border: 1px solid #CBD5E1;
-          border-left: 5px solid #ff4f00;
-          background-color: #F8FAFC;
+          border: 1px solid #F0D4BB;
+          border-left: 5px solid #A75D20;
+          background-color: #F5F2ED;
           margin-bottom: 24px;
         }
         .breakdown-title {
@@ -236,26 +236,26 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           font-weight: 800;
           text-transform: uppercase;
           letter-spacing: 1px;
-          color: #001845;
+          color: #2A1A10;
           margin-bottom: 10px;
         }
         .breakdown-grid {
           display: flex;
           gap: 28px;
           font-size: 13.5px;
-          color: #334155;
+          color: #3A2A20;
         }
         .footer {
           padding: 18px 20px 26px 20px;
-          border-top: 2px solid #E2E8F0;
+          border-top: 2px solid #F0D4BB;
           text-align: center;
-          color: #64748B;
+          color: #6E5C50;
           font-size: 11.5px;
           line-height: 1.65;
         }
         .footer-brand {
           font-weight: 700;
-          color: #001845;
+          color: #2A1A10;
           margin-top: 4px;
         }
       </style>
@@ -306,10 +306,10 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
         <div class="progress-row">
           <div class="progress-label">
             <span>Copy-Pasted / Plagiarism Risk Score</span>
-            <span style="color: #2563EB;">${analysis.plagiarismPercentage}%</span>
+            <span style="color: #A75D20;">${analysis.plagiarismPercentage}%</span>
           </div>
           <div class="progress-bar">
-            <div class="progress-bar-fill" style="width: ${analysis.plagiarismPercentage}%; background-color: #2563EB;"></div>
+            <div class="progress-bar-fill" style="width: ${analysis.plagiarismPercentage}%; background-color: #A75D20;"></div>
           </div>
         </div>
       </div>
@@ -322,11 +322,11 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
             <span>AI-Generated Sentence</span>
           </div>
           <div class="legend-item">
-            <div class="legend-dot" style="background-color: #2563EB;"></div>
+            <div class="legend-dot" style="background-color: #A75D20;"></div>
             <span>Copy-Pasted / Plagiarism Signal</span>
           </div>
           <div class="legend-item">
-            <div class="legend-dot" style="background-color: #94A3B8;"></div>
+            <div class="legend-dot" style="background-color: #A69285;"></div>
             <span>Original Content</span>
           </div>
         </div>
@@ -345,7 +345,7 @@ function createHighlightedHTML(analysis: AnalysisResult, reportData: ReportData)
           <div>Total Sentences: <strong>${reportData.breakdown.totalSentences}</strong></div>
           <div>Original Sentences: <strong style="color: #059669;">${reportData.breakdown.originalCount}</strong></div>
           <div>AI-Generated Sentences: <strong style="color: #DC2626;">${reportData.breakdown.aiCount}</strong></div>
-          <div>Copy-Pasted Sentences: <strong style="color: #2563EB;">${reportData.breakdown.plagiarismCount}</strong></div>
+          <div>Copy-Pasted Sentences: <strong style="color: #A75D20;">${reportData.breakdown.plagiarismCount}</strong></div>
         </div>
       </div>
 

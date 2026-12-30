@@ -253,11 +253,11 @@ export default function AiContentDetectorClient() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-65 [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_82%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1260px] px-8 sm:px-20 lg:px-32">
+      <div className="relative z-10 mx-auto max-w-[1260px] px-4 sm:px-20 lg:px-32">
         {/* TOP HERO HEADER WITH ERP SIGNATURE MARKER TYPOGRAPHY */}
         <div className="relative mx-auto max-w-[960px] text-center">
           {/* Permanent Marker Two-Tone Display Headline with Coral Brush Highlight */}
-          <h1 className="erp-hero-marker mt-0 text-[42px] leading-[1.12] tracking-[0.02em] text-[#0B0A08] sm:text-[60px] lg:text-[70px]">
+          <h1 className="erp-hero-marker mt-0 text-[36px] leading-[1.12] tracking-[0.02em] text-[#0B0A08] sm:text-[60px] lg:text-[70px]">
             AI Content{" "}
             <span className="relative inline-block px-2 text-[#0B0A08]">
               <svg
@@ -307,7 +307,7 @@ export default function AiContentDetectorClient() {
         <div className="erp-editorial-copy relative mt-12">
           <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
             {/* LEFT STAGE (8 COLS): ARCHITECTURAL ESPRESSO FORENSIC CONSOLE */}
-            <div className="relative flex flex-col justify-between overflow-hidden rounded-[22px] border-2 border-[#2A1A10] bg-[#2A1A10] p-6 text-white shadow-[0_28px_70px_rgba(42,26,16,0.24)] sm:p-8 lg:col-span-8">
+            <div className="relative flex flex-col justify-between overflow-hidden rounded-[22px] border-2 border-[#2A1A10] bg-[#2A1A10] p-4 text-white shadow-[0_28px_70px_rgba(42,26,16,0.24)] sm:p-8 lg:col-span-8">
               {/* Top Corner Blueprint Crosshairs */}
               <div
                 aria-hidden="true"
@@ -321,17 +321,17 @@ export default function AiContentDetectorClient() {
               <div>
                 {/* Top Navigation Rail with Floating Pill Switcher */}
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5">
-                  <div className="inline-flex rounded-full border border-white/15 bg-[#1B100A] p-1">
+                  <div className="inline-flex w-full justify-between rounded-full border border-white/15 bg-[#1B100A] p-1 sm:w-auto sm:justify-start">
                     <button
                       type="button"
                       onClick={() => {
                         setActiveTab("paste");
                         setUploadError("");
                       }}
-                      className={`relative flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-[13.5px] font-semibold transition-all duration-200 ${
+                      className={`relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-all duration-200 sm:flex-none sm:px-5 sm:text-[13.5px] ${
                         activeTab === "paste"
                           ? "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.4)]"
-                          : "text-white/75 hover:text-white"
+                          : "text-white/75 hover:text-white active:text-white"
                       }`}
                     >
                       <svg
@@ -356,10 +356,10 @@ export default function AiContentDetectorClient() {
                         setActiveTab("upload");
                         setUploadError("");
                       }}
-                      className={`relative flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-[13.5px] font-semibold transition-all duration-200 ${
+                      className={`relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-all duration-200 sm:flex-none sm:px-5 sm:text-[13.5px] ${
                         activeTab === "upload"
                           ? "bg-[#A75D20] text-white shadow-[0_6px_16px_rgba(167,93,32,0.4)]"
-                          : "text-white/75 hover:text-white"
+                          : "text-white/75 hover:text-white active:text-white"
                       }`}
                     >
                       <svg
@@ -439,7 +439,7 @@ export default function AiContentDetectorClient() {
                           fileInputRef.current?.click();
                         }
                       }}
-                      className="relative mt-3 flex min-h-[304px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[14px] border-2 border-dashed border-[#E7A16D]/65 bg-[#1B100A] px-6 py-10 text-center transition-all hover:border-[#E7A16D] hover:bg-[#22140C]"
+                      className="relative mt-3 flex min-h-[304px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[14px] border-2 border-dashed border-[#E7A16D]/65 bg-[#1B100A] px-6 py-10 text-center transition-all hover:border-[#E7A16D] hover:bg-[#22140C] active:border-[#E7A16D] active:bg-[#22140C]"
                     >
                       {(isAnalyzing || isParsingFile) && (
                         <div
@@ -515,7 +515,7 @@ export default function AiContentDetectorClient() {
 
               <div>
                 {/* Telemetry Metadata Bar */}
-                <div className="mt-4 flex items-center justify-between border-b border-white/12 pb-4 text-[12.5px]">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-4 text-[12.5px]">
                   <div className="flex items-center gap-2.5 text-white/80">
                     <span
                       aria-hidden="true"
@@ -550,7 +550,7 @@ export default function AiContentDetectorClient() {
                     disabled={!canAnalyze || isAnalyzing}
                     className={`flex flex-1 items-center justify-center gap-2.5 rounded-[12px] py-3.5 text-[14.5px] font-bold tracking-wide transition-all duration-200 ${
                       canAnalyze
-                        ? "cursor-pointer bg-[#A75D20] text-white shadow-[0_12px_28px_rgba(167,93,32,0.38)] hover:-translate-y-0.5 hover:bg-[#E7A16D]"
+                        ? "cursor-pointer bg-[#A75D20] text-white shadow-[0_12px_28px_rgba(167,93,32,0.38)] hover:-translate-y-0.5 hover:bg-[#E7A16D] active:-translate-y-0.5 active:bg-[#E7A16D]"
                         : "cursor-not-allowed bg-white/10 text-white/45"
                     }`}
                   >
@@ -579,7 +579,7 @@ export default function AiContentDetectorClient() {
                     onClick={handleClear}
                     aria-label="Clear content"
                     title="Clear content"
-                    className="flex h-[50px] w-[54px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] border border-white/15 bg-[#1B100A] text-white/70 transition-colors hover:border-[#E7A16D] hover:text-[#E7A16D]"
+                    className="flex h-[50px] w-[54px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] border border-white/15 bg-[#1B100A] text-white/70 transition-colors hover:border-[#E7A16D] hover:text-[#E7A16D] active:border-[#E7A16D] active:text-[#E7A16D]"
                   >
                     <svg
                       width="17"
@@ -617,7 +617,7 @@ export default function AiContentDetectorClient() {
                         type="button"
                         onClick={handleDownloadPdf}
                         disabled={isDownloadingPdf}
-                        className="cursor-pointer rounded-full bg-[#A75D20] px-3.5 py-1.5 text-[12px] font-bold text-white transition-colors hover:bg-[#E7A16D] disabled:opacity-50"
+                        className="cursor-pointer rounded-full bg-[#A75D20] px-3.5 py-1.5 text-[12px] font-bold text-white transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D] disabled:opacity-50"
                       >
                         {isDownloadingPdf
                           ? "Generating PDF..."
@@ -871,7 +871,7 @@ export default function AiContentDetectorClient() {
               <button
                 type="submit"
                 disabled={fbSubmitting}
-                className="w-full cursor-pointer rounded-[10px] bg-[#A75D20] py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.24)] transition-colors duration-200 hover:bg-[#E7A16D] disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full cursor-pointer rounded-[10px] bg-[#A75D20] py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.24)] transition-colors duration-200 hover:bg-[#E7A16D] active:bg-[#E7A16D] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {fbSubmitting ? "Sending Feedback..." : "Send Feedback"}
               </button>
