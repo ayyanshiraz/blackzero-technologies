@@ -91,7 +91,7 @@ const PRODUCTS: ProductLink[] = [
     shortTitle: "AI AUDITOR",
     tagline: "Continuous Compliance & Risk Shield",
     metricBadge: "12X AUDIT SPEED",
-    href: "/products/ai-auditor",
+    href: "/products/AI-auditor",
   },
   {
     id: "clearsight",
