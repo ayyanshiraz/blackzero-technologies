@@ -52,7 +52,7 @@ const WEB_PORTAL_SERVICES: WebPortalServiceItem[] = [
       "Role-Based Access",
       "API Extensibility",
     ],
-    imageSrc: "/services/web-portals/custom-websites-portals.webp",
+    imageSrc: "/services/web-portals/1.webp",
     imageAlt: "Custom Websites and Advanced Portals built with Next.js",
   },
   {
@@ -67,7 +67,7 @@ const WEB_PORTAL_SERVICES: WebPortalServiceItem[] = [
       "Interactive Prototypes",
       "Conversion UX",
     ],
-    imageSrc: "/services/web-portals/ui-ux-3d-platforms.webp",
+    imageSrc: "/services/web-portals/2.webp",
     imageAlt: "UI/UX design system and 3D interactive web platform",
   },
   {
@@ -82,7 +82,7 @@ const WEB_PORTAL_SERVICES: WebPortalServiceItem[] = [
       "Real-Time Sync",
       "App Store Deployment",
     ],
-    imageSrc: "/services/web-portals/app-development.webp",
+    imageSrc: "/services/web-portals/3.webp",
     imageAlt: "Cross-platform mobile app development interface",
   },
   {
@@ -97,7 +97,7 @@ const WEB_PORTAL_SERVICES: WebPortalServiceItem[] = [
       "Checkout Optimization",
       "Plugin & App Integrations",
     ],
-    imageSrc: "/services/web-portals/wordpress-shopify.webp",
+    imageSrc: "/services/web-portals/4.webp",
     imageAlt: "WordPress and Shopify custom storefront development",
   },
 ];

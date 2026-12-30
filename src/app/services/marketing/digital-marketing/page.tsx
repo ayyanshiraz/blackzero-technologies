@@ -53,7 +53,7 @@ const DIGITAL_MARKETING_SERVICES: DigitalMarketingServiceItem[] = [
       "Creative Testing",
       "Conversion Tracking",
     ],
-    imageSrc: "/services/digital-marketing/social-media-marketing.webp",
+    imageSrc: "/services/digital-marketing/1.webp",
     imageAlt: "Social Media Marketing campaigns and analytics",
   },
   {
@@ -68,7 +68,7 @@ const DIGITAL_MARKETING_SERVICES: DigitalMarketingServiceItem[] = [
       "Posting Schedules",
       "Performance Reports",
     ],
-    imageSrc: "/services/digital-marketing/social-media-handling.webp",
+    imageSrc: "/services/digital-marketing/2.webp",
     imageAlt: "Social Media Handling and daily account management",
   },
   {
@@ -83,7 +83,7 @@ const DIGITAL_MARKETING_SERVICES: DigitalMarketingServiceItem[] = [
       "Bid Optimization",
       "GA4 Attribution",
     ],
-    imageSrc: "/services/digital-marketing/google-ads.webp",
+    imageSrc: "/services/digital-marketing/3.webp",
     imageAlt: "Google Ads campaign management and search performance",
   },
   {
@@ -98,7 +98,7 @@ const DIGITAL_MARKETING_SERVICES: DigitalMarketingServiceItem[] = [
       "Multi-Channel Scheduling",
       "Copy & Hook Planning",
     ],
-    imageSrc: "/services/digital-marketing/content-calendar.webp",
+    imageSrc: "/services/digital-marketing/4.webp",
     imageAlt: "Structured monthly content calendar planning",
   },
   {
@@ -113,7 +113,7 @@ const DIGITAL_MARKETING_SERVICES: DigitalMarketingServiceItem[] = [
       "Catalog Ads",
       "Referral Growth",
     ],
-    imageSrc: "/services/digital-marketing/pinterest-marketing.webp",
+    imageSrc: "/services/digital-marketing/5.webp",
     imageAlt: "Pinterest Marketing visual discovery strategy",
   },
   {
@@ -128,7 +128,7 @@ const DIGITAL_MARKETING_SERVICES: DigitalMarketingServiceItem[] = [
       "Trend Strategy",
       "Retention Hooks",
     ],
-    imageSrc: "/services/digital-marketing/tiktok-marketing.webp",
+    imageSrc: "/services/digital-marketing/6.webp",
     imageAlt: "TikTok Marketing short-form video strategy",
   },
   {
@@ -143,7 +143,7 @@ const DIGITAL_MARKETING_SERVICES: DigitalMarketingServiceItem[] = [
       "Sponsored Content",
       "Account-Based Targeting",
     ],
-    imageSrc: "/services/digital-marketing/linkedin-marketing.webp",
+    imageSrc: "/services/digital-marketing/7.webp",
     imageAlt: "LinkedIn Marketing B2B strategy and sponsored content",
   },
 ];

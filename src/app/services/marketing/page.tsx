@@ -66,7 +66,7 @@ const MARKETING_SERVICES: MarketingServiceItem[] = [
       "TikTok Marketing",
       "LinkedIn Marketing",
     ],
-    imageSrc: "/services/marketing/digital-marketing.webp",
+    imageSrc: "/services/marketing/1.webp",
     imageAlt: "Digital Marketing campaigns and multi-channel growth",
     subServices: [
       {
@@ -118,7 +118,7 @@ const MARKETING_SERVICES: MarketingServiceItem[] = [
       "Visual Guidelines",
       "Campaign Collateral",
     ],
-    imageSrc: "/services/marketing/design-and-branding.webp",
+    imageSrc: "/services/marketing/2.webp",
     imageAlt: "Design and Branding visual identity system",
   },
   {
@@ -133,7 +133,7 @@ const MARKETING_SERVICES: MarketingServiceItem[] = [
       "Launch Communications",
       "Reputation Management",
     ],
-    imageSrc: "/services/marketing/pr-campaigns.webp",
+    imageSrc: "/services/marketing/3.webp",
     imageAlt: "PR Campaigns and strategic media outreach",
   },
   {
@@ -148,7 +148,7 @@ const MARKETING_SERVICES: MarketingServiceItem[] = [
       "Brochures & Flyers",
       "Offline Campaigns",
     ],
-    imageSrc: "/services/marketing/traditional-marketing.webp",
+    imageSrc: "/services/marketing/4.webp",
     imageAlt: "Traditional Marketing print and outdoor campaigns",
   },
   {
@@ -163,7 +163,7 @@ const MARKETING_SERVICES: MarketingServiceItem[] = [
       "Audience Segmentation",
       "Landing Page CRO",
     ],
-    imageSrc: "/services/marketing/data-driven-ads.webp",
+    imageSrc: "/services/marketing/5.webp",
     imageAlt: "Data-Driven Ads analytics and conversion optimization",
   },
 ];

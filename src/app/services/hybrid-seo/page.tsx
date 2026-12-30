@@ -52,7 +52,7 @@ const HYBRID_SEO_SERVICES: HybridSeoServiceItem[] = [
       "Off-Page Authority",
       "Keyword Strategy",
     ],
-    imageSrc: "/services/hybrid-seo/seo.webp",
+    imageSrc: "/services/hybrid-seo/1.webp",
     imageAlt: "Search Engine Optimization technical audit and ranking strategy",
   },
   {
@@ -67,7 +67,7 @@ const HYBRID_SEO_SERVICES: HybridSeoServiceItem[] = [
       "JSON-LD Schema",
       "Answer Engine Visibility",
     ],
-    imageSrc: "/services/hybrid-seo/traditional-ai-seo.webp",
+    imageSrc: "/services/hybrid-seo/2.webp",
     imageAlt: "Traditional SEO combined with AI-powered search visibility",
   },
   {
@@ -82,7 +82,7 @@ const HYBRID_SEO_SERVICES: HybridSeoServiceItem[] = [
       "Content Gap Analysis",
       "Competitor Benchmarking",
     ],
-    imageSrc: "/services/hybrid-seo/smart-seo-ai.webp",
+    imageSrc: "/services/hybrid-seo/3.webp",
     imageAlt: "Smart SEO and AI keyword cluster strategy",
   },
   {
@@ -97,7 +97,7 @@ const HYBRID_SEO_SERVICES: HybridSeoServiceItem[] = [
       "Attribution Tracking",
       "Conversion Optimization",
     ],
-    imageSrc: "/services/hybrid-seo/data-driven-seo.webp",
+    imageSrc: "/services/hybrid-seo/4.webp",
     imageAlt: "Data-driven SEO performance analytics and Core Web Vitals",
   },
   {
@@ -112,7 +112,7 @@ const HYBRID_SEO_SERVICES: HybridSeoServiceItem[] = [
       "Content Refreshes",
       "Pipeline Growth",
     ],
-    imageSrc: "/services/hybrid-seo/smarter-rankings.webp",
+    imageSrc: "/services/hybrid-seo/5.webp",
     imageAlt: "Smarter search rankings and faster organic growth results",
   },
 ];

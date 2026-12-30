@@ -193,7 +193,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Causal Inference",
       "Regression Analysis",
     ],
-    imageSrc: "/services/data-analytics/econometrics.webp",
+    imageSrc: "/services/data-analytics/10.webp",
     imageAlt: "Econometric modeling and time-series forecasting",
   },
   {
@@ -208,7 +208,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Anomaly Detection",
       "Predictive Modeling",
     ],
-    imageSrc: "/services/data-analytics/advanced-data-analysis.webp",
+    imageSrc: "/services/data-analytics/11.webp",
     imageAlt: "Advanced statistical and predictive data analysis",
   },
   {
@@ -223,7 +223,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Executive Scorecards",
       "Resource Allocation",
     ],
-    imageSrc: "/services/data-analytics/business-decision-making.webp",
+    imageSrc: "/services/data-analytics/12.webp",
     imageAlt: "Executive business decision making scorecards",
   },
   {
@@ -238,7 +238,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Pricing Strategy",
       "Digital Transformation",
     ],
-    imageSrc: "/services/data-analytics/business-consultancy.webp",
+    imageSrc: "/services/data-analytics/13.webp",
     imageAlt: "Business consultancy and strategic growth roadmap",
   },
 ];

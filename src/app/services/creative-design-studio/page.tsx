@@ -54,7 +54,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "Storyboarding",
       "Brand Storytelling",
     ],
-    imageSrc: "/services/creative-design-studio/ideas-2d-3d.webp",
+    imageSrc: "/services/creative-design-studio/1.webp",
     imageAlt: "Bringing ideas to life in 2D and 3D visual production",
   },
   {
@@ -69,7 +69,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "Campaign Assets",
       "Brand Consistency",
     ],
-    imageSrc: "/services/creative-design-studio/creative-designs-animations.webp",
+    imageSrc: "/services/creative-design-studio/2.webp",
     imageAlt: "Creative designs and stunning animations showcase",
   },
   {
@@ -84,7 +84,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "Motion Systems",
       "Multi-Format Delivery",
     ],
-    imageSrc: "/services/creative-design-studio/graphics-to-motion.webp",
+    imageSrc: "/services/creative-design-studio/3.webp",
     imageAlt: "From static graphics to motion design production",
   },
   {
@@ -99,7 +99,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "Seamless Transitions",
       "Audience Engagement",
     ],
-    imageSrc: "/services/creative-design-studio/visual-stories.webp",
+    imageSrc: "/services/creative-design-studio/4.webp",
     imageAlt: "Visual stories animated with crisp pacing",
   },
   {
@@ -114,7 +114,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "Frame-by-Frame",
       "Social Formats",
     ],
-    imageSrc: "/services/creative-design-studio/2d-animation.webp",
+    imageSrc: "/services/creative-design-studio/5.webp",
     imageAlt: "Custom 2D animation production",
   },
   {
@@ -129,7 +129,7 @@ const CREATIVE_DESIGN_SERVICES: CreativeDesignServiceItem[] = [
       "Lighting & Shading",
       "Camera Choreography",
     ],
-    imageSrc: "/services/creative-design-studio/3d-animation.webp",
+    imageSrc: "/services/creative-design-studio/6.webp",
     imageAlt: "3D animation and photorealistic product render",
   },
   {
