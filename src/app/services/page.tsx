@@ -58,7 +58,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "Deploy private LLM pipelines, Retrieval-Augmented Generation (RAG) workflows, and bespoke enterprise software built in Python, FastAPI, and Node.js. We engineer secure, high-concurrency digital systems tailored to your operational logic with full IP ownership.",
     href: "/services/ai-software-hub",
-    imageSrc: "/services/ai-software-hub.webp",
+    imageSrc: "/services/1.webp",
     imageAlt: "AI and Software Hub engineering interface",
     theme: "dark",
     capabilities: [
@@ -80,7 +80,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "Transform fragmented operational databases into real-time executive decision engines. We build automated Python and SQL ETL pipelines, cloud data warehouses, and interactive BI dashboards that uncover revenue trends and eliminate reporting bottlenecks.",
     href: "/services/data-analytics",
-    imageSrc: "/services/data-analytics.webp",
+    imageSrc: "/services/2.webp",
     imageAlt: "Data Analytics and executive BI dashboards",
     theme: "light",
     capabilities: [
@@ -106,7 +106,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "Architect sub-second, conversion-focused web applications, interactive 3D digital experiences, and secure B2B client portals using Next.js, React, and TypeScript. Built for Core Web Vitals performance, multi-tenant scalability, and API extensibility.",
     href: "/services/web-portals",
-    imageSrc: "/services/web-portals.webp",
+    imageSrc: "/services/3.webp",
     imageAlt: "Advanced Website and Portal Systems built with Next.js and React",
     theme: "dark",
     capabilities: [
@@ -124,7 +124,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "Capture high-intent US commercial buyers across Google Search, AI Overviews, ChatGPT Search, and Perplexity. We combine deep technical SEO audits, JSON-LD entity schema, and authoritative B2B content to drive compounding organic pipeline.",
     href: "/services/hybrid-seo",
-    imageSrc: "/services/hybrid-seo.webp",
+    imageSrc: "/services/4.webp",
     imageAlt: "Hybrid Traditional and AI SEO growth strategy",
     theme: "dark",
     capabilities: [
@@ -143,7 +143,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "Execute data-driven paid acquisition and full-funnel demand generation across Google Search, LinkedIn B2B, and Meta. We align creative testing, server-side GA4 attribution, and landing page CRO to lower customer acquisition costs and scale qualified leads.",
     href: "/services/marketing",
-    imageSrc: "/services/marketing.webp",
+    imageSrc: "/services/5.webp",
     imageAlt: "Full-funnel B2B digital marketing and demand generation",
     theme: "light",
     capabilities: [
@@ -162,7 +162,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "Distill complex enterprise software and SaaS products into high-converting visual assets. Our studio produces photorealistic 3D renders, motion graphics, B2B product explainers, and scroll-stopping social video campaigns.",
     href: "/services/creative-design-studio",
-    imageSrc: "/services/creative-design-studio.webp",
+    imageSrc: "/services/6.webp",
     imageAlt: "Creative Design Studio 3D renders and visual production",
     theme: "dark",
     capabilities: [

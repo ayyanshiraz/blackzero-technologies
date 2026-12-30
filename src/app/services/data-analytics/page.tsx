@@ -58,7 +58,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Trend Analysis",
       "Executive Reporting",
     ],
-    imageSrc: "/services/data-analytics/data-analytics.webp",
+    imageSrc: "/services/data-analytics/1.webp",
     imageAlt: "Data Analytics workspace and operational metrics overview",
   },
   {
@@ -73,7 +73,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Custom Web BI",
       "Drill-Down Filters",
     ],
-    imageSrc: "/services/data-analytics/dashboard-building.webp",
+    imageSrc: "/services/data-analytics/2.webp",
     imageAlt: "Interactive executive BI dashboard interface",
   },
   {
@@ -88,7 +88,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Workflow Triggers",
       "API Sync",
     ],
-    imageSrc: "/services/data-analytics/automations.webp",
+    imageSrc: "/services/data-analytics/3.webp",
     imageAlt: "Automated data pipelines and workflow triggers",
   },
   {
@@ -103,7 +103,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Google Apps Script",
       "Automated Alerts",
     ],
-    imageSrc: "/services/data-analytics/excel-sheetbots.webp",
+    imageSrc: "/services/data-analytics/4.webp",
     imageAlt: "Excel and Google Sheets automation bots",
   },
   {
@@ -118,7 +118,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Data Partitioning",
       "Query Optimization",
     ],
-    imageSrc: "/services/data-analytics/big-data-handling.webp",
+    imageSrc: "/services/data-analytics/5.webp",
     imageAlt: "Big data processing and cloud warehouse architecture",
   },
   {
@@ -133,7 +133,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "QA & Testing",
       "CI/CD Deployment",
     ],
-    imageSrc: "/services/data-analytics/sdlc.webp",
+    imageSrc: "/services/data-analytics/6.webp",
     imageAlt: "Software Development Life Cycle stages and workflow",
   },
   {
@@ -148,7 +148,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Indexing & Tuning",
       "Backup & Recovery",
     ],
-    imageSrc: "/services/data-analytics/database-systems.webp",
+    imageSrc: "/services/data-analytics/7.webp",
     imageAlt: "Relational and NoSQL database systems architecture",
   },
   {
@@ -163,7 +163,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Data Scripts",
       "Web Scraping",
     ],
-    imageSrc: "/services/data-analytics/python-programming.webp",
+    imageSrc: "/services/data-analytics/8.webp",
     imageAlt: "Python programming and data processing code",
   },
   {
@@ -178,7 +178,7 @@ const DATA_ANALYTICS_SERVICES: DataAnalyticsServiceItem[] = [
       "Quantitative Methods",
       "Structured Reports",
     ],
-    imageSrc: "/services/data-analytics/research-analysis.webp",
+    imageSrc: "/services/data-analytics/9.webp",
     imageAlt: "Quantitative and qualitative research analysis report",
   },
   {

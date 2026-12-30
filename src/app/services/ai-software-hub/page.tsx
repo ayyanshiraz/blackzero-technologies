@@ -57,7 +57,7 @@ const HUB_SERVICES: HubServiceItem[] = [
       "Full IP Ownership",
     ],
     theme: "dark",
-    imageSrc: "/services/ai-software-hub/custom-software.webp",
+    imageSrc: "/services/ai-software-hub/1.webp",
     imageAlt: "Custom Software Development architecture and code interface",
   },
   {
@@ -73,7 +73,7 @@ const HUB_SERVICES: HubServiceItem[] = [
       "Workflow Automation",
     ],
     theme: "light",
-    imageSrc: "/services/ai-software-hub/ai-solutions.webp",
+    imageSrc: "/services/ai-software-hub/2.webp",
     imageAlt: "Artificial Intelligence Solutions and private LLM pipeline",
   },
   {
@@ -89,7 +89,7 @@ const HUB_SERVICES: HubServiceItem[] = [
       "Data Reconciliation",
     ],
     theme: "dark",
-    imageSrc: "/services/ai-software-hub/erp-integration.webp",
+    imageSrc: "/services/ai-software-hub/3.webp",
     imageAlt: "Enterprise System and ERP Integration data flow",
   },
   {
@@ -105,7 +105,7 @@ const HUB_SERVICES: HubServiceItem[] = [
       "Zero-Downtime Rollout",
     ],
     theme: "light",
-    imageSrc: "/services/ai-software-hub/module-integration.webp",
+    imageSrc: "/services/ai-software-hub/4.webp",
     imageAlt: "Individual Module Integration into existing software stack",
   },
   {
@@ -121,7 +121,7 @@ const HUB_SERVICES: HubServiceItem[] = [
       "Security & Observability",
     ],
     theme: "dark",
-    imageSrc: "/services/ai-software-hub/system-architecture.webp",
+    imageSrc: "/services/ai-software-hub/5.webp",
     imageAlt: "Intelligent System Architecture cloud diagram",
   },
   {
@@ -137,7 +137,7 @@ const HUB_SERVICES: HubServiceItem[] = [
       "Compliance Readiness",
     ],
     theme: "light",
-    imageSrc: "/services/ai-software-hub/xai.webp",
+    imageSrc: "/services/ai-software-hub/6.webp",
     imageAlt: "Explainable Artificial Intelligence XAI transparency dashboard",
   },
   {
@@ -153,7 +153,7 @@ const HUB_SERVICES: HubServiceItem[] = [
       "MLOps Monitoring",
     ],
     theme: "dark",
-    imageSrc: "/services/ai-software-hub/ml-models.webp",
+    imageSrc: "/services/ai-software-hub/7.webp",
     imageAlt: "Machine Learning Models training and forecasting interface",
   },
   {
@@ -169,7 +169,7 @@ const HUB_SERVICES: HubServiceItem[] = [
       "Citation-Backed Answers",
     ],
     theme: "light",
-    imageSrc: "/services/ai-software-hub/knowledge-engines.webp",
+    imageSrc: "/services/ai-software-hub/8.webp",
     imageAlt: "AI Content and Automated Knowledge Engines workspace",
   },
 ];
