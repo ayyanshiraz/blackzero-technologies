@@ -38,7 +38,7 @@ const PRODUCT_LINKS = [
 const SOCIAL_LINKS = [
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/profile.php?id=61560559093444",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
@@ -47,7 +47,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/company/black-zero-technologies-official/home/?viewAsMember=true",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
@@ -56,7 +56,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/blackzerofficial/",
     icon: (
       <svg
         width="16"
@@ -72,15 +72,6 @@ const SOCIAL_LINKS = [
       </svg>
     ),
   },
-  {
-    label: "YouTube",
-    href: "https://youtube.com",
-    icon: (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-      </svg>
-    ),
-  },
 ];
 
 function ChevronIcon() {
@@ -92,7 +83,7 @@ function ChevronIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="2.4"
-      className="shrink-0 text-[#E7A16D] transition-transform duration-300 group-hover/item:translate-x-1"
+      className="shrink-0 text-[#E7A16D] transition-transform duration-300 group-hover/item:translate-x-1 group-active/item:translate-x-1"
     >
       <path d="M9 6l6 6-6 6" />
     </svg>
@@ -114,7 +105,7 @@ export default function Footer() {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.03 }
     );
 
     observer.observe(el);
@@ -175,9 +166,9 @@ export default function Footer() {
         <div className="animate-horizon-beam h-full w-1/3 bg-gradient-to-r from-transparent via-[#E7A16D] to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-12 lg:py-16">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
         {/* 5-COLUMN MAIN FOOTER GRID */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.75fr_1.15fr_1.3fr_1.1fr] lg:gap-10">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.4fr_0.75fr_1.15fr_1.3fr_1.1fr] lg:gap-10">
           {/* COLUMN 1: DESCRIPTION & SOCIAL MEDIA */}
           <div
             style={{ transitionDelay: "0ms" }}
@@ -190,7 +181,7 @@ export default function Footer() {
               className="group/brand inline-flex items-center gap-2.5"
               aria-label="BlackZero Technologies Home"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E7A16D]/25 bg-white transition-transform duration-500 group-hover/brand:rotate-12 group-hover/brand:scale-105">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E7A16D]/25 bg-white transition-transform duration-500 group-hover/brand:rotate-12 group-hover/brand:scale-105 group-active/brand:rotate-12 group-active/brand:scale-105">
                 <Image
                   src="/"
                   alt=""
@@ -199,7 +190,7 @@ export default function Footer() {
                   className="h-full w-full object-contain"
                 />
               </div>
-              <span className="whitespace-nowrap text-[14.5px] font-bold tracking-[0.12em] text-[#FFFFFF] transition-colors duration-300 group-hover/brand:text-[#E7A16D]">
+              <span className="whitespace-nowrap text-[12.5px] font-bold tracking-[0.12em] text-[#FFFFFF] transition-colors duration-300 group-hover/brand:text-[#E7A16D] group-active/brand:text-[#E7A16D] sm:text-[14.5px]">
                 BLACKZERO TECHNOLOGIES
               </span>
             </Link>
@@ -222,7 +213,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E7A16D]/25 bg-[#2A1A10] text-[#F5F2ED] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:border-[#E7A16D] hover:bg-[#A75D20] hover:text-[#FFFFFF] hover:shadow-[0_8px_20px_rgba(231,161,109,0.28)]"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E7A16D]/25 bg-[#2A1A10] text-[#F5F2ED] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:border-[#E7A16D] hover:bg-[#A75D20] hover:text-[#FFFFFF] hover:shadow-[0_8px_20px_rgba(231,161,109,0.28)] active:-translate-y-1 active:scale-105 active:border-[#E7A16D] active:bg-[#A75D20] active:text-[#FFFFFF]"
                   >
                     {social.icon}
                   </a>
@@ -248,7 +239,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group/item inline-flex items-center gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
+                    className="group/item inline-flex items-center gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D] active:translate-x-1 active:text-[#E7A16D]"
                   >
                     <ChevronIcon />
                     <span>{item.label}</span>
@@ -275,7 +266,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group/item inline-flex items-start gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
+                    className="group/item inline-flex items-start gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D] active:translate-x-1 active:text-[#E7A16D]"
                   >
                     <span className="mt-0.5">
                       <ChevronIcon />
@@ -304,7 +295,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group/item inline-flex items-start gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
+                    className="group/item inline-flex items-start gap-2 text-[14px] text-[#FFFFFF] transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D] active:translate-x-1 active:text-[#E7A16D]"
                   >
                     <span className="mt-0.5">
                       <ChevronIcon />
@@ -332,7 +323,7 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+923244333267"
-                  className="group/item inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
+                  className="group/item inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D] active:translate-x-1 active:text-[#E7A16D]"
                 >
                   <ChevronIcon />
                   <svg
@@ -351,7 +342,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@blackzero.org"
-                  className="group/item inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]"
+                  className="group/item inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D] active:translate-x-1 active:text-[#E7A16D]"
                 >
                   <ChevronIcon />
                   <svg
@@ -371,7 +362,7 @@ export default function Footer() {
               </li>
 
               <li>
-                <div className="group/item inline-flex items-start gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D]">
+                <div className="group/item inline-flex items-start gap-2 transition-all duration-200 hover:translate-x-1 hover:text-[#E7A16D] active:translate-x-1 active:text-[#E7A16D]">
                   <span className="mt-1">
                     <ChevronIcon />
                   </span>
@@ -402,24 +393,26 @@ export default function Footer() {
 
       {/* BOTTOM LEGAL BAR */}
       <div className="relative z-10 border-t border-[#E7A16D]/20">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-6 py-5 text-[13.5px] text-[#F5F2ED]/65 sm:flex-row sm:px-8 lg:px-12">
-          <p>© 2026 BlackZero Technologies. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-5 text-[13.5px] text-[#F5F2ED]/65 sm:flex-row sm:px-8 lg:px-12">
+          <p className="text-center sm:text-left">
+            © 2026 BlackZero Technologies. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link
               href="/privacy-policy"
-              className="transition-colors hover:text-[#E7A16D]"
+              className="transition-colors hover:text-[#E7A16D] active:text-[#E7A16D]"
             >
               Privacy Policy
             </Link>
             <Link
               href="/return-policy"
-              className="transition-colors hover:text-[#E7A16D]"
+              className="transition-colors hover:text-[#E7A16D] active:text-[#E7A16D]"
             >
               Return Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="transition-colors hover:text-[#E7A16D]"
+              className="transition-colors hover:text-[#E7A16D] active:text-[#E7A16D]"
             >
               Terms and Conditions
             </Link>
