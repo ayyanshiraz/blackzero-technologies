@@ -35,7 +35,7 @@ const DELIVERY_STEPS = [
   },
 ];
 
-function useInView(threshold = 0.18) {
+function useInView(threshold = 0.05) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(false);
 
@@ -118,10 +118,10 @@ function TiltCard({
 }) {
   const [style, setStyle] = useState<React.CSSProperties>({});
 
-  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
+  function updateTilt(clientX: number, clientY: number, el: HTMLDivElement) {
+    const rect = el.getBoundingClientRect();
+    const x = (clientX - rect.left) / rect.width;
+    const y = (clientY - rect.top) / rect.height;
     const rotateX = (0.5 - y) * 6;
     const rotateY = (x - 0.5) * 6;
 
@@ -129,6 +129,16 @@ function TiltCard({
       transform: `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(0)`,
       transition: "transform 140ms ease-out",
     });
+  }
+
+  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
+    updateTilt(e.clientX, e.clientY, e.currentTarget);
+  }
+
+  function handleTouchMove(e: React.TouchEvent<HTMLDivElement>) {
+    if (e.touches.length > 0) {
+      updateTilt(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget);
+    }
   }
 
   function handleLeave() {
@@ -142,6 +152,8 @@ function TiltCard({
     <div
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleLeave}
       style={style}
       className={className}
     >
@@ -151,11 +163,11 @@ function TiltCard({
 }
 
 export default function AboutClient({ stats }: AboutClientProps) {
-  const whoWeAre = useInView(0.2);
-  const statsBar = useInView(0.35);
-  const beliefSection = useInView(0.16);
-  const aiFirst = useInView(0.2);
-  const deliverySection = useInView(0.18);
+  const whoWeAre = useInView(0.05);
+  const statsBar = useInView(0.05);
+  const beliefSection = useInView(0.05);
+  const aiFirst = useInView(0.05);
+  const deliverySection = useInView(0.05);
 
   return (
     <main className="about-font relative min-h-screen bg-[#FFFFFF] text-[#0B0A08]">
@@ -256,13 +268,13 @@ export default function AboutClient({ stats }: AboutClientProps) {
       `}</style>
 
       {/* SECTION 1: HERO SECTION (MATCHES HOMEPAGE DARK GRID BACKGROUND) */}
-      <section className="about-hero-grid relative -mt-32 flex min-h-[460px] items-center justify-center overflow-hidden border-b border-[#F0D4BB] px-6 pt-36 pb-20 sm:min-h-[520px] sm:pt-44 sm:pb-24 lg:px-12">
+      <section className="about-hero-grid relative -mt-32 flex min-h-[300px] items-center justify-center overflow-hidden border-b border-[#F0D4BB] px-4 pt-32 pb-10 sm:min-h-[360px] sm:px-6 sm:pt-36 sm:pb-14 lg:px-12">
         <div className="relative z-10 mx-auto max-w-[1100px] text-center">
-          <p className="animate-mask-1 font-mono text-[15px] font-semibold uppercase tracking-[0.18em] text-[#E7A16D]">
+          <p className="animate-mask-1 font-mono text-[13px] font-semibold uppercase tracking-[0.18em] text-[#E7A16D] sm:text-[15px]">
             ABOUT BLACKZERO TECHNOLOGIES
           </p>
 
-          <h1 className="about-heading mt-5 text-[46px] font-bold leading-[1.16] tracking-[-0.025em] text-white sm:text-[64px] lg:text-[78px]">
+          <h1 className="about-heading mt-5 text-[34px] font-bold leading-[1.16] tracking-[-0.025em] text-white sm:text-[64px] lg:text-[78px]">
             <span className="block overflow-hidden">
               <span className="animate-mask-1 block">
                 We Build Unified Software
@@ -281,20 +293,20 @@ export default function AboutClient({ stats }: AboutClientProps) {
       <section ref={whoWeAre.ref} className="relative bg-[#F5F2ED]">
         {/* Top Light Two-Column Block */}
         <div
-          className={`mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-6 py-20 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:py-24 lg:grid-cols-12 lg:gap-16 lg:px-12 ${
+          className={`mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-8 px-4 py-14 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:gap-10 sm:px-6 sm:py-24 lg:grid-cols-12 lg:gap-16 lg:px-12 ${
             whoWeAre.inView
               ? "translate-y-0 opacity-100"
               : "translate-y-8 opacity-0"
           }`}
         >
           <div className="lg:col-span-6">
-            <h2 className="about-heading text-[32px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0B0A08] sm:text-[42px]">
+            <h2 className="about-heading text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0B0A08] sm:text-[42px]">
               Making businesses work better, one system at a time.
             </h2>
           </div>
 
           <div className="lg:col-span-6">
-            <p className="max-w-[520px] text-[16.5px] leading-[1.7] text-[#0B0A08]/70 sm:text-[18px]">
+            <p className="max-w-[520px] text-[16px] leading-[1.7] text-[#0B0A08]/70 sm:text-[18px]">
               We believe enterprise software should handle complex operations
               without feeling complicated. At BlackZero Technologies, our
               mission is to build intuitive, tightly integrated platforms across
@@ -307,7 +319,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
         {/* Bottom Subtle 3-Column Live Stat Bar (Swapped to #1D1611) */}
         <div
           ref={statsBar.ref}
-          className="relative w-full overflow-hidden bg-[#1D1611] px-6 py-14 sm:py-16 lg:px-12"
+          className="relative w-full overflow-hidden bg-[#1D1611] px-4 py-12 sm:px-6 sm:py-16 lg:px-12"
         >
           <div
             aria-hidden="true"
@@ -319,13 +331,13 @@ export default function AboutClient({ stats }: AboutClientProps) {
               <div
                 key={stat.label}
                 style={{ transitionDelay: `${idx * 130}ms` }}
-                className={`group flex flex-col items-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 ${
+                className={`group flex flex-col items-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 active:-translate-y-1 ${
                   statsBar.inView
                     ? "translate-y-0 opacity-100"
                     : "translate-y-8 opacity-0"
                 }`}
               >
-                <p className="about-heading tabular-nums text-[44px] font-bold leading-none tracking-[-0.02em] text-[#E7A16D] transition-colors duration-300 group-hover:text-[#F0D4BB] sm:text-[54px]">
+                <p className="about-heading tabular-nums text-[44px] font-bold leading-none tracking-[-0.02em] text-[#E7A16D] transition-colors duration-300 group-hover:text-[#F0D4BB] group-active:text-[#F0D4BB] sm:text-[54px]">
                   <AnimatedStatValue raw={stat.value} start={statsBar.inView} />
                 </p>
                 <span
@@ -349,7 +361,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
       {/* SECTION 3: OVERLAPPING BELIEF & MISSION CARDS (Swapped to #F5F2ED) */}
       <section
         ref={beliefSection.ref}
-        className="relative overflow-hidden bg-[#F5F2ED] px-6 py-16 sm:py-20 lg:px-12 lg:py-24"
+        className="relative overflow-hidden bg-[#F5F2ED] px-4 py-14 sm:px-6 sm:py-20 lg:px-12 lg:py-24"
       >
         {/* Ambient Horizontal Light Sweep */}
         <div
@@ -364,20 +376,20 @@ export default function AboutClient({ stats }: AboutClientProps) {
               className={`transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] lg:col-span-6 ${
                 beliefSection.inView
                   ? "translate-x-0 translate-y-0 opacity-100"
-                  : "-translate-x-8 translate-y-8 opacity-0"
+                  : "translate-y-8 opacity-0 lg:-translate-x-8"
               }`}
             >
-              <TiltCard className="group flex min-h-[380px] flex-col justify-between bg-[#3A2E25]/90 p-8 text-white backdrop-blur-sm hover:shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:min-h-[430px] sm:p-11">
+              <TiltCard className="group flex min-h-[340px] flex-col justify-between bg-[#3A2E25]/90 p-6 text-white backdrop-blur-sm hover:shadow-[0_24px_60px_rgba(0,0,0,0.4)] active:shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:min-h-[430px] sm:p-11">
                 <div>
                   <p className="font-mono text-[12.5px] font-medium uppercase tracking-[0.18em] text-[#F0D4BB]">
                     OUR FOUNDATION
                   </p>
-                  <h2 className="about-heading mt-6 text-[30px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[38px]">
+                  <h2 className="about-heading mt-6 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[38px]">
                     Built to replace disconnected tools with one source of truth.
                   </h2>
                 </div>
 
-                <p className="mt-10 max-w-[470px] text-[15.5px] leading-[1.7] text-white/85">
+                <p className="mt-8 max-w-[470px] text-[15px] leading-[1.7] text-white/85 sm:mt-10 sm:text-[15.5px]">
                   From inventory, BOM production, and accounting in BlackZero
                   ERP to revenue pipelines in BlackZero CRM, hiring workflows in
                   ATS, and automated checks in Ledgerly AI Auditor—our suite
@@ -392,20 +404,20 @@ export default function AboutClient({ stats }: AboutClientProps) {
               className={`transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] lg:col-span-6 lg:mt-20 ${
                 beliefSection.inView
                   ? "translate-x-0 translate-y-0 opacity-100"
-                  : "translate-x-8 translate-y-12 opacity-0"
+                  : "translate-y-10 opacity-0 lg:translate-x-8 lg:translate-y-12"
               }`}
             >
-              <TiltCard className="group flex min-h-[380px] flex-col justify-between bg-gradient-to-br from-[#A75D20] to-[#E7A16D] p-8 text-white shadow-[0_24px_60px_rgba(11,10,8,0.35)] hover:shadow-[0_30px_70px_rgba(231,161,109,0.28)] sm:min-h-[430px] sm:p-11">
+              <TiltCard className="group flex min-h-[340px] flex-col justify-between bg-gradient-to-br from-[#A75D20] to-[#E7A16D] p-6 text-white shadow-[0_24px_60px_rgba(11,10,8,0.35)] hover:shadow-[0_30px_70px_rgba(231,161,109,0.28)] active:shadow-[0_30px_70px_rgba(231,161,109,0.28)] sm:min-h-[430px] sm:p-11">
                 <div>
                   <p className="font-mono text-[12.5px] font-medium uppercase tracking-[0.18em] text-white/85">
                     OUR MISSION
                   </p>
-                  <h2 className="about-heading mt-6 text-[30px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[38px]">
+                  <h2 className="about-heading mt-6 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[38px]">
                     Fits growing teams and large enterprises alike.
                   </h2>
                 </div>
 
-                <div className="mt-10 max-w-[470px] space-y-4 text-[15.5px] leading-[1.7] text-white/95">
+                <div className="mt-8 max-w-[470px] space-y-4 text-[15px] leading-[1.7] text-white/95 sm:mt-10 sm:text-[15.5px]">
                   <p>
                     Our mission is to provide easy-to-use, unified business
                     applications that form a complete suite of tools for real
@@ -433,7 +445,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
       {/* SECTION 4: WHAT MAKES BLACKZERO TECHNOLOGIES DIFFERENT */}
       <section
         ref={aiFirst.ref}
-        className="relative overflow-hidden bg-[#F5F2ED] px-6 py-20 text-[#0B0A08] sm:py-24 lg:px-12"
+        className="relative overflow-hidden bg-[#F5F2ED] px-4 py-16 text-[#0B0A08] sm:px-6 sm:py-24 lg:px-12"
       >
         <div
           aria-hidden="true"
@@ -453,7 +465,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
                 : "translate-y-8 opacity-0"
             }`}
           >
-            <h2 className="about-heading text-[34px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0B0A08] sm:text-[44px]">
+            <h2 className="about-heading text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0B0A08] sm:text-[44px]">
               What makes{" "}
               <span className="relative inline-block pb-0.5 text-[#A75D20]">
                 BlackZero Technologies
@@ -469,7 +481,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
           </div>
 
           {/* CENTERED DESCRIPTION PARAGRAPHS */}
-          <div className="mx-auto mt-10 max-w-[780px] space-y-6 text-[16.5px] leading-[1.7] text-[#0B0A08]/75 sm:text-[18px]">
+          <div className="mx-auto mt-10 max-w-[780px] space-y-6 text-[16px] leading-[1.7] text-[#0B0A08]/75 sm:text-[18px]">
             <p
               style={{ transitionDelay: "120ms" }}
               className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -525,7 +537,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
           >
             <Link
               href="/services"
-              className="group/btn inline-flex items-center gap-2.5 bg-[#A75D20] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D]"
+              className="group/btn inline-flex items-center gap-2.5 bg-[#A75D20] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7A16D] active:-translate-y-0.5 active:bg-[#E7A16D]"
             >
               <span>Explore our 6 services</span>
               <svg
@@ -537,7 +549,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="transition-transform duration-300 group-hover/btn:translate-x-1"
+                className="transition-transform duration-300 group-hover/btn:translate-x-1 group-active/btn:translate-x-1"
               >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -549,7 +561,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
       {/* SECTION 5: HOW WE DELIVER (4-STEP PROCESS ON #F5F2ED) */}
       <section
         ref={deliverySection.ref}
-        className="relative overflow-hidden border-t border-[#F0D4BB] bg-[#F5F2ED] px-6 py-20 text-[#0B0A08] sm:py-24 lg:px-12"
+        className="relative overflow-hidden border-t border-[#F0D4BB] bg-[#F5F2ED] px-4 py-16 text-[#0B0A08] sm:px-6 sm:py-24 lg:px-12"
       >
         <div className="relative z-10 mx-auto max-w-[1280px]">
           {/* Section Header */}
@@ -563,10 +575,10 @@ export default function AboutClient({ stats }: AboutClientProps) {
             <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.18em] text-[#A75D20]">
               OUR DELIVERY PROCESS
             </p>
-            <h2 className="about-heading mt-3 text-[34px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0B0A08] sm:text-[44px]">
+            <h2 className="about-heading mt-3 text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0B0A08] sm:text-[44px]">
               How We Deliver
             </h2>
-            <p className="mt-4 text-[16.5px] leading-[1.7] text-[#0B0A08]/75 sm:text-[18px]">
+            <p className="mt-4 text-[16px] leading-[1.7] text-[#0B0A08]/75 sm:text-[18px]">
               A transparent, four-stage engineering workflow designed to take
               your project from initial discovery to full client-hosted
               ownership.
@@ -574,19 +586,19 @@ export default function AboutClient({ stats }: AboutClientProps) {
           </div>
 
           {/* 4-Column Step Grid */}
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
             {DELIVERY_STEPS.map((step, idx) => (
               <div
                 key={step.number}
                 style={{ transitionDelay: `${idx * 110}ms` }}
-                className={`group flex flex-col justify-between rounded-[18px] border border-[#F0D4BB] border-t-[3px] border-t-[#E7A16D] bg-[#FFFFFF] p-7 shadow-[0_10px_28px_rgba(42,26,16,0.05)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#A75D20] hover:shadow-[0_16px_38px_rgba(167,93,32,0.12)] ${
+                className={`group flex flex-col justify-between rounded-[18px] border border-[#F0D4BB] border-t-[3px] border-t-[#E7A16D] bg-[#FFFFFF] p-6 shadow-[0_10px_28px_rgba(42,26,16,0.05)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#A75D20] hover:shadow-[0_16px_38px_rgba(167,93,32,0.12)] active:-translate-y-1 active:border-[#A75D20] active:shadow-[0_16px_38px_rgba(167,93,32,0.12)] sm:p-7 ${
                   deliverySection.inView
                     ? "translate-y-0 opacity-100"
                     : "translate-y-8 opacity-0"
                 }`}
               >
                 <div>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2A1A10] font-mono text-sm font-bold text-[#E7A16D] transition-colors duration-300 group-hover:bg-[#A75D20] group-hover:text-white">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2A1A10] font-mono text-sm font-bold text-[#E7A16D] transition-colors duration-300 group-hover:bg-[#A75D20] group-hover:text-white group-active:bg-[#A75D20] group-active:text-white">
                     {step.number}
                   </span>
                   <h3 className="about-heading mt-5 text-[21px] leading-[1.3] text-[#0B0A08]">
@@ -597,7 +609,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
                   </p>
                 </div>
 
-                <div className="mt-6 h-[2px] w-10 rounded-full bg-[#E7A16D] transition-all duration-300 group-hover:w-16 group-hover:bg-[#A75D20]" />
+                <div className="mt-6 h-[2px] w-10 rounded-full bg-[#E7A16D] transition-all duration-300 group-hover:w-16 group-hover:bg-[#A75D20] group-active:w-16 group-active:bg-[#A75D20]" />
               </div>
             ))}
           </div>
@@ -613,7 +625,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
           >
             <Link
               href="/contact"
-              className="group/btn inline-flex items-center gap-2.5 rounded-[8px] bg-[#2A1A10] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(42,26,16,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#A75D20]"
+              className="group/btn inline-flex items-center gap-2.5 rounded-[8px] bg-[#2A1A10] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(42,26,16,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#A75D20] active:-translate-y-0.5 active:bg-[#A75D20]"
             >
               <span>Schedule a demo</span>
               <svg
@@ -625,7 +637,7 @@ export default function AboutClient({ stats }: AboutClientProps) {
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="transition-transform duration-300 group-hover/btn:translate-x-1"
+                className="transition-transform duration-300 group-hover/btn:translate-x-1 group-active/btn:translate-x-1"
               >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>

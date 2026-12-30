@@ -708,15 +708,15 @@ export default function ContactClient({
       `}</style>
 
       {/* ARCHITECTURAL HERO BAND */}
-      <section className="contact-hero-grid relative overflow-hidden border-b border-[#F0D4BB] px-6 pt-40 pb-24 sm:pt-44 sm:pb-28 lg:px-12">
+      <section className="contact-hero-grid relative overflow-hidden border-b border-[#F0D4BB] px-4 pt-36 pb-20 sm:px-6 sm:pt-44 sm:pb-28 lg:px-12">
         <div className="relative z-10 mx-auto max-w-[1240px]">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-[780px]">
-              <h1 className="contact-hero-marker text-[44px] leading-[1.1] text-white sm:text-[58px] xl:text-[68px]">
+              <h1 className="contact-hero-marker text-[34px] leading-[1.1] text-white sm:text-[58px] xl:text-[68px]">
                 Let&apos;s Build{" "}
                 <span className="text-[#E7A16D]">Intelligent Systems</span>
               </h1>
-              <p className="mt-4 max-w-[620px] text-[18px] leading-[1.6] text-[#F5F2ED]/85 sm:text-[20px]">
+              <p className="mt-4 max-w-[620px] text-[16.5px] leading-[1.6] text-[#F5F2ED]/85 sm:text-[20px]">
                 Direct access to our engineering architects in Lahore. Share
                 your project scope below or connect instantly through a direct
                 channel.
@@ -727,10 +727,10 @@ export default function ContactClient({
       </section>
 
       {/* UNIFIED OVERLAPPING COMMAND CONSOLE */}
-      <div className="relative z-20 mx-auto -mt-12 max-w-[1240px] px-4 pb-24 sm:px-6 sm:pb-28 lg:px-8">
+      <div className="relative z-20 mx-auto -mt-12 max-w-[1240px] px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8">
         <div className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_28px_80px_rgba(42,26,16,0.14)] lg:grid-cols-12">
           {/* LEFT PANEL: DARK ESPRESSO DIRECT CHANNELS DOSSIER */}
-          <aside className="relative flex flex-col justify-between bg-[#2A1A10] p-7 text-white sm:p-10 lg:col-span-5">
+          <aside className="relative flex flex-col justify-between bg-[#2A1A10] p-5 text-white sm:p-10 lg:col-span-5">
             {/* Corner Blueprint Accents */}
             <div
               aria-hidden="true"
@@ -745,7 +745,7 @@ export default function ContactClient({
               <span className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#E7A16D] uppercase">
                 DIRECT CHANNELS
               </span>
-              <h2 className="contact-hero-marker mt-2 text-[28px] leading-[1.2] text-white sm:text-[32px]">
+              <h2 className="contact-hero-marker mt-2 text-[26px] leading-[1.2] text-white sm:text-[32px]">
                 Skip the queue.
               </h2>
               <p className="mt-2 text-[15px] leading-[1.6] text-[#F5F2ED]/75">
@@ -756,7 +756,7 @@ export default function ContactClient({
               {/* Featured Hotline */}
               <a
                 href="tel:+923244333267"
-                className="group mt-6 flex items-center justify-between rounded-xl border border-[#E7A16D]/35 bg-[#1B100A] px-5 py-4 transition-colors hover:border-[#E7A16D]"
+                className="group mt-6 flex items-center justify-between rounded-xl border border-[#E7A16D]/35 bg-[#1B100A] px-4 py-4 transition-colors hover:border-[#E7A16D] active:border-[#E7A16D] sm:px-5"
               >
                 <div className="flex items-center gap-3.5">
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#A75D20] text-white">
@@ -774,7 +774,7 @@ export default function ContactClient({
                     <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#E7A16D] uppercase">
                       Direct Line
                     </div>
-                    <div className="text-[17px] font-bold text-white">
+                    <div className="text-[16px] font-bold text-white sm:text-[17px]">
                       +92 324 4333267
                     </div>
                   </div>
@@ -787,7 +787,7 @@ export default function ContactClient({
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.2"
-                  className="text-[#E7A16D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="text-[#E7A16D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5"
                 >
                   <path d="M7 17L17 7M9 7h8v8" />
                 </svg>
@@ -801,7 +801,7 @@ export default function ContactClient({
                     <>
                       <DirectContactIcon type={card.type} />
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[16px] font-bold text-white transition-colors group-hover:text-[#E7A16D]">
+                        <h3 className="text-[15.5px] font-bold text-white transition-colors group-hover:text-[#E7A16D] group-active:text-[#E7A16D] sm:text-[16px]">
                           {card.title}
                         </h3>
                         <p className="mt-0.5 text-[13.5px] leading-snug text-[#F5F2ED]/65">
@@ -816,7 +816,7 @@ export default function ContactClient({
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2.2"
-                        className="shrink-0 text-white/40 transition-all group-hover:translate-x-1 group-hover:text-[#E7A16D]"
+                        className="shrink-0 text-white/40 transition-all group-hover:translate-x-1 group-hover:text-[#E7A16D] group-active:translate-x-1 group-active:text-[#E7A16D]"
                       >
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>
@@ -824,7 +824,7 @@ export default function ContactClient({
                   );
 
                   const cardClass =
-                    "group flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-4 transition-all duration-200 hover:border-[#E7A16D]/60 hover:bg-white/10";
+                    "group flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3.5 transition-all duration-200 hover:border-[#E7A16D]/60 hover:bg-white/10 active:border-[#E7A16D]/60 active:bg-white/10 sm:gap-4 sm:px-4 sm:py-4";
 
                   return isExternal ? (
                     <a key={card.id} href={card.href} className={cardClass}>
@@ -850,7 +850,7 @@ export default function ContactClient({
               </p>
               <a
                 href="mailto:info@blackzero.org"
-                className="mt-3 inline-flex items-center gap-2 text-[14.5px] font-semibold text-white underline decoration-[#E7A16D]/60 underline-offset-4 transition-colors hover:text-[#E7A16D]"
+                className="mt-3 inline-flex items-center gap-2 text-[14.5px] font-semibold text-white underline decoration-[#E7A16D]/60 underline-offset-4 transition-colors hover:text-[#E7A16D] active:text-[#E7A16D]"
               >
                 info@blackzero.org
               </a>
@@ -860,14 +860,14 @@ export default function ContactClient({
           {/* RIGHT PANEL: STRUCTURED PROJECT BRIEF FORM */}
           <section
             id="contact-form"
-            className="bg-[#FFFFFF] p-7 sm:p-10 lg:col-span-7 lg:p-12"
+            className="bg-[#FFFFFF] p-5 sm:p-10 lg:col-span-7 lg:p-12"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F0D4BB] pb-5">
               <div>
                 <span className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#A75D20] uppercase">
                   PROJECT BRIEF
                 </span>
-                <h2 className="contact-hero-marker mt-1 text-[28px] text-[#0B0A08] sm:text-[32px]">
+                <h2 className="contact-hero-marker mt-1 text-[26px] text-[#0B0A08] sm:text-[32px]">
                   Send an inquiry
                 </h2>
               </div>
@@ -914,7 +914,7 @@ export default function ContactClient({
                       onClick={() => setCountryDropdownOpen((prev) => !prev)}
                       aria-expanded={countryDropdownOpen}
                       aria-label="Choose country dialing code"
-                      className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-l-[8px] border-r border-[#F0D4BB] bg-[#F5F2ED] px-3 py-3 text-[14.5px] font-medium text-[#0B0A08] transition-colors hover:bg-[#F0D4BB]/40"
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-l-[8px] border-r border-[#F0D4BB] bg-[#F5F2ED] px-3 py-3 text-[14.5px] font-medium text-[#0B0A08] transition-colors hover:bg-[#F0D4BB]/40 active:bg-[#F0D4BB]/40"
                     >
                       <CountryFlagSvg country={selectedCountry} />
                       <span>{selectedCountry.dialCode}</span>
@@ -944,7 +944,7 @@ export default function ContactClient({
 
                     {/* COMPACT COUNTRY DROPDOWN */}
                     {countryDropdownOpen && (
-                      <div className="absolute top-full left-0 z-30 mt-1.5 w-64 overflow-hidden rounded-[8px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_12px_30px_rgba(42,26,16,0.14)]">
+                      <div className="absolute top-full left-0 z-30 mt-1.5 w-64 max-w-[calc(100vw-3rem)] overflow-hidden rounded-[8px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_12px_30px_rgba(42,26,16,0.14)]">
                         <div className="border-b border-[#F0D4BB] p-2">
                           <input
                             ref={searchInputRef}
@@ -963,7 +963,7 @@ export default function ContactClient({
                                 key={country.id}
                                 type="button"
                                 onClick={() => handleCountrySelect(country.id)}
-                                className={`flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2 text-left text-[14px] transition-colors hover:bg-[#F5F2ED] ${
+                                className={`flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2 text-left text-[14px] transition-colors hover:bg-[#F5F2ED] active:bg-[#F5F2ED] ${
                                   country.id === selectedCountry.id
                                     ? "bg-[#F5F2ED] font-semibold text-[#A75D20]"
                                     : "text-[#0B0A08]"
@@ -1119,7 +1119,7 @@ export default function ContactClient({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#A75D20] px-8 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#E7A16D] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#A75D20] px-8 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#E7A16D] active:-translate-y-0.5 active:bg-[#E7A16D] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                 >
                   <span>{submitting ? "Sending..." : "Send Inquiry"}</span>
                   {!submitting && (

@@ -35,7 +35,9 @@ export async function generateMetadata({
       url: `https://www.blackzero.org/blogs/${post.slug}`,
       siteName: "BlackZero Technologies",
       type: "article",
-      images: post.coverImage ? [{ url: post.coverImage, alt: post.imgAltText }] : undefined,
+      images: post.coverImage
+        ? [{ url: post.coverImage, alt: post.imgAltText }]
+        : undefined,
     },
     alternates: {
       canonical: `https://www.blackzero.org/blogs/${post.slug}`,
@@ -86,7 +88,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         .blog-rich-content p {
           color: #0B0A08;
           opacity: 0.82;
-          font-size: 16.5px;
+          font-size: 16px;
           line-height: 1.75;
         }
         .blog-rich-content a {
@@ -94,7 +96,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           font-weight: 600;
           text-decoration: none;
         }
-        .blog-rich-content a:hover {
+        .blog-rich-content a:hover,
+        .blog-rich-content a:active {
           color: #E7A16D;
           text-decoration: underline;
         }
@@ -103,6 +106,17 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           border-radius: 12px;
           overflow: hidden;
           border: 1px solid #F0D4BB;
+          display: block;
+          width: 100%;
+          overflow-x: auto;
+        }
+        @media (min-width: 640px) {
+          .blog-rich-content p {
+            font-size: 16.5px;
+          }
+          .blog-rich-content table {
+            display: table;
+          }
         }
         .blog-rich-content thead tr {
           background-color: #2A1A10;
@@ -115,11 +129,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       `}</style>
 
       {/* ARTICLE BODY */}
-      <article className="mx-auto max-w-[820px] px-6 pt-4 pb-16 sm:px-10 sm:pt-6 sm:pb-20">
+      <article className="mx-auto max-w-[820px] px-4 pt-4 pb-12 sm:px-10 sm:pt-6 sm:pb-20">
         <div className="mb-8">
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-2 rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#0B0A08] transition-colors hover:border-[#A75D20] hover:text-[#A75D20]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#F0D4BB] bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#0B0A08] transition-colors hover:border-[#A75D20] hover:text-[#A75D20] active:border-[#A75D20] active:text-[#A75D20]"
           >
             <span>← Back to all articles</span>
           </Link>
@@ -133,11 +147,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             <span>{post.readTime}</span>
           </div>
 
-          <h1 className="blog-heading-font mt-4 text-[34px] leading-[1.15] tracking-[-0.02em] text-[#0B0A08] sm:text-[46px]">
+          <h1 className="blog-heading-font mt-4 text-[28px] leading-[1.15] tracking-[-0.02em] text-[#0B0A08] sm:text-[46px]">
             {post.title}
           </h1>
 
-          <p className="mt-4 text-[17px] leading-[1.65] text-[#0B0A08]/75">
+          <p className="mt-4 text-[16px] leading-[1.65] text-[#0B0A08]/75 sm:text-[17px]">
             {post.excerpt}
           </p>
 
@@ -148,7 +162,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           </div>
         </div>
 
-        <div className="mb-12 overflow-hidden rounded-2xl border border-[#F0D4BB] bg-[#2A1A10] shadow-[0_12px_32px_rgba(11,10,8,0.08)]">
+        <div className="mb-10 overflow-hidden rounded-2xl border border-[#F0D4BB] bg-[#2A1A10] shadow-[0_12px_32px_rgba(11,10,8,0.08)] sm:mb-12">
           <img
             src={post.coverImage}
             alt={post.imgAltText || post.title}
@@ -164,25 +178,25 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       </article>
 
       {/* RELATED ARTICLES */}
-      <section className="border-t border-[#F0D4BB] bg-[#FFFFFF] px-6 py-16 sm:px-10 lg:px-12">
+      <section className="border-t border-[#F0D4BB] bg-[#FFFFFF] px-4 py-12 sm:px-10 sm:py-16 lg:px-12">
         <div className="mx-auto max-w-[1240px]">
-          <div className="mb-10 flex items-center justify-between">
-            <h2 className="blog-heading-font text-[28px] text-[#0B0A08] sm:text-[34px]">
-              More Engineering & Product Articles
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 sm:mb-10">
+            <h2 className="blog-heading-font text-[24px] text-[#0B0A08] sm:text-[34px]">
+              More Engineering &amp; Product Articles
             </h2>
             <Link
               href="/blogs"
-              className="text-sm font-semibold text-[#A75D20] hover:underline"
+              className="shrink-0 whitespace-nowrap text-sm font-semibold text-[#A75D20] hover:underline active:underline"
             >
               View all →
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
             {relatedPosts.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-[18px] border border-[#F0D4BB] bg-[#F5F2ED]/40 shadow-[0_10px_28px_rgba(11,10,8,0.04)]"
+                className="group flex flex-col overflow-hidden rounded-[18px] border border-[#F0D4BB] bg-[#F5F2ED]/40 shadow-[0_10px_28px_rgba(11,10,8,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#A75D20] active:-translate-y-1 active:border-[#A75D20]"
               >
                 <Link
                   href={`/blogs/${item.slug}`}
@@ -191,17 +205,17 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   <img
                     src={item.coverImage}
                     alt={item.imgAltText || item.title}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105 group-active:scale-105"
                   />
                 </Link>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A75D20]">
                     {item.category}
                   </span>
                   <h3 className="blog-heading-font mt-2 text-[19px] leading-[1.3] text-[#0B0A08]">
                     <Link
                       href={`/blogs/${item.slug}`}
-                      className="hover:text-[#A75D20]"
+                      className="transition-colors hover:text-[#A75D20] active:text-[#A75D20]"
                     >
                       {item.title}
                     </Link>
