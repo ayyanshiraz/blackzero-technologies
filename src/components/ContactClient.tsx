@@ -621,6 +621,19 @@ export default function ContactClient({
     e.preventDefault();
     if (submitting) return;
 
+    if (!formData.companySize) {
+      setSubmitError("Please select your team size before sending.");
+      return;
+    }
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setSubmitError(
+        "Form configuration is missing. Please email info@blackzero.org directly."
+      );
+      return;
+    }
+
     setSubmitting(true);
     setSubmitError("");
 
@@ -629,33 +642,32 @@ export default function ContactClient({
       : "Not provided";
 
     try {
-      const payload = new FormData();
-      payload.append("name", formData.name);
-      payload.append("email", formData.email);
-      payload.append("phone", fullPhone);
-      payload.append("country", selectedCountry.name);
-      payload.append("company", formData.company || "Not provided");
-      payload.append("topic", formData.subject);
-      payload.append("teamSize", formData.companySize);
-      payload.append("message", formData.message);
-      payload.append("_subject", `New Contact Inquiry: ${formData.subject}`);
-      payload.append("_replyto", formData.email);
-      payload.append("_template", "table");
-      payload.append("_captcha", "false");
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Contact Inquiry: ${formData.subject}`,
+          from_name: "BlackZero Technologies Website",
+          replyto: formData.email,
+          name: formData.name,
+          email: formData.email,
+          phone: fullPhone,
+          country: selectedCountry.name,
+          company: formData.company || "Not provided",
+          topic: formData.subject,
+          team_size: formData.companySize,
+          message: formData.message,
+        }),
+      });
 
-      const response = await fetch(
-        "https://formsubmit.co/ajax/info@blackzero.org",
-        {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-          },
-          body: payload,
-        }
-      );
+      const data = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
-        throw new Error("Submission failed");
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Submission failed");
       }
 
       setSubmittedSnapshot({
@@ -673,9 +685,12 @@ export default function ContactClient({
         companySize: "",
         message: "",
       });
-    } catch {
+    } catch (err) {
+      console.error("Web3Forms submission error:", err);
       setSubmitError(
-        "Unable to send your message right now. Please try again or email info@blackzero.org directly."
+        err instanceof Error && err.message
+          ? err.message
+          : "Unable to send your message right now. Please try again or email info@blackzero.org directly."
       );
     } finally {
       setSubmitting(false);
