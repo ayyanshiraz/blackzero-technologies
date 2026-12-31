@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     },
     {
-      url: `${BASE_URL}/try-free`,
+      url: `${BASE_URL}/schedule-a-demo`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,

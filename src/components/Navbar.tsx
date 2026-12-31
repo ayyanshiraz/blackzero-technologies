@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 interface NavItem {
   label: string;
@@ -135,14 +135,39 @@ const MOBILE_RESOURCE_LINKS = [
   { label: "Terms and Conditions", href: "/terms-and-conditions" },
 ];
 
+const SEARCH_ITEMS = [
+  ...PRODUCT_LINKS.map((p) => ({
+    title: p.title,
+    subtitle: p.subtitle,
+    href: p.href,
+    category: "Product",
+  })),
+  ...SERVICE_LINKS.map((s) => ({
+    title: s.title,
+    subtitle: "Service",
+    href: s.href,
+    category: "Service",
+  })),
+  ...MOBILE_RESOURCE_LINKS.map((r) => ({
+    title: r.label,
+    subtitle: "Resource",
+    href: r.href,
+    category: "Page",
+  })),
+  { title: "Contact", subtitle: "Get in touch", href: "/contact", category: "Page" },
+  { title: "Schedule a Demo", subtitle: "Book a live walkthrough", href: "/schedule-a-demo", category: "Page" },
+];
+
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const pillRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
   const stretchTimerRef = useRef<number | null>(null);
   const closeDropdownTimerRef = useRef<number | null>(null);
   const lastLensLeftRef = useRef(0);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const [appsOpen, setAppsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -153,6 +178,7 @@ export default function Navbar() {
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Pointer coordinates inside the floating pill for live rim refraction
   const [rimPointer, setRimPointer] = useState({
@@ -172,6 +198,17 @@ export default function Navbar() {
 
   // Magnetic pull offset for the primary CTA button
   const [ctaOffset, setCtaOffset] = useState({ x: 0, y: 0 });
+
+  const filteredSearchItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return SEARCH_ITEMS.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
 
   function cancelCloseDropdown() {
     if (closeDropdownTimerRef.current !== null) {
@@ -206,11 +243,22 @@ export default function Navbar() {
     setAppsOpen(false);
     setServicesOpen(false);
     setResourcesOpen(false);
+    setSearchOpen(false);
+    setSearchQuery("");
     setMobileOpen(false);
     setMobileProductsOpen(false);
     setMobileServicesOpen(false);
     setMobileResourcesOpen(false);
   }, [pathname]);
+
+  // Auto-focus search input when opened
+  useEffect(() => {
+    if (searchOpen) {
+      window.setTimeout(() => searchInputRef.current?.focus(), 30);
+    } else {
+      setSearchQuery("");
+    }
+  }, [searchOpen]);
 
   // Close dropdown when clicking anywhere outside the navbar pill/dropdown
   useEffect(() => {
@@ -221,11 +269,25 @@ export default function Navbar() {
         setAppsOpen(false);
         setServicesOpen(false);
         setResourcesOpen(false);
+        setSearchOpen(false);
+      }
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setAppsOpen(false);
+        setServicesOpen(false);
+        setResourcesOpen(false);
       }
     }
 
     document.addEventListener("mousedown", handleDocumentMouseDown);
-    return () => document.removeEventListener("mousedown", handleDocumentMouseDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleDocumentMouseDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   // Clear pending timers on unmount
@@ -291,6 +353,15 @@ export default function Navbar() {
     const relX = (e.clientX - rect.left) / rect.width - 0.5;
     const relY = (e.clientY - rect.top) / rect.height - 0.5;
     setCtaOffset({ x: relX * 8, y: relY * 5 });
+  }
+
+  function handleSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Enter" && filteredSearchItems.length > 0) {
+      e.preventDefault();
+      router.push(filteredSearchItems[0].href);
+      setSearchOpen(false);
+      setSearchQuery("");
+    }
   }
 
   return (
@@ -401,6 +472,53 @@ export default function Navbar() {
         .cta-sheen:hover::after,
         .cta-sheen:active::after {
           animation: ribbonSweep 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .search-results-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(231, 161, 109, 0.45) transparent;
+        }
+
+        .search-results-scroll::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        .search-results-scroll::-webkit-scrollbar-track {
+          background: transparent;
+          margin: 6px 0;
+        }
+
+        .search-results-scroll::-webkit-scrollbar-thumb {
+          background: rgba(231, 161, 109, 0.4);
+          border-radius: 9999px;
+        }
+
+        .search-results-scroll::-webkit-scrollbar-thumb:hover {
+          background: #E7A16D;
+        }
+
+        .search-results-scroll::-webkit-scrollbar-button {
+          display: none;
+          width: 0;
+          height: 0;
+        }
+
+        .search-clear-white::-webkit-search-cancel-button {
+          -webkit-appearance: none;
+          appearance: none;
+          height: 14px;
+          width: 14px;
+          cursor: pointer;
+          background-color: transparent;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: 14px 14px;
+          opacity: 0.85;
+        }
+
+        .search-clear-white::-webkit-search-cancel-button:hover {
+          opacity: 1;
         }
       `}</style>
 
@@ -904,7 +1022,7 @@ export default function Navbar() {
           </button>
 
           <Link
-            href="/try-free"
+            href="/schedule-a-demo"
             onMouseMove={handleCtaMouseMove}
             onMouseLeave={() => setCtaOffset({ x: 0, y: 0 })}
             style={{
@@ -949,14 +1067,55 @@ export default function Navbar() {
           )}
         </button>
 
-        {/* OPTIONAL SEARCH BAR TOGGLE */}
+        {/* FUNCTIONAL SEARCH BAR TOGGLE */}
         {searchOpen && (
           <div className="prism-dropdown absolute right-0 top-full z-40 mt-3 w-full max-w-sm rounded-2xl border border-[#E7A16D]/25 bg-[#1A100A] p-3 text-[#FFFFFF] shadow-[0_20px_48px_rgba(0,0,0,0.45)]">
             <input
+              ref={searchInputRef}
               type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={handleSearchKeyDown}
               placeholder="Search products, services, resources..."
-              className="w-full rounded-xl border border-[#E7A16D]/25 bg-[#2A1A10] px-3.5 py-2 text-sm text-[#FFFFFF] placeholder-[#F5F2ED]/50 outline-none focus:border-[#E7A16D]"
+              className="search-clear-white w-full rounded-xl border border-[#E7A16D]/25 bg-[#2A1A10] px-3.5 py-2 text-sm text-[#FFFFFF] placeholder-[#F5F2ED]/50 outline-none focus:border-[#E7A16D]"
             />
+
+            {searchQuery.trim() !== "" && (
+              <div className="search-results-scroll mt-2 max-h-64 overflow-y-auto pr-1">
+                {filteredSearchItems.length > 0 ? (
+                  <ul className="space-y-1">
+                    {filteredSearchItems.map((result) => (
+                      <li key={result.href}>
+                        <Link
+                          href={result.href}
+                          onClick={() => {
+                            setSearchOpen(false);
+                            setSearchQuery("");
+                          }}
+                          className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#2A1A10] active:bg-[#2A1A10]"
+                        >
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-[#FFFFFF]">
+                              {result.title}
+                            </p>
+                            <p className="truncate text-xs text-[#F5F2ED]/60">
+                              {result.subtitle}
+                            </p>
+                          </div>
+                          <span className="shrink-0 rounded-full border border-[#E7A16D]/25 bg-[#2A1A10] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E7A16D]">
+                            {result.category}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="px-3 py-3 text-center text-xs text-[#F5F2ED]/60">
+                    No matching results for &ldquo;{searchQuery}&rdquo;
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -1131,7 +1290,7 @@ export default function Navbar() {
                 Account
               </Link>
               <Link
-                href="/try-free"
+                href="/schedule-a-demo"
                 className="flex-1 rounded-full bg-[#A75D20] py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D]"
               >
                 Schedule a demo

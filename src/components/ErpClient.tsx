@@ -602,7 +602,7 @@ export default function ErpClient({}: ErpClientProps) {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
-              href="/try-free"
+              href="/schedule-a-demo"
               className="rounded-[7px] bg-[#A75D20] px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_rgba(167,93,32,0.3)] transition-all hover:bg-[#E7A16D] active:bg-[#E7A16D]"
             >
               Book a Live Demo
@@ -1897,7 +1897,7 @@ export default function ErpClient({}: ErpClientProps) {
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-6">
               <Link
-                href="/try-free"
+                href="/schedule-a-demo"
                 className="inline-flex items-center justify-center rounded-full bg-[#A75D20] px-7 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(167,93,32,0.28)] transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D]"
               >
                 Connect us
@@ -2357,7 +2357,7 @@ export default function ErpClient({}: ErpClientProps) {
 
           <div className="mt-2 flex flex-col items-center">
             <Link
-              href="/try-free"
+              href="/schedule-a-demo"
               style={{
                 transform: `translate3d(${(ctaPointer.x * -8).toFixed(1)}px, ${(ctaPointer.y * -5).toFixed(1)}px, 0)`,
               }}

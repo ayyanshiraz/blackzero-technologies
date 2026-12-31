@@ -817,7 +817,7 @@ export default function ProductsClient({
                 Contact us
               </Link>
               <Link
-                href="/try-free"
+                href="/schedule-a-demo"
                 className="rounded-full bg-[#A75D20] px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.35)] transition-all hover:scale-[1.03] hover:bg-[#E7A16D] active:scale-[1.03] active:bg-[#E7A16D]"
               >
                 Schedule a demo

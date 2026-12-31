@@ -528,9 +528,12 @@ export default function ContactClient({
   const [countryDropdownOpen, setCountryDropdownOpen] =
     useState<boolean>(false);
   const [countrySearch, setCountrySearch] = useState<string>("");
+  const [teamSizeDropdownOpen, setTeamSizeDropdownOpen] =
+    useState<boolean>(false);
 
   const pickerRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const teamSizeRef = useRef<HTMLDivElement | null>(null);
 
   const selectedCountry =
     ALL_COUNTRIES.find((c) => c.id === formData.countryCode) ??
@@ -544,11 +547,18 @@ export default function ContactClient({
       ) {
         setCountryDropdownOpen(false);
       }
+      if (
+        teamSizeRef.current &&
+        !teamSizeRef.current.contains(e.target as Node)
+      ) {
+        setTeamSizeDropdownOpen(false);
+      }
     }
 
     function handleEscape(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setCountryDropdownOpen(false);
+        setTeamSizeDropdownOpen(false);
       }
     }
 
@@ -1053,31 +1063,34 @@ export default function ContactClient({
                   />
                 </div>
 
-                <div>
+                <div ref={teamSizeRef} className="relative">
                   <label
-                    htmlFor="contact-company-size"
+                    htmlFor="contact-company-size-trigger"
                     className="block text-[13.5px] font-semibold text-[#0B0A08]"
                   >
                     Team Size <span className="text-[#A75D20]">*</span>
                   </label>
-                  <div className="relative mt-1.5">
-                    <select
-                      id="contact-company-size"
-                      name="companySize"
-                      required
-                      value={formData.companySize}
-                      onChange={handleChange}
-                      className="w-full appearance-none rounded-[8px] border border-[#F0D4BB] bg-[#F5F2ED]/40 px-4 py-3 pr-10 text-[15px] text-[#0B0A08] outline-none transition-colors focus:border-[#A75D20] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#A75D20]/15"
+                  <button
+                    id="contact-company-size-trigger"
+                    type="button"
+                    onClick={() => setTeamSizeDropdownOpen((prev) => !prev)}
+                    aria-expanded={teamSizeDropdownOpen}
+                    aria-haspopup="listbox"
+                    className={`mt-1.5 flex w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] border px-4 py-3 text-left text-[15px] outline-none transition-colors ${
+                      teamSizeDropdownOpen
+                        ? "border-[#A75D20] bg-[#FFFFFF] ring-2 ring-[#A75D20]/15"
+                        : "border-[#F0D4BB] bg-[#F5F2ED]/40 hover:border-[#A75D20]/60 hover:bg-[#FFFFFF] active:border-[#A75D20]"
+                    }`}
+                  >
+                    <span
+                      className={`truncate ${
+                        formData.companySize
+                          ? "font-medium text-[#0B0A08]"
+                          : "text-[#0B0A08]/40"
+                      }`}
                     >
-                      <option value="" disabled>
-                        Choose your team size
-                      </option>
-                      {companySizes.map((size) => (
-                        <option key={size} value={size}>
-                          {size}
-                        </option>
-                      ))}
-                    </select>
+                      {formData.companySize || "Choose your team size"}
+                    </span>
                     <svg
                       aria-hidden="true"
                       width="16"
@@ -1086,11 +1099,68 @@ export default function ContactClient({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2.2"
-                      className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[#0B0A08]/60"
+                      className={`shrink-0 text-[#0B0A08]/60 transition-transform duration-200 ${
+                        teamSizeDropdownOpen
+                          ? "rotate-180 text-[#A75D20]"
+                          : ""
+                      }`}
                     >
                       <path d="M6 9l6 6 6-6" />
                     </svg>
-                  </div>
+                  </button>
+
+                  {teamSizeDropdownOpen && (
+                    <div
+                      role="listbox"
+                      className="absolute top-full left-0 z-30 mt-1.5 w-full overflow-hidden rounded-[12px] border border-[#F0D4BB] bg-[#FFFFFF] shadow-[0_16px_38px_rgba(42,26,16,0.14)]"
+                    >
+                      <div className="no-scrollbar max-h-72 overflow-y-auto py-1.5">
+                        {companySizes.map((size) => {
+                          const selected = formData.companySize === size;
+                          return (
+                            <button
+                              key={size}
+                              type="button"
+                              role="option"
+                              aria-selected={selected}
+                              onClick={() => {
+                                setFormData((prev) => ({
+                                  ...prev,
+                                  companySize: size,
+                                }));
+                                setTeamSizeDropdownOpen(false);
+                                if (submitted) setSubmitted(false);
+                                if (submitError) setSubmitError("");
+                              }}
+                              className={`flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2 text-left text-[14px] transition-colors hover:bg-[#F5F2ED] active:bg-[#F5F2ED] ${
+                                selected
+                                  ? "bg-[#F5F2ED] font-semibold text-[#A75D20]"
+                                  : "text-[#0B0A08]"
+                              }`}
+                            >
+                              <span className="truncate">{size}</span>
+                              {selected && (
+                                <svg
+                                  aria-hidden="true"
+                                  width="14"
+                                  height="14"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2.6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  className="shrink-0 text-[#A75D20]"
+                                >
+                                  <path d="M20 6L9 17l-5-5" />
+                                </svg>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 

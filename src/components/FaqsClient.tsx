@@ -466,7 +466,7 @@ export default function FaqsClient({ initialFaqs }: FaqsClientProps) {
                 Contact us
               </Link>
               <Link
-                href="/try-free"
+                href="/schedule-a-demo"
                 className="w-full rounded-full bg-[#A75D20] px-7 py-3.5 text-center text-[14.5px] font-semibold text-white shadow-[0_10px_24px_rgba(167,93,32,0.35)] transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D] sm:w-auto"
               >
                 Schedule a demo
