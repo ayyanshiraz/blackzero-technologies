@@ -1284,12 +1284,6 @@ export default function Navbar() {
 
             <div className="mt-3 flex items-center gap-3 border-t border-[#E7A16D]/20 pt-4">
               <Link
-                href="/sign-in"
-                className="flex-1 rounded-full border border-[#E7A16D]/30 py-2.5 text-center text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#2A1A10] active:bg-[#2A1A10] active:text-[#FFFFFF]"
-              >
-                Account
-              </Link>
-              <Link
                 href="/schedule-a-demo"
                 className="flex-1 rounded-full bg-[#A75D20] py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#E7A16D] active:bg-[#E7A16D]"
               >

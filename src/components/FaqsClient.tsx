@@ -15,6 +15,15 @@ const FAQ_CATEGORIES = [
   "CRM",
   "AI Auditor",
   "AI Content Detector",
+  "Application Tracking System",
+  "Company Invoicer",
+  "SEO Auditor",
+  "Lead Generation Software",
+  "Laplace Mathematics Equation Solver",
+  "Future Stocks Prediction",
+  "Email Finder",
+  "Phone Number Finder",
+  "Services",
   "Security & Deployment",
 ] as const;
 

@@ -35,6 +35,15 @@ export interface FaqItem {
     | "AI Auditor"
     | "ClearSight"
     | "AI Content Detector"
+    | "Application Tracking System"
+    | "Company Invoicer"
+    | "SEO Auditor"
+    | "Lead Generation Software"
+    | "Laplace Mathematics Equation Solver"
+    | "Future Stocks Prediction"
+    | "Email Finder"
+    | "Phone Number Finder"
+    | "Services"
     | "Security & Deployment";
   question: string;
   answer: string;
@@ -94,7 +103,7 @@ const FAQ_ITEMS: FaqItem[] = [
     category: "General & Pricing",
     question: "What are your services?",
     answer:
-      "Alongside our five flagship platforms—CRM, ERP, AI Auditor, ClearSight Diagnostics, and AI Content Detector—we deliver Custom ERP and CRM Development, Full-Stack Web Applications, AI Agents and Workflow Automation, and Technical and AI SEO services.",
+      "Alongside our flagship software platforms, we deliver six core services: AI and Software Hub, Data Analytics, Advanced Website and Portal Systems, Hybrid SEO Services (Traditional + AI), Marketing, and Creative Design Studio.",
     relatedLink: {
       label: "View all services",
       href: "/services",
@@ -105,7 +114,7 @@ const FAQ_ITEMS: FaqItem[] = [
     category: "General & Pricing",
     question: "What products and services does BlackZero Technologies offer?",
     answer:
-      "BlackZero Technologies builds five core software platforms—CRM, ERP, AI Auditor, ClearSight Diagnostics, and AI Content Detector—alongside bespoke custom software, AI automation pipelines, and enterprise web engineering services.",
+      "BlackZero Technologies builds twelve software products—ERP, CRM, AI Auditor, AI Content Detector, Application Tracking System, Company Invoicer, SEO Auditor, Lead Generation Software, Laplace Mathematics Equation Solver, Future Stocks Prediction, Email Finder, and Phone Number Finder—alongside six full-service digital and engineering practices.",
     relatedLink: {
       label: "Explore all services",
       href: "/services",
@@ -196,7 +205,7 @@ const FAQ_ITEMS: FaqItem[] = [
       "BlackZero ERP unifies Demand Planning, Inventory and Goods Receipt Notes (GRN), multi-stage Bill of Materials (BOM) Production, Chart of Accounts and General Ledgers, and HR, Payroll, and Gate Pass workflows in one synchronized database.",
     relatedLink: {
       label: "Explore BlackZero ERP",
-      href: "/erp",
+      href: "/products/erp",
     },
   },
   {
@@ -207,7 +216,7 @@ const FAQ_ITEMS: FaqItem[] = [
       "Yes. Stock transfers, barcode scans, reorder thresholds, and batch valuations update in real time across multiple warehouses and production floors while posting journal entries automatically to your Chart of Accounts.",
     relatedLink: {
       label: "See ERP inventory modules",
-      href: "/erp#inventory",
+      href: "/products/erp",
     },
   },
   {
@@ -218,7 +227,7 @@ const FAQ_ITEMS: FaqItem[] = [
       "The unified inbox consolidates WhatsApp Business, corporate email, Instagram Direct, Facebook Messenger, and web inquiry forms into a single chronological deal thread so sales reps never switch tabs.",
     relatedLink: {
       label: "Explore BlackZero CRM",
-      href: "/crm",
+      href: "/products/crm",
     },
   },
   {
@@ -229,7 +238,7 @@ const FAQ_ITEMS: FaqItem[] = [
       "Yes. Incoming inquiries are automatically scored, assigned to the right account executive based on territory or capacity, and enrolled in automated follow-up sequences with SLA escalation alerts.",
     relatedLink: {
       label: "View CRM automation",
-      href: "/crm#automation",
+      href: "/products/crm",
     },
   },
   {
@@ -240,7 +249,7 @@ const FAQ_ITEMS: FaqItem[] = [
       "AI Auditor continuously cross-matches purchase orders, goods receipts, and vendor invoices in real time, flagging duplicate payouts, tax rate discrepancies, and policy violations before funds leave your accounts.",
     relatedLink: {
       label: "Explore AI Auditor",
-      href: "/ai-auditor",
+      href: "/products/AI-auditor",
     },
   },
   {
@@ -251,7 +260,7 @@ const FAQ_ITEMS: FaqItem[] = [
       "Yes. Every transaction check, risk score, and reviewer approval is recorded in an immutable, timestamped audit log that can be exported instantly for internal governance or external regulatory audits.",
     relatedLink: {
       label: "See audit trail capabilities",
-      href: "/ai-auditor#audit-trail",
+      href: "/products/AI-auditor",
     },
   },
   {
@@ -284,7 +293,7 @@ const FAQ_ITEMS: FaqItem[] = [
       "Our detection engine analyzes structural syntax patterns, token predictability, and linguistic burstiness across long-form articles and documents to deliver a granular probability breakdown between human and AI authorship.",
     relatedLink: {
       label: "Explore AI Content Detector",
-      href: "/ai-content-detector",
+      href: "/products/ai-content-detector",
     },
   },
   {
@@ -295,7 +304,7 @@ const FAQ_ITEMS: FaqItem[] = [
       "No. Texts and batch documents are processed in isolated memory pipelines with zero retention in public repositories, ensuring your unpublished research and proprietary drafts remain completely private.",
     relatedLink: {
       label: "Learn about batch scanning",
-      href: "/ai-content-detector#batch-scan",
+      href: "/products/ai-content-detector",
     },
   },
   {
@@ -318,6 +327,160 @@ const FAQ_ITEMS: FaqItem[] = [
     relatedLink: {
       label: "Contact our engineering team",
       href: "/contact",
+    },
+  },
+  {
+    id: "faq-26",
+    category: "Application Tracking System",
+    question: "What workflows does the BlackZero Application Tracking System (ATS) streamline?",
+    answer:
+      "Our ATS centralizes job requisitions, candidate pipelines, automated status alerts, interview scheduling, and hiring analytics under role-based access control (RBAC) so recruiting teams can move qualified applicants faster.",
+    relatedLink: {
+      label: "Explore Application Tracking System",
+      href: "/products/application-tracking-system",
+    },
+  },
+  {
+    id: "faq-27",
+    category: "Company Invoicer",
+    question: "How does Company Invoicer help manage billing and collections?",
+    answer:
+      "Company Invoicer automates branded invoice generation, tax calculations, recurring billing schedules, and real-time payment tracking so finance teams maintain clear visibility into paid, pending, and overdue accounts.",
+    relatedLink: {
+      label: "Explore Company Invoicer",
+      href: "/products/company-invoicer",
+    },
+  },
+  {
+    id: "faq-28",
+    category: "SEO Auditor",
+    question: "What issues does the BlackZero SEO Auditor identify?",
+    answer:
+      "The SEO Auditor runs technical diagnostics across crawlability, metadata structure, internal linking, indexation health, and on-page performance, turning findings into clear, prioritized reports for your web and content teams.",
+    relatedLink: {
+      label: "Explore SEO Auditor",
+      href: "/products/seo-auditor",
+    },
+  },
+  {
+    id: "faq-29",
+    category: "Lead Generation Software",
+    question: "How does BlackZero Lead Generation Software support B2B sales teams?",
+    answer:
+      "It automates targeted B2B prospect discovery based on industry, role, and location criteria, organizing qualified accounts into clean outreach lists ready for CRM import and multi-channel follow-up.",
+    relatedLink: {
+      label: "Explore Lead Generation Software",
+      href: "/products/lead-generation-software",
+    },
+  },
+  {
+    id: "faq-30",
+    category: "Laplace Mathematics Equation Solver",
+    question: "Who is the Laplace Mathematics Equation Solver built for?",
+    answer:
+      "Built for engineers, researchers, educators, and students, it computes symbolic Laplace and inverse Laplace transforms with clear step-by-step derivations to verify differential equation solutions accurately.",
+    relatedLink: {
+      label: "Explore Laplace Equation Solver",
+      href: "/products/laplace-mathematics-equation-solver",
+    },
+  },
+  {
+    id: "faq-31",
+    category: "Future Stocks Prediction",
+    question: "How does Future Stocks Prediction assist with market analysis?",
+    answer:
+      "Future Stocks Prediction applies AI-assisted time-series modeling to historical price movements and market indicators, surfacing trend forecasts and risk signals to support research and analytical decision-making.",
+    relatedLink: {
+      label: "Explore Future Stocks Prediction",
+      href: "/products/future-stocks-prediction",
+    },
+  },
+  {
+    id: "faq-32",
+    category: "Email Finder",
+    question: "How accurate is the BlackZero Email Finder for outbound campaigns?",
+    answer:
+      "Email Finder discovers verified corporate email addresses for decision-makers and validates syntax and domain deliverability signals to help reduce bounce rates and protect sender reputation.",
+    relatedLink: {
+      label: "Explore Email Finder",
+      href: "/products/email-finder",
+    },
+  },
+  {
+    id: "faq-33",
+    category: "Phone Number Finder",
+    question: "What kind of contact data does Phone Number Finder provide?",
+    answer:
+      "Phone Number Finder enables direct B2B contact number lookup for sales and operations teams, helping reps connect with verified business lines and decision-makers without manual directory searching.",
+    relatedLink: {
+      label: "Explore Phone Number Finder",
+      href: "/products/phone-number-finder",
+    },
+  },
+  {
+    id: "faq-34",
+    category: "Services",
+    question: "What does the AI and Software Hub service cover?",
+    answer:
+      "Our AI and Software Hub delivers custom full-stack software engineering, applied AI integrations, intelligent workflow automation, and API ecosystems tailored to your operational goals with full source code ownership.",
+    relatedLink: {
+      label: "Explore AI and Software Hub",
+      href: "/services/ai-software-hub",
+    },
+  },
+  {
+    id: "faq-35",
+    category: "Services",
+    question: "How can BlackZero Data Analytics help my organization?",
+    answer:
+      "We design unified data pipelines, executive dashboards, and predictive reporting systems that turn fragmented operational, financial, and sales records into clear, real-time decision intelligence.",
+    relatedLink: {
+      label: "Explore Data Analytics",
+      href: "/services/data-analytics",
+    },
+  },
+  {
+    id: "faq-36",
+    category: "Services",
+    question: "What is included in Advanced Website and Portal Systems?",
+    answer:
+      "We architect high-performance corporate websites, customer portals, vendor hubs, and SaaS frontends using modern frameworks, responsive design, technical SEO foundations, and secure authentication.",
+    relatedLink: {
+      label: "Explore Web & Portal Systems",
+      href: "/services/web-portals",
+    },
+  },
+  {
+    id: "faq-37",
+    category: "Services",
+    question: "What makes Hybrid SEO Services (Traditional + AI) different?",
+    answer:
+      "Hybrid SEO combines classic technical, on-page, and off-page search optimization with AI-search visibility strategies so your brand ranks effectively across both traditional search engines and AI-driven answer platforms.",
+    relatedLink: {
+      label: "Explore Hybrid SEO Services",
+      href: "/services/hybrid-seo",
+    },
+  },
+  {
+    id: "faq-38",
+    category: "Services",
+    question: "Which channels and goals are covered under BlackZero Marketing?",
+    answer:
+      "Our Marketing team executes B2B and digital growth campaigns spanning social media strategy, targeted outreach, content funnels, and conversion-focused messaging designed to generate measurable pipeline.",
+    relatedLink: {
+      label: "Explore Marketing Services",
+      href: "/services/marketing",
+    },
+  },
+  {
+    id: "faq-39",
+    category: "Services",
+    question: "What deliverables does the Creative Design Studio produce?",
+    answer:
+      "The Creative Design Studio crafts brand identities, UI/UX interfaces, SaaS product visuals, pitch decks, and social media graphics engineered for clarity, visual consistency, and high conversion.",
+    relatedLink: {
+      label: "Explore Creative Design Studio",
+      href: "/services/creative-design-studio",
     },
   },
 ];
