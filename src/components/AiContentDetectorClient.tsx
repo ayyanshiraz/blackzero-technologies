@@ -140,31 +140,39 @@ export default function AiContentDetectorClient() {
       return;
     }
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setFbStatus({
+        type: "error",
+        text: "Form configuration is missing. Please email info@blackzero.org directly.",
+      });
+      return;
+    }
+
     setFbSubmitting(true);
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/info@blackzero.org",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: fbName.trim(),
-            email: fbEmail.trim(),
-            service: "AI Content Detector",
-            message: fbMessage.trim(),
-            _subject: `AI Content Detector Feedback from ${fbName.trim()}`,
-            _replyto: fbEmail.trim(),
-            _template: "table",
-            _captcha: "false",
-          }),
-        }
-      );
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `AI Content Detector Feedback from ${fbName.trim()}`,
+          from_name: "BlackZero Technologies Website",
+          replyto: fbEmail.trim(),
+          name: fbName.trim(),
+          email: fbEmail.trim(),
+          service: "AI Content Detector",
+          message: fbMessage.trim(),
+        }),
+      });
 
-      if (!response.ok) {
-        throw new Error("Submission failed");
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Submission failed");
       }
 
       setFbStatus({
@@ -174,10 +182,14 @@ export default function AiContentDetectorClient() {
       setFbName("");
       setFbEmail("");
       setFbMessage("");
-    } catch {
+    } catch (err) {
+      console.error("Web3Forms feedback submission error:", err);
       setFbStatus({
         type: "error",
-        text: "Unable to send your feedback right now. Please try again or email info@blackzero.org directly.",
+        text:
+          err instanceof Error && err.message
+            ? err.message
+            : "Unable to send your feedback right now. Please try again or email info@blackzero.org directly.",
       });
     } finally {
       setFbSubmitting(false);

@@ -533,6 +533,8 @@ export default function ScheduleDemoClient() {
     notes: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countrySearch, setCountrySearch] = useState("");
   const [interestDropdownOpen, setInterestDropdownOpen] = useState(false);
@@ -685,16 +687,82 @@ export default function ScheduleDemoClient() {
   ) {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (submitError) setSubmitError("");
   }
 
   function handleCountrySelect(countryId: string) {
     setFormData((prev) => ({ ...prev, countryCode: countryId }));
     setCountryDropdownOpen(false);
+    if (submitError) setSubmitError("");
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setSubmitError(
+        "Form configuration is missing. Please email info@blackzero.org directly."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitError("");
+
+    const fullPhone = formData.phone.trim()
+      ? `${selectedCountry.dialCode} ${formData.phone.trim()}`
+      : "Not provided";
+    const teamSizeLabel =
+      TEAM_SIZE_OPTIONS.find((o) => o.value === formData.teamSize)?.label ??
+      formData.teamSize;
+    const formattedDate = formData.preferredDate
+      ? formatDisplayDate(formData.preferredDate)
+      : "Not specified";
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Demo Request: ${formData.interest} (${formData.company})`,
+          from_name: "BlackZero Technologies Website",
+          replyto: formData.workEmail,
+          name: formData.fullName,
+          email: formData.workEmail,
+          phone: fullPhone,
+          country: selectedCountry.name,
+          company: formData.company,
+          interest: formData.interest,
+          team_size: teamSizeLabel,
+          preferred_date: formattedDate,
+          time_slot: formData.timeSlot,
+          message: formData.notes.trim() || "No additional notes provided.",
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Submission failed");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Web3Forms demo submission error:", err);
+      setSubmitError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Unable to send your demo request right now. Please try again or email info@blackzero.org directly."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -1584,11 +1652,18 @@ export default function ScheduleDemoClient() {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="rounded-[10px] border border-[#DC2626]/20 bg-[#FEF2F2] px-4 py-3 text-[14px] text-[#991B1B]">
+                    {submitError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full cursor-pointer rounded-full bg-[#A75D20] px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(167,93,32,0.28)] transition-all duration-200 hover:bg-[#E7A16D] active:scale-[0.99] active:bg-[#E7A16D]"
+                  disabled={submitting}
+                  className="w-full cursor-pointer rounded-full bg-[#A75D20] px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(167,93,32,0.28)] transition-all duration-200 hover:bg-[#E7A16D] active:scale-[0.99] active:bg-[#E7A16D] disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  Confirm Demo Request
+                  {submitting ? "Sending Request..." : "Confirm Demo Request"}
                 </button>
               </form>
             )}
