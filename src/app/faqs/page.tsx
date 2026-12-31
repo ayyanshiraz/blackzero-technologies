@@ -483,6 +483,204 @@ const FAQ_ITEMS: FaqItem[] = [
       href: "/services/creative-design-studio",
     },
   },
+  {
+    id: "faq-40",
+    category: "ERP",
+    question: "Can BlackZero ERP handle BOM manufacturing and production costing?",
+    answer:
+      "Yes. You can define multi-stage Bill of Materials (BOM) recipes, track raw material consumption and work-in-progress batches, and automatically roll production costs into finished-goods inventory valuation and your General Ledger.",
+    relatedLink: {
+      label: "Explore BlackZero ERP",
+      href: "/products/erp",
+    },
+  },
+  {
+    id: "faq-41",
+    category: "CRM",
+    question: "Does BlackZero CRM support custom sales pipelines and deal stages?",
+    answer:
+      "Yes. Sales managers can configure multiple pipelines with custom stages, probability weights, automated follow-up reminders, and role-based visibility so every team tracks opportunities around its exact sales process.",
+    relatedLink: {
+      label: "Explore BlackZero CRM",
+      href: "/products/crm",
+    },
+  },
+  {
+    id: "faq-42",
+    category: "AI Auditor",
+    question: "Which accounting documents can AI Auditor cross-check?",
+    answer:
+      "AI Auditor cross-checks purchase orders, goods receipt notes (GRNs), vendor invoices, tax schedules, and payment vouchers to surface duplicate charges, variance exceptions, and approval policy mismatches.",
+    relatedLink: {
+      label: "Explore AI Auditor",
+      href: "/products/AI-auditor",
+    },
+  },
+  {
+    id: "faq-43",
+    category: "AI Content Detector",
+    question: "Can teams scan multiple documents at once with AI Content Detector?",
+    answer:
+      "Yes. Editorial, academic, and compliance teams can run batch scans across articles and long-form documents to review paragraph-level likelihood scores in a single workflow.",
+    relatedLink: {
+      label: "Explore AI Content Detector",
+      href: "/products/ai-content-detector",
+    },
+  },
+  {
+    id: "faq-44",
+    category: "Application Tracking System",
+    question: "Can hiring managers collaborate on candidate evaluations inside the ATS?",
+    answer:
+      "Yes. Recruiters and hiring managers can share structured interview scorecards, leave internal feedback notes, track approval stages, and automate candidate status updates under role-based permissions.",
+    relatedLink: {
+      label: "Explore Application Tracking System",
+      href: "/products/application-tracking-system",
+    },
+  },
+  {
+    id: "faq-45",
+    category: "Company Invoicer",
+    question: "Does Company Invoicer support recurring invoices and multi-tax setups?",
+    answer:
+      "Yes. Finance teams can schedule recurring billing cycles, apply region-specific tax rules, send branded PDF invoices, and monitor aging receivables from one dashboard.",
+    relatedLink: {
+      label: "Explore Company Invoicer",
+      href: "/products/company-invoicer",
+    },
+  },
+  {
+    id: "faq-46",
+    category: "SEO Auditor",
+    question: "How often should we run technical scans with SEO Auditor?",
+    answer:
+      "Running scans after major site deployments and on a recurring monthly schedule helps catch broken links, redirect chains, missing metadata, and indexation regressions before they impact search visibility.",
+    relatedLink: {
+      label: "Explore SEO Auditor",
+      href: "/products/seo-auditor",
+    },
+  },
+  {
+    id: "faq-47",
+    category: "Lead Generation Software",
+    question: "Can discovered leads be exported directly into our CRM?",
+    answer:
+      "Yes. Qualified B2B prospect lists can be filtered, deduplicated, and exported in clean structured formats ready for immediate import into BlackZero CRM or your existing sales pipeline.",
+    relatedLink: {
+      label: "Explore Lead Generation Software",
+      href: "/products/lead-generation-software",
+    },
+  },
+  {
+    id: "faq-48",
+    category: "Laplace Mathematics Equation Solver",
+    question: "Does the Laplace Mathematics Equation Solver show intermediate steps?",
+    answer:
+      "Yes. Alongside final symbolic results, the solver displays structured step-by-step derivations—including partial fraction decompositions and standard transform rules—to make verification straightforward.",
+    relatedLink: {
+      label: "Explore Laplace Equation Solver",
+      href: "/products/laplace-mathematics-equation-solver",
+    },
+  },
+  {
+    id: "faq-49",
+    category: "Future Stocks Prediction",
+    question: "Are Future Stocks Prediction outputs considered financial advice?",
+    answer:
+      "No. Future Stocks Prediction provides AI-assisted analytical trend projections for research and decision support only; investment decisions should always be reviewed with a qualified financial advisor.",
+    relatedLink: {
+      label: "Explore Future Stocks Prediction",
+      href: "/products/future-stocks-prediction",
+    },
+  },
+  {
+    id: "faq-50",
+    category: "Email Finder",
+    question: "How does Email Finder help protect outbound sender reputation?",
+    answer:
+      "By checking domain validity and email formatting signals before outreach, Email Finder helps sales teams reduce hard bounces and keep cold email campaigns out of spam folders.",
+    relatedLink: {
+      label: "Explore Email Finder",
+      href: "/products/email-finder",
+    },
+  },
+  {
+    id: "faq-51",
+    category: "Phone Number Finder",
+    question: "Can Phone Number Finder be used alongside our existing outreach workflows?",
+    answer:
+      "Yes. Teams can look up direct B2B contact numbers and organize verified records for phone and WhatsApp follow-up workflows alongside CRM deal tracking.",
+    relatedLink: {
+      label: "Explore Phone Number Finder",
+      href: "/products/phone-number-finder",
+    },
+  },
+  {
+    id: "faq-52",
+    category: "Services",
+    question: "Do we get dedicated hosting and source code ownership on custom builds?",
+    answer:
+      "Yes. Custom software engagements delivered through AI and Software Hub and Advanced Website and Portal Systems are built for client-owned dedicated hosting, with repository source code transferred upon milestone settlement.",
+    relatedLink: {
+      label: "Explore AI and Software Hub",
+      href: "/services/ai-software-hub",
+    },
+  },
+  {
+    id: "faq-53",
+    category: "Services",
+    question: "Can Data Analytics integrate with our existing ERP, CRM, or spreadsheets?",
+    answer:
+      "Yes. Our Data Analytics team connects databases, ERP/CRM exports, POS feeds, and spreadsheets into unified executive dashboards with automated refresh schedules.",
+    relatedLink: {
+      label: "Explore Data Analytics",
+      href: "/services/data-analytics",
+    },
+  },
+  {
+    id: "faq-54",
+    category: "Services",
+    question: "What types of portals are built under Advanced Website and Portal Systems?",
+    answer:
+      "We build corporate websites, B2B customer and vendor portals, SaaS dashboards, booking platforms, and internal operations hubs engineered for speed, responsive UX, and technical SEO.",
+    relatedLink: {
+      label: "Explore Web & Portal Systems",
+      href: "/services/web-portals",
+    },
+  },
+  {
+    id: "faq-55",
+    category: "Services",
+    question: "How do you measure results in Hybrid SEO Services (Traditional + AI)?",
+    answer:
+      "We track technical crawl health, organic rankings, high-intent traffic, backlink profile growth, and brand visibility across both traditional search engines and AI-driven answer surfaces.",
+    relatedLink: {
+      label: "Explore Hybrid SEO Services",
+      href: "/services/hybrid-seo",
+    },
+  },
+  {
+    id: "faq-56",
+    category: "Services",
+    question: "Can Marketing campaigns be tailored for B2B software and enterprise leads?",
+    answer:
+      "Yes. Our Marketing team builds targeted B2B messaging, social media carousels, email/WhatsApp outreach sequences, and landing page funnels aligned to your ideal buyer profile.",
+    relatedLink: {
+      label: "Explore Marketing Services",
+      href: "/services/marketing",
+    },
+  },
+  {
+    id: "faq-57",
+    category: "Services",
+    question: "Does Creative Design Studio follow our existing brand guidelines?",
+    answer:
+      "Yes. Whether we are extending your established brand palette and typography or creating a new visual identity from scratch, every UI mockup, graphic, and deck is delivered for brand consistency.",
+    relatedLink: {
+      label: "Explore Creative Design Studio",
+      href: "/services/creative-design-studio",
+    },
+  },
 ];
 
 export default function FaqsPage() {
