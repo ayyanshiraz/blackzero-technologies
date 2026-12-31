@@ -939,64 +939,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* RIGHT: CALL, LANGUAGE, ACCOUNT, SEARCH ICONS + SCHEDULE A DEMO CTA */}
+        {/* RIGHT: SEARCH ICON + SCHEDULE A DEMO CTA */}
         <div className="relative z-10 hidden items-center gap-2.5 md:flex">
-          {/* Call icon */}
-          <Link
-            href="/contact"
-            aria-label="Call us"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D] active:bg-[#2A1A10] active:text-[#E7A16D]"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
-            </svg>
-          </Link>
-
-          {/* Language / Globe icon */}
-          <button
-            type="button"
-            aria-label="Language selector"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D] active:bg-[#2A1A10] active:text-[#E7A16D]"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9.5" />
-              <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
-              <path d="M2.8 9.2h18.4M2.8 14.8h18.4" />
-            </svg>
-          </button>
-
-          {/* Account icon */}
-          <Link
-            href="/sign-in"
-            aria-label="Account sign in"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#F5F2ED]/85 transition-colors hover:bg-[#2A1A10] hover:text-[#E7A16D] active:bg-[#2A1A10] active:text-[#E7A16D]"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="7.5" r="4" />
-              <path d="M4.5 20.5c0-3.8 3.36-6.5 7.5-6.5s7.5 2.7 7.5 6.5v.5h-15v-.5z" />
-            </svg>
-          </Link>
-
           {/* Search icon */}
           <button
             type="button"
