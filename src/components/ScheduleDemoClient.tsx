@@ -539,10 +539,8 @@ export default function ScheduleDemoClient() {
   const [teamSizeDropdownOpen, setTeamSizeDropdownOpen] = useState(false);
   const [timeSlotDropdownOpen, setTimeSlotDropdownOpen] = useState(false);
   const [dateDropdownOpen, setDateDropdownOpen] = useState(false);
-  const [calendarView, setCalendarView] = useState(() => {
-    const now = new Date();
-    return { year: now.getFullYear(), month: now.getMonth() };
-  });
+  const [calendarView, setCalendarView] = useState({ year: 2026, month: 0 });
+  const [todayIso, setTodayIso] = useState("");
 
   const pickerRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -566,11 +564,11 @@ export default function ScheduleDemoClient() {
     return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
   }
 
-  const todayIso = toIsoDate(
-    new Date().getFullYear(),
-    new Date().getMonth(),
-    new Date().getDate()
-  );
+  useEffect(() => {
+    const now = new Date();
+    setCalendarView({ year: now.getFullYear(), month: now.getMonth() });
+    setTodayIso(toIsoDate(now.getFullYear(), now.getMonth(), now.getDate()));
+  }, []);
 
   const firstDayOfMonth = new Date(
     calendarView.year,
@@ -1398,7 +1396,7 @@ export default function ScheduleDemoClient() {
                             );
                             const isSelected =
                               formData.preferredDate === cellIso;
-                            const isToday = cellIso === todayIso;
+                            const isToday = Boolean(todayIso) && cellIso === todayIso;
 
                             return (
                               <button
@@ -1450,13 +1448,19 @@ export default function ScheduleDemoClient() {
                             type="button"
                             onClick={() => {
                               const now = new Date();
+                              const currentIso = toIsoDate(
+                                now.getFullYear(),
+                                now.getMonth(),
+                                now.getDate()
+                              );
                               setCalendarView({
                                 year: now.getFullYear(),
                                 month: now.getMonth(),
                               });
+                              setTodayIso(currentIso);
                               setFormData((prev) => ({
                                 ...prev,
-                                preferredDate: todayIso,
+                                preferredDate: currentIso,
                               }));
                               setDateDropdownOpen(false);
                             }}
